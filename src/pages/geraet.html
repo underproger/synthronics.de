@@ -29,24 +29,76 @@
           </div>
         </aside>
 
-        <div class="product-grid">
-{{> product-cards}}
-          <a class="product-card" href="produkt.html">
+        <div class="js-catalog-filter">
+          <div class="filter-bar">
+            <div class="filter-group" role="group" aria-labelledby="f-cat">
+              <span class="filter-label" id="f-cat">Kategorie</span>
+              <div class="filter-chips">
+                <button class="filter-chip" type="button" data-filter="cat" data-value="" aria-pressed="true">Alle</button>
+                <button class="filter-chip" type="button" data-filter="cat" data-value="netzteile" aria-pressed="false">Netzteile</button>
+                <button class="filter-chip" type="button" data-filter="cat" data-value="potis" aria-pressed="false">Potis &amp; Fader</button>
+                <button class="filter-chip" type="button" data-filter="cat" data-value="schalter" aria-pressed="false">Schalter &amp; Taster</button>
+                <button class="filter-chip" type="button" data-filter="cat" data-value="ics" aria-pressed="false">ICs &amp; Chips</button>
+              </div>
+            </div>
+            <p class="filter-count" aria-live="polite"><strong class="js-filter-count">6</strong> <span class="js-filter-noun">Produkte</span></p>
+          </div>
+
+          <div class="product-grid">
+          <a class="product-card" href="produkt.html" data-cat="netzteile">
+            <span class="product-card__media"><img src="assets/img/psu-02.jpg" alt="" width="1300" height="863" loading="lazy"></span>
+            <span class="product-card__body">
+              <span class="product-card__title">SCI Prophet VS NEW PSU</span>
+              <span class="stock stock--in">Vorrätig</span>
+              <span class="product-card__price">99,00&nbsp;€ – 975,00&nbsp;€<small>zzgl. MwSt.</small></span>
+            </span>
+          </a>
+          <a class="product-card" href="produkt.html" data-cat="potis">
+            <span class="product-card__media product-card__media--contain"><img src="assets/img/demo-produkt.png" alt="" width="228" height="167" loading="lazy"></span>
+            <span class="product-card__body">
+              <span class="product-card__title">Produkt XY</span>
+              <span class="stock stock--in">Vorrätig</span>
+              <span class="product-card__price">28,92&nbsp;€<small>zzgl. MwSt.</small></span>
+            </span>
+          </a>
+          <a class="product-card" href="produkt.html" data-cat="schalter">
+            <span class="product-card__media product-card__media--contain"><img src="assets/img/demo-produkt.png" alt="" width="228" height="167" loading="lazy"></span>
+            <span class="product-card__body">
+              <span class="product-card__title">Produkt AB</span>
+              <span class="stock stock--in">Vorrätig</span>
+              <span class="product-card__price">28,92&nbsp;€<small>zzgl. MwSt.</small></span>
+            </span>
+          </a>
+          <a class="product-card" href="produkt.html" data-cat="netzteile">
+            <span class="product-card__media product-card__media--contain"><img src="assets/img/demo-produkt.png" alt="" width="228" height="167" loading="lazy"></span>
+            <span class="product-card__body">
+              <span class="product-card__title">Produkt AB (Kopie)</span>
+              <span class="stock stock--out">Nicht vorrätig</span>
+              <span class="product-card__price">28,92&nbsp;€<small>zzgl. MwSt.</small></span>
+            </span>
+          </a>
+          <a class="product-card" href="produkt.html" data-cat="ics">
             <span class="product-card__media product-card__media--contain"><img src="assets/img/demo-produkt.png" alt="" width="228" height="167" loading="lazy"></span>
             <span class="product-card__body">
               <span class="product-card__title">Produkt AB (Kopie) (Kopie)</span>
               <span class="stock stock--in">Vorrätig</span>
-              <span class="product-card__price">28,92 €<small>zzgl. MwSt.</small></span>
+              <span class="product-card__price">28,92&nbsp;€<small>zzgl. MwSt.</small></span>
             </span>
           </a>
-          <a class="product-card" href="produkt.html">
+          <a class="product-card" href="produkt.html" data-cat="netzteile">
             <span class="product-card__media product-card__media--contain"><img src="assets/img/demo-produkt.png" alt="" width="228" height="167" loading="lazy"></span>
             <span class="product-card__body">
               <span class="product-card__title">Produkt AB (Kopie) (Kopie) (Kopie)</span>
               <span class="stock stock--in">Vorrätig</span>
-              <span class="product-card__price">28,92 €<small>zzgl. MwSt.</small></span>
+              <span class="product-card__price">28,92&nbsp;€<small>zzgl. MwSt.</small></span>
             </span>
           </a>
+          </div>
+
+          <div class="empty-note filter-empty js-filter-empty" hidden>
+            {{icon info}}
+            <p>Für diese Auswahl gibt es noch keine Ersatzteile. <button type="button" class="js-filter-reset">Filter zurücksetzen</button></p>
+          </div>
         </div>
       </div>
     </div>

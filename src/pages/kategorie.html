@@ -1,0 +1,100 @@
+<!--{"title": "Netzteile", "nav": "ersatzteile", "bodyClass": "page-catalogue"}-->
+{{> searchband}}
+    <div class="wrap pb-section">
+      <nav class="crumbs" aria-label="Brotkrümelnavigation">
+        <ol>
+          <li><a href="index.html">Startseite</a></li>
+          <li><a href="marken.html#kategorien">Ersatzteile</a></li>
+          <li><span aria-current="page">Netzteile</span></li>
+        </ol>
+      </nav>
+
+      <header class="page-head">
+        <span class="page-head__context">Kategorie</span>
+        <h1 class="display">Netzteile</h1>
+      </header>
+
+      <div class="with-aside">
+{{> category-aside}}
+
+        <div class="js-catalog-filter">
+          <div class="filter-bar">
+            <div class="filter-group" role="group" aria-labelledby="f-brand">
+              <span class="filter-label" id="f-brand">Marke</span>
+              <div class="filter-chips">
+                <button class="filter-chip" type="button" data-filter="brand" data-value="" aria-pressed="true">Alle</button>
+                <button class="filter-chip" type="button" data-filter="brand" data-value="korg" aria-pressed="false">Korg</button>
+                <button class="filter-chip" type="button" data-filter="brand" data-value="moog" aria-pressed="false">Moog</button>
+                <button class="filter-chip" type="button" data-filter="brand" data-value="roland" aria-pressed="false">Roland</button>
+                <button class="filter-chip" type="button" data-filter="brand" data-value="marke-xy" aria-pressed="false">Marke XY</button>
+              </div>
+            </div>
+            <div class="filter-group">
+              <label class="filter-label" for="f-device">Gerät</label>
+              <select class="filter-select" id="f-device" data-filter="device">
+                <option value="">Alle Geräte</option>
+                <option value="geraet-xy" data-brand="marke-xy">Gerät XY</option>
+                <option value="geraet-ab" data-brand="marke-xy">Gerät AB</option>
+                <option value="geraet-cd" data-brand="korg">Gerät CD</option>
+                <option value="geraet-ef" data-brand="moog">Gerät EF</option>
+                <option value="geraet-gh" data-brand="roland">Gerät GH</option>
+              </select>
+            </div>
+            <p class="filter-count" aria-live="polite"><strong class="js-filter-count">5</strong> <span class="js-filter-noun">Produkte</span></p>
+          </div>
+
+          <div class="product-grid">
+          <a class="product-card" href="produkt.html" data-brand="marke-xy" data-device="geraet-xy">
+            <span class="product-card__media"><img src="assets/img/psu-02.jpg" alt="" width="1300" height="863" loading="lazy"></span>
+            <span class="product-card__body">
+              <span class="product-card__fit">Marke XY, Gerät XY</span>
+              <span class="product-card__title">SCI Prophet VS NEW PSU</span>
+              <span class="stock stock--in">Vorrätig</span>
+              <span class="product-card__price">99,00&nbsp;€ – 975,00&nbsp;€<small>zzgl. MwSt.</small></span>
+            </span>
+          </a>
+          <a class="product-card" href="produkt.html" data-brand="marke-xy" data-device="geraet-ab">
+            <span class="product-card__media product-card__media--contain"><img src="assets/img/demo-produkt.png" alt="" width="228" height="167" loading="lazy"></span>
+            <span class="product-card__body">
+              <span class="product-card__fit">Marke XY, Gerät AB</span>
+              <span class="product-card__title">Produkt AB (Kopie)</span>
+              <span class="stock stock--out">Nicht vorrätig</span>
+              <span class="product-card__price">28,92&nbsp;€<small>zzgl. MwSt.</small></span>
+            </span>
+          </a>
+          <a class="product-card" href="produkt.html" data-brand="korg" data-device="geraet-cd">
+            <span class="product-card__media product-card__media--contain"><img src="assets/img/demo-produkt.png" alt="" width="228" height="167" loading="lazy"></span>
+            <span class="product-card__body">
+              <span class="product-card__fit">Korg, Gerät CD</span>
+              <span class="product-card__title">Produkt AB (Kopie) (Kopie) (Kopie)</span>
+              <span class="stock stock--in">Vorrätig</span>
+              <span class="product-card__price">28,92&nbsp;€<small>zzgl. MwSt.</small></span>
+            </span>
+          </a>
+          <a class="product-card" href="produkt.html" data-brand="moog" data-device="geraet-ef">
+            <span class="product-card__media product-card__media--contain"><img src="assets/img/demo-produkt.png" alt="" width="228" height="167" loading="lazy"></span>
+            <span class="product-card__body">
+              <span class="product-card__fit">Moog, Gerät EF</span>
+              <span class="product-card__title">Produkt XY</span>
+              <span class="stock stock--in">Vorrätig</span>
+              <span class="product-card__price">28,92&nbsp;€<small>zzgl. MwSt.</small></span>
+            </span>
+          </a>
+          <a class="product-card" href="produkt.html" data-brand="roland" data-device="geraet-gh">
+            <span class="product-card__media product-card__media--contain"><img src="assets/img/demo-produkt.png" alt="" width="228" height="167" loading="lazy"></span>
+            <span class="product-card__body">
+              <span class="product-card__fit">Roland, Gerät GH</span>
+              <span class="product-card__title">Produkt AB</span>
+              <span class="stock stock--in">Vorrätig</span>
+              <span class="product-card__price">28,92&nbsp;€<small>zzgl. MwSt.</small></span>
+            </span>
+          </a>
+          </div>
+
+          <div class="empty-note filter-empty js-filter-empty" hidden>
+            {{icon info}}
+            <p>Für diese Auswahl gibt es noch keine Netzteile. <button type="button" class="js-filter-reset">Filter zurücksetzen</button></p>
+          </div>
+        </div>
+      </div>
+    </div>

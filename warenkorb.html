@@ -42,7 +42,34 @@
 
       <nav class="main-nav" aria-label="Hauptmenü">
         <a href="marken.html?set=reparaturanleitung" data-nav="reparaturanleitung">Reparaturanleitungen</a>
-        <a href="marken.html" data-nav="ersatzteile">Ersatzteile</a>
+        <div class="nav-item js-mega">
+          <a href="marken.html" data-nav="ersatzteile">Ersatzteile</a>
+          <button class="nav-item__toggle" type="button" aria-expanded="false" aria-controls="mega-parts" aria-label="Untermenü Ersatzteile"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></button>
+          <div class="mega" id="mega-parts">
+            <div class="mega__col">
+              <p class="mega__title">Nach Marke</p>
+              <a href="marke.html">Korg</a>
+              <a href="marke.html">Moog</a>
+              <a href="marke.html">Roland</a>
+              <a href="marke.html">Marke XY</a>
+              <a class="mega__all" href="marken.html">Alle Marken</a>
+            </div>
+            <div class="mega__col">
+              <p class="mega__title">Nach Kategorie</p>
+              <div class="mega__grid">
+                <a href="kategorie.html"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z" /><path d="m2 22 3-3" /><path d="M7.5 13.5 10 11" /><path d="M10.5 16.5 13 14" /><path d="m18 3-4 4h6l-4 4" /></svg>Netzteile</a>
+                <a href="kategorie.html"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="M6 8h4" /><path d="M14 8h.01" /><path d="M18 8h.01" /><path d="M2 12h20" /><path d="M6 12v4" /><path d="M10 12v4" /><path d="M14 12v4" /><path d="M18 12v4" /></svg>Tastaturen &amp; Kontakte</a>
+                <a href="kategorie.html"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h4" /><path d="M12 21v-9" /><path d="M12 8V3" /><path d="M17 16h4" /><path d="M19 12V3" /><path d="M19 21v-5" /><path d="M3 14h4" /><path d="M5 10V3" /><path d="M5 21v-7" /></svg>Potis &amp; Fader</a>
+                <a href="kategorie.html"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="3" /><rect width="20" height="14" x="2" y="5" rx="7" /></svg>Schalter &amp; Taster</a>
+                <a href="kategorie.html"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg>Displays &amp; LEDs</a>
+                <a href="kategorie.html"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h4" /><path d="M10 17h4" /><path d="M10 7h4" /><path d="M18 12h2" /><path d="M18 18h2" /><path d="M18 6h2" /><path d="M4 12h2" /><path d="M4 18h2" /><path d="M4 6h2" /><rect x="6" y="2" width="12" height="20" rx="2" /></svg>ICs &amp; Chips</a>
+                <a href="kategorie.html"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M11 9h4a2 2 0 0 0 2-2V3" /><circle cx="9" cy="9" r="2" /><path d="M7 21v-4a2 2 0 0 1 2-2h4" /><circle cx="15" cy="15" r="2" /></svg>Platinen</a>
+                <a href="kategorie.html"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.3 7 8.7 5 8.7-5" /><path d="M12 22V12" /></svg>Gehäuse &amp; Mechanik</a>
+              </div>
+              <a class="mega__all" href="marken.html#kategorien">Alle Kategorien</a>
+            </div>
+          </div>
+        </div>
         <a href="marken.html?set=renovieranleitung" data-nav="renovieranleitung">Renovierung</a>
         <a href="gebrauchtgeraete.html" data-nav="gebrauchtgeraete">Gebrauchtgeräte</a>
       </nav>
@@ -71,7 +98,8 @@
       <nav class="wrap mobile-nav__inner" aria-label="Mobiles Menü">
         <a href="index.html" data-nav="home">Startseite</a>
         <a href="marken.html?set=reparaturanleitung" data-nav="reparaturanleitung">Reparaturanleitungen</a>
-        <a href="marken.html" data-nav="ersatzteile">Ersatzteile</a>
+        <a href="marken.html" data-nav="ersatzteile">Ersatzteile nach Marke</a>
+        <a href="marken.html#kategorien">Ersatzteile nach Kategorie</a>
         <a href="marken.html?set=renovieranleitung" data-nav="renovieranleitung">Renovierung</a>
         <a href="gebrauchtgeraete.html" data-nav="gebrauchtgeraete">Gebrauchtgeräte</a>
         <a href="reparatur-service.html" data-nav="reparaturservice">Reparaturservice</a>
@@ -127,7 +155,7 @@
                     </div>
                   </div>
                 </td>
-                <td class="num" data-label="Preis">146,37 €</td>
+                <td class="num" data-label="Preis">146,37&nbsp;€</td>
                 <td data-label="Anzahl">
                   <div class="qty qty--small">
                     <button type="button" data-step="-1" aria-label="Menge verringern"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></button>
@@ -135,7 +163,7 @@
                     <button type="button" data-step="1" aria-label="Menge erhöhen"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></svg></button>
                   </div>
                 </td>
-                <td class="num" data-label="Zwischensumme"><strong>146,37 €</strong></td>
+                <td class="num" data-label="Zwischensumme"><strong>146,37&nbsp;€</strong></td>
                 <td class="cart-remove"><button class="icon-btn" type="button" aria-label="SCI Prophet VS NEW PSU - A entfernen"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg></button></td>
               </tr>
             </tbody>
@@ -152,18 +180,18 @@
         <aside class="panel totals" aria-labelledby="h-totals">
           <h2 class="h3" id="h-totals">Warenkorb-Summe</h2>
           <table>
-            <tr><th scope="row">Zwischensumme</th><td>146,37 €</td></tr>
+            <tr><th scope="row">Zwischensumme</th><td>146,37&nbsp;€</td></tr>
             <tr>
               <th scope="row">Versand</th>
               <td>
                 <div class="ship-options">
-                  <label><input type="radio" name="shipping" checked> Versandkostenpauschale: 5,89 €</label>
+                  <label><input type="radio" name="shipping" checked> Versandkostenpauschale: 5,89&nbsp;€</label>
                   <label><input type="radio" name="shipping"> Kostenloser Versand</label>
                 </div>
                 <small class="muted">Versand nach Deutschland.</small>
               </td>
             </tr>
-            <tr class="total"><th scope="row">Gesamtsumme</th><td>152,26 €<small>(inkl. 24,31 € MwSt.)</small></td></tr>
+            <tr class="total"><th scope="row">Gesamtsumme</th><td>152,26&nbsp;€<small>(inkl. 24,31&nbsp;€ MwSt.)</small></td></tr>
           </table>
           <a class="btn btn--block" href="kasse.html">Weiter zur Kasse</a>
         </aside>

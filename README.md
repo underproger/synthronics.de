@@ -34,7 +34,8 @@ node build.mjs
 | `index.html` | Главная | `page-frontpage.php` + модули WPBakery |
 | `marken.html` | Выбор марки (`?set=` для разделов) | `page-markenoverview.php` |
 | `marke.html` | Устройства марки | `taxonomy-marken.php` (уровень марки) |
-| `geraet.html` | Запчасти к устройству | `taxonomy-marken.php` (уровень устройства) |
+| `geraet.html` | Запчасти к устройству + фильтр по категориям | `taxonomy-marken.php` (уровень устройства) |
+| `kategorie.html` | Категория товаров (пример: Netzteile) с фильтром по марке и устройству | новый: архив категории WooCommerce (`product_cat`) |
 | `produkt.html` | Товар с вариациями и табами | `woocommerce/content-single-product.php` |
 | `gebrauchtgeraete.html` | Б/у устройства | `woocommerce/archive-product.php` |
 | `reparaturanleitungen.html` / `reparaturanleitung.html` | Список и страница ремонтной инструкции | `archive-` / `single-reparaturanleitung.php` |
@@ -47,6 +48,23 @@ node build.mjs
 | `suche.html` | Результаты поиска | `search.php` |
 | `impressum.html`, `datenschutz.html`, `agb.html`, `versand.html`, `zahlungsoptionen.html`, `rueckgabe.html`, `faq.html` | Текстовые страницы | `page.php` |
 | `404.html` | Страница не найдена | — |
+
+## Каталог: марка и категория
+
+Запчасти можно найти двумя путями:
+
+1. **По марке:** Ersatzteile → марка → модель → все запчасти модели (`marken.html` → `marke.html` → `geraet.html`). На странице модели сверху есть чипсы категорий, например «все блоки питания этой модели».
+2. **По категории:** Ersatzteile → категория → все товары категории для всех марок (`kategorie.html`). Слева список категорий, сверху фильтр по марке и устройству; при выборе марки в списке устройств остаются только её модели.
+
+Вход в оба пути: выпадающее меню «Ersatzteile» в шапке (колонки «Nach Marke» и «Nach Kategorie»), блок «Oder wähle eine Kategorie» на странице Ersatzteile и блок «Kategorien» на главной. В карточке товара указаны категория и модель, к которой он подходит.
+
+Для WordPress это две независимые таксономии у товара:
+- `marken` (уже есть в старой теме): марка → модель, иерархия;
+- `product_cat` (стандартные категории WooCommerce): Netzteile, Tastaturen & Kontakte и т. д.
+
+Фильтр на странице категории — это запрос `product_cat` + `marken` (например, `?marke=korg&geraet=…`); в вёрстке он работает на JS по атрибутам `data-brand`, `data-device`, `data-cat` у карточек и понимает те же параметры в адресе.
+
+Список категорий — предложение, его нужно согласовать с клиентом: Netzteile, Tastaturen & Kontakte, Potis & Fader, Schalter & Taster, Displays & LEDs, ICs & Chips, Platinen, Gehäuse & Mechanik.
 
 Разделы каталога, как на старом сайте, переключаются параметром `?set=`: `reparaturanleitung`, `renovieranleitung`, `synthiefotos`, `chipsfotos`; без параметра это «Ersatzteile».
 

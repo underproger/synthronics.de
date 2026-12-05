@@ -44,6 +44,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 img, svg, video { display: block; max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
 a { color: var(--pcb); text-underline-offset: .18em; text-decoration-thickness: 1px; }
 a:hover { color: var(--pcb-dark); }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -165,13 +166,13 @@ main { display: block; }
 .brand img { width: auto; height: 34px; }
 
 .main-nav { display: flex; align-items: center; gap: 4px; }
-.main-nav a {
+.main-nav > a, .nav-item > a {
   position: relative; display: inline-flex; align-items: center;
   padding: 10px 12px; border-radius: var(--r-ctl);
   color: var(--ink); font-weight: 500; font-size: .98rem; text-decoration: none;
 }
-.main-nav a:hover { background: var(--alu); color: var(--ink); }
-.main-nav a[aria-current="page"]::before {
+.main-nav > a:hover, .nav-item > a:hover { background: var(--alu); color: var(--ink); }
+.main-nav > a[aria-current="page"]::before, .nav-item > a[aria-current="page"]::before {
   content: ""; position: absolute; left: 50%; top: 2px; translate: -50% 0;
   width: 6px; height: 6px; border-radius: 50%;
   background: var(--led); box-shadow: 0 0 6px rgb(245 162 0 / 70%);
@@ -649,11 +650,82 @@ main { display: block; }
 .section-title { margin-bottom: 24px; }
 .related { margin-top: clamp(56px, 8vw, 96px); }
 
+/* ---------- Mega-Menü „Ersatzteile“ ---------- */
+.nav-item { position: relative; display: flex; align-items: center; }
+.nav-item__toggle {
+  display: grid; place-items: center; width: 26px; height: 34px; margin-left: -8px; padding: 0;
+  border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer;
+}
+.nav-item__toggle:hover { background: var(--alu); color: var(--ink); }
+.nav-item__toggle .icon { width: 16px; height: 16px; transition: rotate .15s; }
+.nav-item:hover .nav-item__toggle .icon, .nav-item__toggle[aria-expanded="true"] .icon { rotate: 180deg; }
+.mega {
+  position: absolute; top: calc(100% + 18px); left: -16px; z-index: 60;
+  display: none; grid-template-columns: 180px minmax(0, 1fr); gap: 28px; width: 740px; padding: 24px 26px;
+  border: 1px solid var(--line); border-radius: var(--r-card); background: #fff;
+  box-shadow: 0 28px 56px -28px rgb(0 0 0 / 30%);
+}
+.mega::before { content: ""; position: absolute; left: 0; right: 0; top: -20px; height: 20px; }
+.nav-item:hover .mega, .mega.is-open { display: grid; }
+.mega__col { display: flex; flex-direction: column; }
+.mega__col + .mega__col { padding-left: 28px; border-left: 1px solid var(--line); }
+.mega__title { margin: 0 0 8px; color: var(--muted); font-size: .8125rem; font-weight: 600; }
+.mega__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
+.mega a {
+  display: flex; align-items: center; gap: 10px; margin: 0 -8px; padding: 8px;
+  border-radius: 6px; color: var(--ink); font-size: .9375rem; font-weight: 500; text-decoration: none;
+}
+.mega a:hover { background: var(--alu); color: var(--ink); }
+.mega a .icon { width: 18px; height: 18px; color: var(--pcb); }
+.mega .mega__all { margin-top: 8px; color: var(--pcb); font-weight: 600; }
+
+/* ---------- Kategorien ---------- */
+.category-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.category-card {
+  display: flex; align-items: center; gap: 14px; min-height: 80px; padding: 14px 18px;
+  border: 1px solid var(--line); border-radius: var(--r-card); background: #fff;
+  color: var(--ink); text-decoration: none;
+}
+.category-card:hover { border-color: var(--ink); color: var(--ink); }
+.category-card__icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 10px; background: var(--ink); color: #fff; flex: none; box-shadow: inset 0 -3px 0 rgb(255 255 255 / 14%); }
+.category-card__icon .icon { width: 23px; height: 23px; }
+.category-card__name { font-family: var(--font-display); font-weight: 600; font-stretch: 112%; font-size: 1.02rem; line-height: 1.2; }
+.category-card__chevron { margin-left: auto; width: 20px; height: 20px; color: var(--muted); }
+.category-card:hover .category-card__chevron { color: var(--pcb); }
+.catalog-categories { margin-top: clamp(48px, 6vw, 72px); }
+.aside-links a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.aside-links a[aria-current="page"] .icon:first-child { color: var(--led); }
+
+/* ---------- Filter (Marke, Gerät, Kategorie) ---------- */
+.filter-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 28px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.filter-group { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.filter-label { color: var(--muted); font-size: .8125rem; font-weight: 600; }
+.filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.filter-chip {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 999px; background: #fff;
+  color: var(--ink); font-size: .9375rem; font-weight: 500; cursor: pointer;
+}
+.filter-chip:hover { background: var(--alu); }
+.filter-chip[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+.filter-chip[disabled] { opacity: .45; cursor: default; }
+.filter-chip__count { color: var(--muted); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.filter-chip[aria-pressed="true"] .filter-chip__count { color: #b9bfb9; }
+.filter-select { min-width: 210px; min-height: 40px; padding: 8px 38px 8px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: .9375rem; appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235e655e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 14px center no-repeat; color: var(--ink); }
+.filter-select:focus { outline: 0; border-color: var(--pcb); box-shadow: 0 0 0 3px var(--pcb-tint); }
+.filter-count { margin: 0 0 8px auto; color: var(--muted); font-size: .9375rem; }
+.filter-count strong { color: var(--ink); }
+.product-card__fit { color: var(--muted); font-size: .8125rem; }
+.product-card[hidden] { display: none; }
+.filter-empty { margin-top: 8px; }
+.filter-empty button { padding: 0; border: 0; background: none; color: var(--pcb); font-weight: 600; text-decoration: underline; cursor: pointer; }
+.section--flush-top { padding-top: 0; }
+
 /* =========================================================================
    Responsive
    ========================================================================= */
 @media (max-width: 1180px) {
-  .main-nav a { padding-inline: 9px; font-size: .9375rem; }
+  .main-nav > a, .nav-item > a { padding-inline: 9px; font-size: .9375rem; }
   .brand img { height: 30px; }
   .site-header__inner { gap: 20px; }
 }
@@ -666,6 +738,7 @@ main { display: block; }
   .hero__media { order: -1; }
   .hero__media img { aspect-ratio: 16 / 9; }
   .with-aside { grid-template-columns: minmax(0, 1fr); }
+  .with-aside > aside { order: 2; }
   .aside-card { position: static; display: grid; grid-template-columns: 220px 1fr; }
   .aside-card__media { aspect-ratio: auto; height: 100%; }
   .product { grid-template-columns: minmax(0, 1fr); }
@@ -688,6 +761,12 @@ main { display: block; }
   .product-card__title { font-size: .9375rem; }
   .set-switch { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; }
   .set-switch a { flex: none; }
+  .filter-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; }
+  .filter-chip { flex: none; }
+  .filter-group { width: 100%; }
+  .filter-select { width: 100%; }
+  .filter-count { margin-left: 0; }
+  .category-grid { grid-template-columns: minmax(0, 1fr); }
   .display, .h1 { font-stretch: 118%; }
   .hero__title { font-stretch: 122%; }
   .features, .facts__list, .form-grid, .about, .contact, .account { grid-template-columns: minmax(0, 1fr); }

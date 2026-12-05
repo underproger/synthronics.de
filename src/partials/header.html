@@ -19,7 +19,34 @@
 
       <nav class="main-nav" aria-label="Hauptmenü">
         <a href="marken.html?set=reparaturanleitung" data-nav="reparaturanleitung">Reparaturanleitungen</a>
-        <a href="marken.html" data-nav="ersatzteile">Ersatzteile</a>
+        <div class="nav-item js-mega">
+          <a href="marken.html" data-nav="ersatzteile">Ersatzteile</a>
+          <button class="nav-item__toggle" type="button" aria-expanded="false" aria-controls="mega-parts" aria-label="Untermenü Ersatzteile">{{icon chevron-down}}</button>
+          <div class="mega" id="mega-parts">
+            <div class="mega__col">
+              <p class="mega__title">Nach Marke</p>
+              <a href="marke.html">Korg</a>
+              <a href="marke.html">Moog</a>
+              <a href="marke.html">Roland</a>
+              <a href="marke.html">Marke XY</a>
+              <a class="mega__all" href="marken.html">Alle Marken</a>
+            </div>
+            <div class="mega__col">
+              <p class="mega__title">Nach Kategorie</p>
+              <div class="mega__grid">
+                <a href="kategorie.html">{{icon plug-zap}}Netzteile</a>
+                <a href="kategorie.html">{{icon keyboard-music}}Tastaturen &amp; Kontakte</a>
+                <a href="kategorie.html">{{icon sliders-vertical}}Potis &amp; Fader</a>
+                <a href="kategorie.html">{{icon toggle-left}}Schalter &amp; Taster</a>
+                <a href="kategorie.html">{{icon monitor}}Displays &amp; LEDs</a>
+                <a href="kategorie.html">{{icon microchip}}ICs &amp; Chips</a>
+                <a href="kategorie.html">{{icon circuit-board}}Platinen</a>
+                <a href="kategorie.html">{{icon box}}Gehäuse &amp; Mechanik</a>
+              </div>
+              <a class="mega__all" href="marken.html#kategorien">Alle Kategorien</a>
+            </div>
+          </div>
+        </div>
         <a href="marken.html?set=renovieranleitung" data-nav="renovieranleitung">Renovierung</a>
         <a href="gebrauchtgeraete.html" data-nav="gebrauchtgeraete">Gebrauchtgeräte</a>
       </nav>
@@ -48,7 +75,8 @@
       <nav class="wrap mobile-nav__inner" aria-label="Mobiles Menü">
         <a href="index.html" data-nav="home">Startseite</a>
         <a href="marken.html?set=reparaturanleitung" data-nav="reparaturanleitung">Reparaturanleitungen</a>
-        <a href="marken.html" data-nav="ersatzteile">Ersatzteile</a>
+        <a href="marken.html" data-nav="ersatzteile">Ersatzteile nach Marke</a>
+        <a href="marken.html#kategorien">Ersatzteile nach Kategorie</a>
         <a href="marken.html?set=renovieranleitung" data-nav="renovieranleitung">Renovierung</a>
         <a href="gebrauchtgeraete.html" data-nav="gebrauchtgeraete">Gebrauchtgeräte</a>
         <a href="reparatur-service.html" data-nav="reparaturservice">Reparaturservice</a>

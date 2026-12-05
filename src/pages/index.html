@@ -31,7 +31,16 @@
       </div>
     </section>
 
-    <section class="section" aria-label="Unsere Bereiche">
+    <section class="section" aria-labelledby="h-kategorien">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="h2" id="h-kategorien">Kategorien</h2>
+        </div>
+{{> category-cards}}
+      </div>
+    </section>
+
+    <section class="section section--flush-top" aria-label="Unsere Bereiche">
       <div class="wrap features">
         <article class="feature">
           <span class="feature__key">{{icon puzzle}}</span>

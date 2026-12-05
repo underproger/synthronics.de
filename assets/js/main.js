@@ -54,6 +54,7 @@
     $$('[data-set-link="brand"]').forEach((a) => { a.href = `marke.html${query}`; });
     $$('[data-set-link="device"]').forEach((a) => { a.href = SETS[set].device; });
     $$('.js-set-crumb').forEach((a) => { a.textContent = SETS[set].label; a.href = `marken.html${query}`; });
+    $$('[data-set-only]').forEach((el) => { el.hidden = el.dataset.setOnly !== set; });
   }
 
   /* ---------- Schnellfilter für Listen ---------- */
@@ -72,6 +73,78 @@
       });
       if (empty) empty.hidden = shown > 0;
     });
+  });
+
+  /* ---------- Mega-Menü „Ersatzteile“ ---------- */
+  $$('.js-mega').forEach((item) => {
+    const btn = $('.nav-item__toggle', item);
+    const panel = $('.mega', item);
+    const set = (open) => { btn.setAttribute('aria-expanded', String(open)); panel.classList.toggle('is-open', open); };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    item.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('is-open')) { set(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (!item.contains(e.target)) set(false); });
+  });
+
+  /* ---------- Katalogfilter: Marke, Gerät, Kategorie ---------- */
+  $$('.js-catalog-filter').forEach((box) => {
+    const items = $$('.product-card', box);
+    const chips = $$('.filter-chip[data-filter]', box);
+    const select = $('select[data-filter]', box);
+    const countEl = $('.js-filter-count', box);
+    const nounEl = $('.js-filter-noun', box);
+    const empty = $('.js-filter-empty', box);
+    const state = { brand: '', device: '', cat: '' };
+    const params = new URLSearchParams(location.search);
+    if (params.get('marke')) state.brand = params.get('marke');
+    if (params.get('geraet')) state.device = params.get('geraet');
+    if (params.get('kategorie')) state.cat = params.get('kategorie');
+
+    // counts on chips, chips without products are disabled
+    chips.forEach((c) => {
+      if (!c.dataset.value) return;
+      const n = items.filter((it) => it.dataset[c.dataset.filter] === c.dataset.value).length;
+      const span = document.createElement('span');
+      span.className = 'filter-chip__count';
+      span.textContent = n;
+      c.append(' ', span);
+      if (!n) c.disabled = true;
+    });
+
+    const apply = () => {
+      if (select) {
+        // only devices of the chosen brand
+        Array.from(select.options).forEach((o) => { o.hidden = !!(o.value && state.brand && o.dataset.brand !== state.brand); });
+        const cur = select.selectedOptions[0];
+        if (state.device && cur && cur.hidden) state.device = '';
+        select.value = state.device;
+      }
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(state[c.dataset.filter] === c.dataset.value)));
+      let shown = 0;
+      items.forEach((it) => {
+        const ok = ['brand', 'device', 'cat'].every((k) => !state[k] || it.dataset[k] === state[k]);
+        it.hidden = !ok;
+        if (ok) shown += 1;
+      });
+      if (countEl) countEl.textContent = shown;
+      if (nounEl) nounEl.textContent = shown === 1 ? 'Produkt' : 'Produkte';
+      if (empty) empty.hidden = shown > 0;
+    };
+
+    chips.forEach((c) => c.addEventListener('click', () => {
+      state[c.dataset.filter] = c.dataset.value;
+      if (c.dataset.filter === 'brand') state.device = '';
+      apply();
+    }));
+    select?.addEventListener('change', () => {
+      state.device = select.value;
+      const o = select.selectedOptions[0];
+      if (o && o.dataset.brand) state.brand = o.dataset.brand;
+      apply();
+    });
+    $$('.js-filter-reset', box).forEach((b) => b.addEventListener('click', () => {
+      state.brand = ''; state.device = ''; state.cat = ''; apply();
+    }));
+    apply();
   });
 
   /* ---------- Lightbox ---------- */
