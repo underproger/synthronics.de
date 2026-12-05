@@ -1,4 +1,4 @@
-<!--{"title": "Which brand are you looking for?", "nav": "spare-parts", "bodyClass": "page-catalogue js-set-page", "setBase": "brands.html"}-->
+<!--{"title": "Spare parts", "nav": "spare-parts", "bodyClass": "page-catalogue js-set-page", "setBase": "brands.html"}-->
 {{> searchband}}
     <div class="wrap pb-section">
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -9,20 +9,15 @@
       </nav>
 
       <header class="page-head">
-        <h1 class="display">Which brand are you looking for?</h1>
+        <h1 class="display">Which instrument do you need parts for?</h1>
       </header>
 
 {{> set-switch}}
 
-      <div class="brand-grid">
-        <a class="brand-card" href="brand.html" data-set-link="brand"><span class="brand-card__name">Korg</span>{{icon chevron-right brand-card__chevron}}</a>
-        <a class="brand-card" href="brand.html" data-set-link="brand"><span class="brand-card__name">Moog</span>{{icon chevron-right brand-card__chevron}}</a>
-        <a class="brand-card" href="brand.html" data-set-link="brand"><span class="brand-card__name">Roland</span>{{icon chevron-right brand-card__chevron}}</a>
-        <a class="brand-card" href="brand.html" data-set-link="brand"><span class="brand-card__name">Brand XY</span>{{icon chevron-right brand-card__chevron}}</a>
-      </div>
+        {{catalog:typeCards}}
 
       <section class="catalog-categories" id="categories" data-set-only="spare-parts" aria-labelledby="h-categories">
-        <h2 class="h2 section-title" id="h-categories">Or choose a category</h2>
+        <h2 class="h2 section-title" id="h-categories">Or choose a product category</h2>
 {{> category-cards}}
       </section>
     </div>

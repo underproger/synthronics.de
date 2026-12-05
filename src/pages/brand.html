@@ -1,41 +1,20 @@
-<!--{"title": "Brand XY – choose your model", "nav": "spare-parts", "bodyClass": "page-catalogue js-set-page", "setBase": "brand.html"}-->
+<!--{"title": "Roland synthesizers", "nav": "spare-parts", "bodyClass": "page-catalogue page-type js-set-page", "setBase": "brand.html"}-->
 {{> searchband}}
     <div class="wrap pb-section">
       <nav class="crumbs" aria-label="Breadcrumb">
         <ol>
           <li><a href="index.html">Home</a></li>
           <li><a class="js-set-crumb" href="brands.html">Spare parts</a></li>
-          <li><span aria-current="page">Brand XY</span></li>
+          <li><a href="synthesizers.html" data-set-keep>Synthesizers</a></li>
+          <li><span aria-current="page">Roland</span></li>
         </ol>
       </nav>
 
       <header class="page-head">
-        <span class="page-head__context">Brand XY</span>
-        <h1 class="display">Choose your model</h1>
+        <span class="page-head__context">Synthesizers</span>
+        <h1 class="display">Roland</h1>
       </header>
 
 {{> set-switch}}
-
-      <div class="device-grid">
-        <a class="device-card" href="model.html" data-set-link="model">
-          <span class="device-card__media"><img src="assets/img/demo-model.png" alt="" width="309" height="138" loading="lazy"></span>
-          <span class="device-card__body"><span class="device-card__name">Model XY</span>{{icon chevron-right}}</span>
-        </a>
-        <a class="device-card" href="model.html" data-set-link="model">
-          <span class="device-card__media"><img src="assets/img/demo-model.png" alt="" width="309" height="138" loading="lazy"></span>
-          <span class="device-card__body"><span class="device-card__name">Model AB</span>{{icon chevron-right}}</span>
-        </a>
-        <a class="device-card" href="model.html" data-set-link="model">
-          <span class="device-card__media"><img src="assets/img/demo-model.png" alt="" width="309" height="138" loading="lazy"></span>
-          <span class="device-card__body"><span class="device-card__name">Model CD</span>{{icon chevron-right}}</span>
-        </a>
-        <a class="device-card" href="model.html" data-set-link="model">
-          <span class="device-card__media"><img src="assets/img/demo-model.png" alt="" width="309" height="138" loading="lazy"></span>
-          <span class="device-card__body"><span class="device-card__name">Model EF</span>{{icon chevron-right}}</span>
-        </a>
-        <a class="device-card" href="model.html" data-set-link="model">
-          <span class="device-card__media"><img src="assets/img/demo-model.png" alt="" width="309" height="138" loading="lazy"></span>
-          <span class="device-card__body"><span class="device-card__name">Model GH</span>{{icon chevron-right}}</span>
-        </a>
-      </div>
+{{catalog:brandSeries:synthesizers:roland}}
     </div>

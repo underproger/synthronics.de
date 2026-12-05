@@ -15,10 +15,10 @@
             <button class="menu-main__link menu-group__toggle" type="button" aria-expanded="false" aria-controls="menu-parts">Spare parts{{icon chevron-down}}</button>
             <div class="menu-group__body" id="menu-parts">
               <div class="menu-group__inner">
-                <p class="menu-group__title">By brand</p>
-                <div class="menu-group__links">
-{{> brand-links}}
-                  <a class="menu-group__all" href="brands.html">All brands</a>
+                <p class="menu-group__title">By instrument</p>
+                <div class="menu-group__links menu-group__links--single">
+{{catalog:instrumentLinks}}
+                  <a class="menu-group__all" href="brands.html">All spare parts</a>
                 </div>
                 <p class="menu-group__title">By category</p>
                 <div class="menu-group__links menu-group__links--single">

@@ -97,7 +97,10 @@
     });
     $$('[data-nav][aria-current]').forEach((a) => a.removeAttribute('aria-current'));
     $$(`[data-nav="${set}"]`).forEach((a) => a.setAttribute('aria-current', 'page'));
-    $$('[data-set-link="brand"]').forEach((a) => { a.href = `brand.html${query}`; });
+    $$('[data-set-keep]').forEach((a) => {
+      const [path, hash] = a.getAttribute('href').split('#');
+      a.href = path.split('?')[0] + query + (hash ? `#${hash}` : '');
+    });
     $$('[data-set-link="model"]').forEach((a) => { a.href = SETS[set].model; });
     $$('.js-set-crumb').forEach((a) => { a.textContent = SETS[set].label; a.href = `brands.html${query}`; });
     $$('[data-set-only]').forEach((el) => { el.hidden = el.dataset.setOnly !== set; });
@@ -121,46 +124,51 @@
     });
   });
 
-  /* ---------- catalogue filter: brand, model, category ---------- */
+  /* ---------- catalogue filter: instrument, brand, model, category (faceted counts) ---------- */
   $$('.js-catalog-filter').forEach((box) => {
+    const KEYS = ['type', 'brand', 'model', 'cat'];
     const items = $$('.product-card', box);
     const chips = $$('.filter-chip[data-filter]', box);
     const select = $('select[data-filter]', box);
     const countEl = $('.js-filter-count', box);
     const nounEl = $('.js-filter-noun', box);
     const empty = $('.js-filter-empty', box);
-    const state = { brand: '', model: '', cat: '' };
+    const state = { type: '', brand: '', model: '', cat: '' };
     const params = new URLSearchParams(location.search);
-    ['brand', 'model', 'cat'].forEach((k) => { if (params.get(k)) state[k] = params.get(k); });
+    KEYS.forEach((k) => { if (params.get(k)) state[k] = params.get(k); });
+    const matches = (it, except) => KEYS.every((k) => k === except || !state[k] || it.dataset[k] === state[k]);
 
     chips.forEach((c) => {
       if (!c.dataset.value) return;
-      const n = items.filter((it) => it.dataset[c.dataset.filter] === c.dataset.value).length;
       const span = document.createElement('span');
       span.className = 'filter-chip__count';
-      span.textContent = n;
       c.append(' ', span);
-      if (!n) c.disabled = true;
     });
 
     const apply = (animate) => {
+      // counts per option take the other active filters into account
+      chips.forEach((c) => {
+        if (!c.dataset.value) return;
+        const key = c.dataset.filter;
+        const n = items.filter((it) => matches(it, key) && it.dataset[key] === c.dataset.value).length;
+        $('.filter-chip__count', c).textContent = n;
+        c.disabled = n === 0 && state[key] !== c.dataset.value;
+      });
       if (select) {
-        Array.from(select.options).forEach((o) => { o.hidden = !!(o.value && state.brand && o.dataset.brand !== state.brand); });
-        const cur = Array.from(select.options).find((o) => o.value === state.model);
-        if (state.model && (!cur || cur.hidden)) state.model = '';
+        Array.from(select.options).forEach((o) => {
+          o.hidden = !!o.value && !items.some((it) => matches(it, 'model') && it.dataset.model === o.value);
+        });
         select.value = state.model;
       }
       chips.forEach((c) => c.setAttribute('aria-pressed', String(state[c.dataset.filter] === c.dataset.value)));
       let shown = 0;
       items.forEach((it) => {
-        const ok = ['brand', 'model', 'cat'].every((k) => !state[k] || it.dataset[k] === state[k]);
+        const ok = matches(it);
         const wasHidden = it.hidden;
         it.hidden = !ok;
         if (ok) {
           shown += 1;
-          if (animate && wasHidden !== false && !reduceMotion) {
-            it.classList.remove('is-entering'); void it.offsetWidth; it.classList.add('is-entering');
-          }
+          if (animate && wasHidden && !reduceMotion) { it.classList.remove('is-entering'); void it.offsetWidth; it.classList.add('is-entering'); }
         }
       });
       if (countEl) countEl.textContent = shown;
@@ -168,19 +176,35 @@
       if (empty) empty.hidden = shown > 0;
     };
     chips.forEach((c) => c.addEventListener('click', () => {
-      state[c.dataset.filter] = c.dataset.value;
-      if (c.dataset.filter === 'brand') state.model = '';
+      const key = c.dataset.filter;
+      state[key] = c.dataset.value;
+      if (key === 'type' || key === 'brand') state.model = '';
+      if (key === 'type' && state.brand && !items.some((it) => matches(it) )) state.brand = '';
       apply(true);
     }));
     select?.addEventListener('change', () => {
       state.model = select.value;
-      const o = select.selectedOptions[0];
-      if (o && o.dataset.brand) state.brand = o.dataset.brand;
+      const it = items.find((x) => x.dataset.model === state.model);
+      if (it) { state.brand = it.dataset.brand || state.brand; state.type = it.dataset.type || state.type; }
       apply(true);
     });
-    $$('.js-filter-reset', box).forEach((b) => b.addEventListener('click', () => { state.brand = ''; state.model = ''; state.cat = ''; apply(true); }));
+    $$('.js-filter-reset', box).forEach((b) => b.addEventListener('click', () => { KEYS.forEach((k) => { state[k] = ''; }); apply(true); }));
     items.forEach((it) => { it.hidden = false; });
     apply(false);
+  });
+
+  /* ---------- jump nav: highlight the brand or series in view ---------- */
+  $$('.jump-nav').forEach((nav) => {
+    const links = $$('a[href^="#"]', nav);
+    const targets = links.map((a) => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+    if (!('IntersectionObserver' in window) || !targets.length) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((a) => a.classList.toggle('is-current', a.getAttribute('href') === `#${e.target.id}`));
+      });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    targets.forEach((t) => io.observe(t));
   });
 
   /* ---------- lightbox ---------- */

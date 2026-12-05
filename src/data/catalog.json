@@ -1,0 +1,77 @@
+{
+  "categories": [
+    { "id": "pcbs", "name": "Printed circuit boards", "short": "PCBs", "note": "PCBs", "icon": "circuit-board" },
+    { "id": "psus", "name": "Power supply units", "short": "PSUs", "note": "PSUs", "icon": "plug-zap" },
+    { "id": "knobs", "name": "Knobs", "short": "Knobs", "note": "For switches and potentiometers", "icon": "circle-dot" },
+    { "id": "electronic-parts", "name": "Electronic parts", "short": "Electronic parts", "note": "Switches, potentiometers, ICs, transistors", "icon": "microchip" },
+    { "id": "dust-covers", "name": "Dust cover sets", "short": "Dust covers", "note": "For switches and potentiometers", "icon": "layers" },
+    { "id": "keyboards", "name": "Keyboards", "short": "Keybeds", "note": "Keybeds", "icon": "keyboard-music" },
+    { "id": "harnesses", "name": "Harnesses", "short": "Harnesses", "note": "Cable bundles and wires", "icon": "cable" },
+    { "id": "enclosures", "name": "Enclosures & co.", "short": "Enclosures", "note": "Wooden chassis and metal panels", "icon": "box" }
+  ],
+  "types": [
+    {
+      "id": "synthesizers",
+      "page": "synthesizers.html",
+      "name": "Synthesizers",
+      "icon": "piano",
+      "lead": "Replacement parts for vintage analog synthesizers.",
+      "brands": [
+        {
+          "id": "roland",
+          "name": "Roland",
+          "series": [
+            { "name": "Juno series", "models": ["Juno-1", "Juno-2", "Juno-6 (JU-6)", "Juno-60 (JU-60)", "Juno-106 (JU-106)"] },
+            { "name": "Jupiter series", "models": ["Jupiter 4 (JP-4)", "Jupiter 6 (JP-6)", "Jupiter 8 (JP-8)"] },
+            { "name": "MKS series", "models": ["MKS-7", "MKS-20", "MKS-50", "MKS-80"] },
+            { "name": "Programmers", "models": ["MPG-80", "PG-800", "PG-1000"] },
+            { "name": "RS series", "models": ["RS-09", "RS-505"] },
+            { "name": "SH series", "models": ["SH-2", "SH-3", "SH-5", "SH-7", "SH-09", "SH-101", "SH-1000"] },
+            { "name": "More Roland synthesizers", "models": ["JD-800", "JX-3P", "JX-8P", "JX-10", "Promars (MRS-2)", "System 100", "TB-303", "VP-330"] }
+          ]
+        },
+        { "id": "korg", "name": "KORG", "models": ["770", "DW-6000", "Mono/Poly", "MS-10", "MS-20", "MS-50", "Polysix", "Poly 61", "Poly 800", "PS-3100", "PS-3200", "PS-3300", "Trident (all revs)", "VC-10"] },
+        { "id": "oberheim", "name": "Oberheim", "models": ["Matrix 6", "Matrix 12", "Matrix 1000", "Xpander", "OB-1", "OB-8", "OB-Mx", "OB-Sx", "OB-X", "OB-Xa", "TVS", "EVS", "SEM"] },
+        { "id": "sequential", "name": "Sequential Circuits (SCI)", "models": ["Pro One", "Prophet 5", "Prophet 10", "Prophet 600", "Prophet 2000", "Prophet T8", "Prophet VS", "Sixtrak"] },
+        { "id": "yamaha", "name": "Yamaha", "models": ["CS-5", "CS-10", "CS-15D", "CS-20M", "CS-40M", "CS-50", "CS-60", "CS-70M", "CS-80", "DX-1", "DX-5", "DX-7", "DX-21", "FB-01"] },
+        { "id": "moog", "name": "Moog", "models": ["Little Phatty", "Memorymoog", "Minimoog", "Prodigy", "Rogue", "Sonic Six", "Polymoog"] },
+        { "id": "kawai", "name": "Kawai / Teisco", "models": ["K4", "S-100F", "S-100P", "SX-210", "SX-240", "SX-400", "S-110F"] },
+        { "id": "arp", "name": "ARP", "models": ["2600", "Axxe", "Odyssey", "Omni", "Quadra"] },
+        { "id": "elka", "name": "Elka", "models": ["Synthex"] },
+        { "id": "other", "name": "Other brands", "models": ["Crumar Bit One / 99", "Elektronika EM-4", "PPG Wave", "E-mu Emulator I, II, III", "Godwin String Concert", "LOGAN String Melody II", "Siel Mono"] }
+      ]
+    },
+    {
+      "id": "effects-units",
+      "page": "effects-units.html",
+      "name": "Effects units",
+      "icon": "audio-waveform",
+      "lead": "Replacement parts for vintage effects units.",
+      "brands": [
+        { "id": "ams", "name": "AMS", "models": ["DMX 15-80 (all revs)", "RMX 16 (all revs)"] },
+        { "id": "boss", "name": "Boss", "models": ["PH-2", "RPH-10"] },
+        { "id": "deltalab", "name": "Deltalab", "models": ["DL-2"] },
+        { "id": "dytronics", "name": "Dytronics", "models": ["CS-5"] },
+        { "id": "eventide", "name": "Eventide", "models": ["H969", "H3000", "H3500"] },
+        { "id": "ibanez", "name": "Ibanez", "models": ["AD-202", "AD-230", "FL-9", "UE-405"] },
+        { "id": "lexicon", "name": "Lexicon", "models": ["200", "224"] },
+        { "id": "roland", "name": "Roland", "models": ["PH-830", "RE-301", "RE-501", "SPH-323"] }
+      ]
+    },
+    {
+      "id": "drum-machines",
+      "page": "drum-machines.html",
+      "name": "Drum machines",
+      "icon": "drum",
+      "lead": "Replacement parts for vintage drum machines.",
+      "brands": [
+        { "id": "e-mu", "name": "E-mu", "models": ["SP-12", "SP-1200"] },
+        { "id": "linn", "name": "Linn Electronics", "models": ["Linndrum", "LD-1"] },
+        { "id": "oberheim", "name": "Oberheim", "models": ["DMX"] },
+        { "id": "pearl", "name": "Pearl", "models": ["Syncussion SY-1"] },
+        { "id": "roland", "name": "Roland", "models": ["CR-68", "CR-78", "TR-606", "TR-707", "TR-808", "TR-909"] },
+        { "id": "sequential", "name": "Sequential Circuits (SCI)", "models": ["Drumtraks"] }
+      ]
+    }
+  ]
+}

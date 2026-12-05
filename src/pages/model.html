@@ -1,25 +1,26 @@
-<!--{"title": "Model XY – choose your spare part", "nav": "spare-parts", "bodyClass": "page-catalogue"}-->
+<!--{"title": "Prophet VS – spare parts", "nav": "spare-parts", "bodyClass": "page-catalogue"}-->
 {{> searchband}}
     <div class="wrap pb-section">
       <nav class="crumbs" aria-label="Breadcrumb">
         <ol>
           <li><a href="index.html">Home</a></li>
           <li><a href="brands.html">Spare parts</a></li>
-          <li><a href="brand.html">Brand XY</a></li>
-          <li><span aria-current="page">Model XY</span></li>
+          <li><a href="synthesizers.html">Synthesizers</a></li>
+          <li><a href="synthesizers.html#synthesizers-sequential">Sequential Circuits (SCI)</a></li>
+          <li><span aria-current="page">Prophet VS</span></li>
         </ol>
       </nav>
 
       <header class="page-head">
-        <span class="page-head__context">Model XY</span>
-        <h1 class="display">Choose your spare part</h1>
+        <span class="page-head__context">Sequential Circuits (SCI)</span>
+        <h1 class="display">Prophet VS</h1>
       </header>
 
       <div class="with-aside">
         <aside class="aside-card" aria-label="About this model">
-          <div class="aside-card__media"><img src="assets/img/demo-model.png" alt="Model XY" width="309" height="138"></div>
+          <div class="aside-card__media model-photo">{{icon piano model-card__placeholder}}<span class="model-photo__label">Model photo</span></div>
           <div class="aside-card__body">
-            <p class="aside-card__title">Model XY</p>
+            <p class="aside-card__title">Prophet VS</p>
             <nav class="aside-links" aria-label="More for this model">
               <a href="repair-guides.html">{{icon wrench}}Repair guides{{icon chevron-right}}</a>
               <a href="restoration-guides.html">{{icon paintbrush}}Restoration guides{{icon chevron-right}}</a>
@@ -35,52 +36,56 @@
               <span class="filter-label" id="f-cat">Category</span>
               <div class="filter-chips">
                 <button class="filter-chip" type="button" data-filter="cat" data-value="" aria-pressed="true">All</button>
-                <button class="filter-chip" type="button" data-filter="cat" data-value="power-supplies" aria-pressed="false">Power supplies</button>
-                <button class="filter-chip" type="button" data-filter="cat" data-value="pots-faders" aria-pressed="false">Pots &amp; faders</button>
-                <button class="filter-chip" type="button" data-filter="cat" data-value="switches" aria-pressed="false">Switches &amp; buttons</button>
-                <button class="filter-chip" type="button" data-filter="cat" data-value="ics" aria-pressed="false">ICs &amp; chips</button>
+                <button class="filter-chip" type="button" data-filter="cat" data-value="pcbs" aria-pressed="false">Printed circuit boards</button>
+                <button class="filter-chip" type="button" data-filter="cat" data-value="psus" aria-pressed="false">Power supply units</button>
+                <button class="filter-chip" type="button" data-filter="cat" data-value="knobs" aria-pressed="false">Knobs</button>
+                <button class="filter-chip" type="button" data-filter="cat" data-value="electronic-parts" aria-pressed="false">Electronic parts</button>
+                <button class="filter-chip" type="button" data-filter="cat" data-value="dust-covers" aria-pressed="false">Dust cover sets</button>
+                <button class="filter-chip" type="button" data-filter="cat" data-value="keyboards" aria-pressed="false">Keyboards</button>
+                <button class="filter-chip" type="button" data-filter="cat" data-value="harnesses" aria-pressed="false">Harnesses</button>
+                <button class="filter-chip" type="button" data-filter="cat" data-value="enclosures" aria-pressed="false">Enclosures &amp; co.</button>
               </div>
             </div>
             <p class="filter-count" aria-live="polite"><strong class="js-filter-count">6</strong> <span class="js-filter-noun">products</span></p>
           </div>
 
           <div class="product-grid">
-          <a class="product-card" href="product.html" data-cat="power-supplies">
+          <a class="product-card" href="product.html" data-cat="psus">
             <span class="product-card__media"><img src="assets/img/psu-02.jpg" alt="" width="1300" height="863" loading="lazy"></span>
             <span class="product-card__body">
               <span class="product-card__title">SCI Prophet VS NEW PSU</span>
               <span class="stock stock--in">In stock</span>
             </span>
           </a>
-          <a class="product-card" href="product.html" data-cat="pots-faders">
+          <a class="product-card" href="product.html" data-cat="knobs">
             <span class="product-card__media product-card__media--contain"><img src="assets/img/demo-product.png" alt="" width="228" height="167" loading="lazy"></span>
             <span class="product-card__body">
               <span class="product-card__title">Product XY</span>
               <span class="stock stock--in">In stock</span>
             </span>
           </a>
-          <a class="product-card" href="product.html" data-cat="switches">
+          <a class="product-card" href="product.html" data-cat="electronic-parts">
             <span class="product-card__media product-card__media--contain"><img src="assets/img/demo-product.png" alt="" width="228" height="167" loading="lazy"></span>
             <span class="product-card__body">
               <span class="product-card__title">Product AB</span>
               <span class="stock stock--in">In stock</span>
             </span>
           </a>
-          <a class="product-card" href="product.html" data-cat="power-supplies">
+          <a class="product-card" href="product.html" data-cat="pcbs">
             <span class="product-card__media product-card__media--contain"><img src="assets/img/demo-product.png" alt="" width="228" height="167" loading="lazy"></span>
             <span class="product-card__body">
               <span class="product-card__title">Product AB (copy)</span>
               <span class="stock stock--out">Out of stock</span>
             </span>
           </a>
-          <a class="product-card" href="product.html" data-cat="ics">
+          <a class="product-card" href="product.html" data-cat="dust-covers">
             <span class="product-card__media product-card__media--contain"><img src="assets/img/demo-product.png" alt="" width="228" height="167" loading="lazy"></span>
             <span class="product-card__body">
               <span class="product-card__title">Product AB (copy) (copy)</span>
               <span class="stock stock--in">In stock</span>
             </span>
           </a>
-          <a class="product-card" href="product.html" data-cat="power-supplies">
+          <a class="product-card" href="product.html" data-cat="harnesses">
             <span class="product-card__media product-card__media--contain"><img src="assets/img/demo-product.png" alt="" width="228" height="167" loading="lazy"></span>
             <span class="product-card__body">
               <span class="product-card__title">Product AB (copy) (copy) (copy)</span>
