@@ -1,5 +1,5 @@
 /* =========================================================================
-   Synthronics.de — Layout & Komponenten
+   Synthfix (synthfix.tech) — Layout & Komponenten
    Schriften: Science Gothic (Überschriften, breit wie das Logo), Onest (Text)
    Akzent: Platinengrün; Statusanzeigen als LED-Punkte (bernstein/grün)
    ========================================================================= */
@@ -162,7 +162,7 @@ main { display: block; }
 .site-header { position: sticky; top: 0; z-index: 50; background: rgb(255 255 255 / 96%); backdrop-filter: saturate(1.2) blur(8px); border-bottom: 1px solid var(--line); }
 .site-header__inner { display: flex; align-items: center; gap: 32px; min-height: var(--header-h); }
 .brand { flex: none; color: var(--ink); }
-.brand img { width: 230px; height: auto; }
+.brand img { width: auto; height: 34px; }
 
 .main-nav { display: flex; align-items: center; gap: 4px; }
 .main-nav a {
@@ -354,7 +354,7 @@ main { display: block; }
 .site-footer a { color: #e9ece9; text-decoration: none; }
 .site-footer a:hover { color: #fff; text-decoration: underline; }
 .site-footer__grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 32px; padding-block: 56px 40px; }
-.site-footer__logo { width: 150px; margin-bottom: 22px; filter: invert(1); }
+.site-footer__logo { width: 210px; height: auto; margin-bottom: 22px; }
 .site-footer__brand address { line-height: 1.7; }
 .site-footer__col { display: flex; flex-direction: column; gap: 9px; }
 .site-footer__title { margin-bottom: 6px; color: #fff; font-family: var(--font-display); font-weight: 600; font-stretch: 118%; font-size: 1rem; }
@@ -654,7 +654,7 @@ main { display: block; }
    ========================================================================= */
 @media (max-width: 1180px) {
   .main-nav a { padding-inline: 9px; font-size: .9375rem; }
-  .brand img { width: 200px; }
+  .brand img { height: 30px; }
   .site-header__inner { gap: 20px; }
 }
 
@@ -678,7 +678,7 @@ main { display: block; }
 @media (max-width: 760px) {
   :root { --header-h: 64px; }
   body { font-size: 1rem; }
-  .brand img { width: 176px; }
+  .brand img { height: 27px; }
   .header-actions .icon-btn[href="mein-konto.html"] { display: none; }
   .brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .brand-card { min-height: 104px; padding: 18px 16px 14px; }

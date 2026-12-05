@@ -51,7 +51,7 @@ for (const file of pages) {
   if (meta.setBase) meta.bodyAttrs = ` data-set-base="${meta.setBase}"`;
   if (fm) body = body.slice(fm[0].length);
   const vars = {
-    title: 'Synthronics',
+    title: 'Synthfix',
     description: '',
     bodyClass: '',
     nav: '',

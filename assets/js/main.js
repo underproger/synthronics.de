@@ -1,4 +1,4 @@
-/* Synthronics.de — kleine Interaktionen ohne Abhängigkeiten */
+/* Synthfix — kleine Interaktionen ohne Abhängigkeiten */
 (() => {
   'use strict';
   const $ = (s, el = document) => el.querySelector(s);
