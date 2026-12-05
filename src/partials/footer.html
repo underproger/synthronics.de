@@ -1,0 +1,63 @@
+  <section class="facts" aria-label="Darum Synthronics">
+    <ul class="wrap facts__list">
+      <li class="fact">{{icon award}}<span>über 10 Jahre Erfahrung</span></li>
+      <li class="fact">{{icon hand}}<span>Handmade in Germany</span></li>
+      <li class="fact">{{icon cpu}}<span>Eigene hochwertige Synth-Ersatzteile</span></li>
+    </ul>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__grid">
+      <div class="site-footer__brand">
+        <img class="site-footer__logo" src="assets/img/logo.svg" alt="Synthronics.de" width="219" height="70" loading="lazy">
+        <address>
+          synthronics.de<br>
+          Breitscheidstr. 45<br>
+          01156 Dresden<br>
+          <a href="tel:+491602380327">+49 160 2380327</a>
+        </address>
+      </div>
+
+      <nav class="site-footer__col" aria-labelledby="f-info">
+        <h2 class="site-footer__title" id="f-info">Informationen</h2>
+        <a href="kontakt.html">Kontakt</a>
+        <a href="impressum.html">Impressum</a>
+        <a href="rueckgabe.html">Rückgabe</a>
+      </nav>
+
+      <nav class="site-footer__col" aria-labelledby="f-misc">
+        <h2 class="site-footer__title" id="f-misc">Sonstiges</h2>
+        <a href="versand.html">Versand</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="agb.html">AGB</a>
+        <a href="faq.html">FAQ</a>
+        <a href="zahlungsoptionen.html">Zahlungsoptionen</a>
+      </nav>
+
+      <nav class="site-footer__col" aria-labelledby="f-service">
+        <h2 class="site-footer__title" id="f-service">Service</h2>
+        <a href="reparatur-service.html">Reparaturservice</a>
+        <a href="reparaturtipps.html">Reparaturtipps</a>
+        <a href="marken.html?set=synthiefotos">Synthie-Fotos</a>
+        <a href="marken.html?set=chipsfotos">Chips-Fotos</a>
+      </nav>
+    </div>
+
+    <div class="wrap">
+      <div class="site-footer__bottom">
+        <p>© {{year}} synthronics.de</p>
+        <p>Alle Preise zzgl. MwSt. und Versand</p>
+{{> lang}}
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Bildansicht">
+    <button class="icon-btn lightbox__close js-lightbox-close" type="button" aria-label="Schließen">{{icon x}}</button>
+    <button class="icon-btn lightbox__nav lightbox__prev js-lightbox-prev" type="button" aria-label="Vorheriges Bild">{{icon chevron-left}}</button>
+    <figure class="lightbox__figure">
+      <img src="" alt="">
+      <figcaption></figcaption>
+    </figure>
+    <button class="icon-btn lightbox__nav lightbox__next js-lightbox-next" type="button" aria-label="Nächstes Bild">{{icon chevron-right}}</button>
+  </dialog>

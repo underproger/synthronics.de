@@ -1,0 +1,78 @@
+<!--{"title": "Warenkorb", "nav": "", "bodyClass": "page-cart"}-->
+    <div class="wrap pb-section">
+      <nav class="crumbs" aria-label="Brotkrümelnavigation">
+        <ol>
+          <li><a href="index.html">Startseite</a></li>
+          <li><span aria-current="page">Warenkorb</span></li>
+        </ol>
+      </nav>
+
+      <header class="page-head">
+        <h1 class="display">Warenkorb</h1>
+      </header>
+
+      <div class="cart">
+        <div>
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th scope="col">Produkt</th>
+                <th scope="col" class="num">Preis</th>
+                <th scope="col">Anzahl</th>
+                <th scope="col" class="num">Zwischensumme</th>
+                <th scope="col"><span class="visually-hidden">Entfernen</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="cart-item">
+                    <img src="assets/img/psu-02.jpg" alt="" width="1300" height="863">
+                    <div>
+                      <a href="produkt.html">SCI Prophet VS NEW PSU - A</a>
+                      <small>Stecker: A</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="num" data-label="Preis">146,37 €</td>
+                <td data-label="Anzahl">
+                  <div class="qty qty--small">
+                    <button type="button" data-step="-1" aria-label="Menge verringern">{{icon minus}}</button>
+                    <input type="number" value="1" min="1" inputmode="numeric" aria-label="Menge">
+                    <button type="button" data-step="1" aria-label="Menge erhöhen">{{icon plus}}</button>
+                  </div>
+                </td>
+                <td class="num" data-label="Zwischensumme"><strong>146,37 €</strong></td>
+                <td class="cart-remove"><button class="icon-btn" type="button" aria-label="SCI Prophet VS NEW PSU - A entfernen">{{icon trash-2}}</button></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <form class="coupon" action="#">
+            <label class="visually-hidden" for="coupon">Gutscheincode</label>
+            <input class="input" id="coupon" name="coupon_code" type="text" placeholder="Gutscheincode">
+            <button class="btn btn--ghost" type="submit">Gutschein anwenden</button>
+            <button class="btn btn--ghost" type="button" disabled>Warenkorb aktualisieren</button>
+          </form>
+        </div>
+
+        <aside class="panel totals" aria-labelledby="h-totals">
+          <h2 class="h3" id="h-totals">Warenkorb-Summe</h2>
+          <table>
+            <tr><th scope="row">Zwischensumme</th><td>146,37 €</td></tr>
+            <tr>
+              <th scope="row">Versand</th>
+              <td>
+                <div class="ship-options">
+                  <label><input type="radio" name="shipping" checked> Versandkostenpauschale: 5,89 €</label>
+                  <label><input type="radio" name="shipping"> Kostenloser Versand</label>
+                </div>
+                <small class="muted">Versand nach Deutschland.</small>
+              </td>
+            </tr>
+            <tr class="total"><th scope="row">Gesamtsumme</th><td>152,26 €<small>(inkl. 24,31 € MwSt.)</small></td></tr>
+          </table>
+          <a class="btn btn--block" href="kasse.html">Weiter zur Kasse</a>
+        </aside>
+      </div>
+    </div>

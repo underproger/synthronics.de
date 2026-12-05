@@ -1,0 +1,38 @@
+<!--{"title": "Mein Konto", "nav": "konto", "bodyClass": "page-account"}-->
+    <div class="wrap pb-section">
+      <nav class="crumbs" aria-label="Brotkrümelnavigation">
+        <ol>
+          <li><a href="index.html">Startseite</a></li>
+          <li><span aria-current="page">Mein Konto</span></li>
+        </ol>
+      </nav>
+
+      <header class="page-head">
+        <h1 class="display">Mein Konto</h1>
+      </header>
+
+      <div class="account">
+        <form class="panel js-demo-form" action="#" method="post" data-success="Angemeldet.">
+          <h2 class="form-title">Anmelden</h2>
+          <div class="field"><label for="l-user">Benutzername oder E-Mail-Adresse</label><input id="l-user" type="text" autocomplete="username" required></div>
+          <div class="field"><label for="l-pass">Passwort</label><input id="l-pass" type="password" autocomplete="current-password" required></div>
+          <label class="check"><input type="checkbox"><span>Angemeldet bleiben</span></label>
+          <div class="form-actions">
+            <button class="btn" type="submit">Anmelden</button>
+            <a href="#">Passwort vergessen?</a>
+          </div>
+          <p class="form-response" role="status"></p>
+        </form>
+
+        <form class="panel panel--alu js-demo-form" action="#" method="post" data-success="Konto angelegt. Wir haben dir eine E-Mail geschickt.">
+          <h2 class="form-title">Registrieren</h2>
+          <div class="field"><label for="r-email">E-Mail-Adresse</label><input id="r-email" type="email" autocomplete="email" required></div>
+          <p class="muted">Ein Link zum Festlegen eines neuen Passworts wird an deine E-Mail-Adresse gesendet.</p>
+          <p class="legal-note">Deine persönlichen Daten werden verwendet, um dein Konto zu verwalten und für andere in unserer <a href="datenschutz.html">Datenschutzerklärung</a> beschriebene Zwecke.</p>
+          <div class="form-actions">
+            <button class="btn" type="submit">Registrieren</button>
+          </div>
+          <p class="form-response" role="status"></p>
+        </form>
+      </div>
+    </div>

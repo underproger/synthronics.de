@@ -1,0 +1,58 @@
+<!--{"title": "Kontakt", "nav": "kontakt", "bodyClass": "page-contact"}-->
+    <div class="wrap pb-section">
+      <nav class="crumbs" aria-label="Brotkrümelnavigation">
+        <ol>
+          <li><a href="index.html">Startseite</a></li>
+          <li><span aria-current="page">Kontakt</span></li>
+        </ol>
+      </nav>
+
+      <header class="page-head">
+        <h1 class="display">Kontakt</h1>
+      </header>
+
+      <div class="contact">
+        <div class="panel panel--alu">
+          <address>
+            <strong>synthronics.de</strong><br>
+            Inh. Andrej Shenshyn<br>
+            Breitscheidstr. 45<br>
+            01156 Dresden
+          </address>
+          <dl>
+            <dt>Tel</dt><dd><a href="tel:+491602380327">+49(0)1602380327</a></dd>
+            <dt>USt-ID</dt><dd>DE309997844</dd>
+            <dt>WEEE-Nr.</dt><dd>DE 66353525</dd>
+          </dl>
+        </div>
+
+        <form class="js-demo-form" action="#" method="post" data-success="Danke! Deine Nachricht wurde gesendet.">
+          <div class="field-row">
+            <div class="field">
+              <label for="c-name">Name</label>
+              <input id="c-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="c-email">E-Mail</label>
+              <input id="c-email" name="email" type="email" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-phone">Telefon <span class="optional">(optional)</span></label>
+            <input id="c-phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="c-msg">Nachricht</label>
+            <textarea id="c-msg" name="message" rows="7" required></textarea>
+          </div>
+          <label class="check">
+            <input type="checkbox" name="privacy" required>
+            <span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben einverstanden.</span>
+          </label>
+          <div class="form-actions">
+            <button class="btn" type="submit">{{icon send}}Nachricht senden</button>
+            <p class="form-response" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </div>

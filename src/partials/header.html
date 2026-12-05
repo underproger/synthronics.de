@@ -1,0 +1,64 @@
+  <div class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="topbar__phone" href="tel:+491602380327">{{icon phone}}<span>+49 160 2380327</span></a>
+      <nav class="topbar__nav" aria-label="Service">
+        <a href="marken.html?set=synthiefotos" data-nav="synthiefotos">Synthie-Fotos</a>
+        <a href="marken.html?set=chipsfotos" data-nav="chipsfotos">Chips-Fotos</a>
+        <a href="reparaturtipps.html" data-nav="reparaturtipps">Reparaturtipps</a>
+        <a href="kontakt.html" data-nav="kontakt">Kontakt</a>
+      </nav>
+{{> lang}}
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html">
+        <img src="assets/img/logo-horizontal.svg" alt="Synthronics.de – Startseite" width="290" height="30">
+      </a>
+
+      <nav class="main-nav" aria-label="Hauptmenü">
+        <a href="marken.html?set=reparaturanleitung" data-nav="reparaturanleitung">Reparaturanleitungen</a>
+        <a href="marken.html" data-nav="ersatzteile">Ersatzteile</a>
+        <a href="marken.html?set=renovieranleitung" data-nav="renovieranleitung">Renovierung</a>
+        <a href="gebrauchtgeraete.html" data-nav="gebrauchtgeraete">Gebrauchtgeräte</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn js-search-toggle" type="button" aria-expanded="false" aria-controls="header-search" aria-label="Suche öffnen">{{icon search}}</button>
+        <a class="icon-btn" href="mein-konto.html" aria-label="Mein Konto">{{icon user}}</a>
+        <a class="icon-btn cart-link" href="warenkorb.html" aria-label="Warenkorb, 1 Artikel">{{icon shopping-cart}}<span class="cart-count">1</span></a>
+        <a class="btn btn--small header-cta" href="reparatur-service.html">Reparaturservice</a>
+        <button class="icon-btn menu-toggle js-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menü öffnen">{{icon menu}}</button>
+      </div>
+    </div>
+
+    <div class="header-search" id="header-search" hidden>
+      <div class="wrap">
+        <form class="search-field" action="suche.html" method="get" role="search">
+          <label class="visually-hidden" for="s-header">Suche</label>
+          {{icon search search-field__icon}}
+          <input id="s-header" name="s" type="search" placeholder="Ersatzteil, Gerät oder Marke suchen" autocomplete="off">
+          <button class="btn" type="submit">Suchen</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <nav class="wrap mobile-nav__inner" aria-label="Mobiles Menü">
+        <a href="index.html" data-nav="home">Startseite</a>
+        <a href="marken.html?set=reparaturanleitung" data-nav="reparaturanleitung">Reparaturanleitungen</a>
+        <a href="marken.html" data-nav="ersatzteile">Ersatzteile</a>
+        <a href="marken.html?set=renovieranleitung" data-nav="renovieranleitung">Renovierung</a>
+        <a href="gebrauchtgeraete.html" data-nav="gebrauchtgeraete">Gebrauchtgeräte</a>
+        <a href="reparatur-service.html" data-nav="reparaturservice">Reparaturservice</a>
+        <span class="mobile-nav__sep" role="separator"></span>
+        <a href="marken.html?set=synthiefotos" data-nav="synthiefotos">Synthie-Fotos</a>
+        <a href="marken.html?set=chipsfotos" data-nav="chipsfotos">Chips-Fotos</a>
+        <a href="reparaturtipps.html" data-nav="reparaturtipps">Reparaturtipps</a>
+        <a href="kontakt.html" data-nav="kontakt">Kontakt</a>
+        <a href="mein-konto.html" data-nav="konto">Mein Konto</a>
+{{> lang}}
+      </nav>
+    </div>
+  </header>

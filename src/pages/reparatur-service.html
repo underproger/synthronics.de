@@ -1,0 +1,74 @@
+<!--{"title": "Lass dein Gerät bequem von uns reparieren", "nav": "reparaturservice", "bodyClass": "page-service"}-->
+    <div class="wrap pb-section">
+      <div class="article-top">
+        <nav class="crumbs crumbs--flush" aria-label="Brotkrümelnavigation">
+          <ol>
+            <li><a href="index.html">Startseite</a></li>
+            <li><span aria-current="page">Reparaturservice</span></li>
+          </ol>
+        </nav>
+{{> support}}
+      </div>
+
+      <header class="page-head">
+        <h1 class="display">Lass dein Gerät bequem von uns reparieren</h1>
+      </header>
+
+      <form class="panel js-demo-form" action="#" method="post" data-success="Danke! Deine Anfrage wurde gesendet. Wir melden uns bei dir.">
+        <div class="form-grid">
+          <fieldset class="fieldset">
+            <legend>Angaben zum Gerät</legend>
+            <div class="field">
+              <label for="rs-manufacturer">Hersteller</label>
+              <input id="rs-manufacturer" name="manufacturer" type="text" required>
+            </div>
+            <div class="field">
+              <label for="rs-model">Modell</label>
+              <input id="rs-model" name="model" type="text" required>
+            </div>
+            <div class="field">
+              <label for="rs-serial">Seriennummer <span class="optional">(optional)</span></label>
+              <input id="rs-serial" name="serialnumber" type="text">
+            </div>
+            <div class="field">
+              <label for="rs-error">Fehlerbeschreibung (aus Sicht des Bedieners)</label>
+              <textarea id="rs-error" name="errordescription" rows="6" required></textarea>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>Angaben zur Person</legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="rs-first">Vorname</label>
+                <input id="rs-first" name="firstname" type="text" autocomplete="given-name" required>
+              </div>
+              <div class="field">
+                <label for="rs-last">Name</label>
+                <input id="rs-last" name="lastname" type="text" autocomplete="family-name" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="rs-email">E-Mail</label>
+              <input id="rs-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="rs-phone">Telefon <span class="optional">(optional)</span></label>
+              <input id="rs-phone" name="phone" type="tel" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="rs-zip">PLZ, Stadt</label>
+              <input id="rs-zip" name="zipcity" type="text" autocomplete="address-level2" required>
+            </div>
+            <label class="check">
+              <input type="checkbox" name="privacy" required>
+              <span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben einverstanden.</span>
+            </label>
+            <div class="form-actions">
+              <button class="btn" type="submit">{{icon send}}Anfrage absenden</button>
+              <p class="form-response" role="status"></p>
+            </div>
+          </fieldset>
+        </div>
+      </form>
+    </div>

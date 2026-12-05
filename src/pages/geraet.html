@@ -1,0 +1,52 @@
+<!--{"title": "Gerät XY – Wähle dein Ersatzteil", "nav": "ersatzteile", "bodyClass": "page-catalogue"}-->
+{{> searchband}}
+    <div class="wrap pb-section">
+      <nav class="crumbs" aria-label="Brotkrümelnavigation">
+        <ol>
+          <li><a href="index.html">Startseite</a></li>
+          <li><a href="marken.html">Ersatzteile</a></li>
+          <li><a href="marke.html">Marke XY</a></li>
+          <li><span aria-current="page">Gerät XY</span></li>
+        </ol>
+      </nav>
+
+      <header class="page-head">
+        <span class="page-head__context">Gerät XY</span>
+        <h1 class="display">Wähle dein Ersatzteil</h1>
+      </header>
+
+      <div class="with-aside">
+        <aside class="aside-card" aria-label="Zum Gerät">
+          <div class="aside-card__media"><img src="assets/img/demo-geraet.png" alt="Gerät XY" width="309" height="138"></div>
+          <div class="aside-card__body">
+            <p class="aside-card__title">Gerät XY</p>
+            <nav class="aside-links" aria-label="Mehr zum Gerät">
+              <a href="reparaturanleitungen.html">{{icon wrench}}Reparaturanleitungen{{icon chevron-right}}</a>
+              <a href="renovierung.html">{{icon paintbrush}}Renovierungsanleitungen{{icon chevron-right}}</a>
+              <a href="galerie.html">{{icon camera}}Synthie-Fotos{{icon chevron-right}}</a>
+              <a href="galerie.html">{{icon cpu}}Chips-Fotos{{icon chevron-right}}</a>
+            </nav>
+          </div>
+        </aside>
+
+        <div class="product-grid">
+{{> product-cards}}
+          <a class="product-card" href="produkt.html">
+            <span class="product-card__media product-card__media--contain"><img src="assets/img/demo-produkt.png" alt="" width="228" height="167" loading="lazy"></span>
+            <span class="product-card__body">
+              <span class="product-card__title">Produkt AB (Kopie) (Kopie)</span>
+              <span class="stock stock--in">Vorrätig</span>
+              <span class="product-card__price">28,92 €<small>zzgl. MwSt.</small></span>
+            </span>
+          </a>
+          <a class="product-card" href="produkt.html">
+            <span class="product-card__media product-card__media--contain"><img src="assets/img/demo-produkt.png" alt="" width="228" height="167" loading="lazy"></span>
+            <span class="product-card__body">
+              <span class="product-card__title">Produkt AB (Kopie) (Kopie) (Kopie)</span>
+              <span class="stock stock--in">Vorrätig</span>
+              <span class="product-card__price">28,92 €<small>zzgl. MwSt.</small></span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>

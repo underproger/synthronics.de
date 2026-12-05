@@ -1,0 +1,81 @@
+<!--{"title": "Kasse", "nav": "", "bodyClass": "page-checkout"}-->
+    <div class="wrap pb-section">
+      <nav class="crumbs" aria-label="Brotkrümelnavigation">
+        <ol>
+          <li><a href="index.html">Startseite</a></li>
+          <li><a href="warenkorb.html">Warenkorb</a></li>
+          <li><span aria-current="page">Kasse</span></li>
+        </ol>
+      </nav>
+
+      <header class="page-head">
+        <h1 class="display">Kasse</h1>
+      </header>
+
+      <form class="checkout js-demo-form" action="#" method="post" data-success="Vielen Dank. Deine Bestellung ist eingegangen.">
+        <div>
+          <fieldset class="fieldset">
+            <legend>Rechnungsdetails</legend>
+            <div class="field-row">
+              <div class="field"><label for="b-first">Vorname</label><input id="b-first" type="text" autocomplete="given-name" required></div>
+              <div class="field"><label for="b-last">Nachname</label><input id="b-last" type="text" autocomplete="family-name" required></div>
+            </div>
+            <div class="field"><label for="b-company">Firmenname <span class="optional">(optional)</span></label><input id="b-company" type="text" autocomplete="organization"></div>
+            <div class="field">
+              <label for="b-country">Land / Region</label>
+              <select id="b-country" autocomplete="country">
+                <option selected>Deutschland</option>
+                <option>Österreich</option>
+                <option>Schweiz</option>
+              </select>
+            </div>
+            <div class="field"><label for="b-street">Straße und Hausnummer</label><input id="b-street" type="text" autocomplete="address-line1" required></div>
+            <div class="field-row">
+              <div class="field"><label for="b-zip">Postleitzahl</label><input id="b-zip" type="text" autocomplete="postal-code" inputmode="numeric" required></div>
+              <div class="field"><label for="b-city">Ort / Stadt</label><input id="b-city" type="text" autocomplete="address-level2" required></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="b-phone">Telefon</label><input id="b-phone" type="tel" autocomplete="tel" required></div>
+              <div class="field"><label for="b-email">E-Mail-Adresse</label><input id="b-email" type="email" autocomplete="email" required></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>Zusätzliche Informationen</legend>
+            <label class="check"><input type="checkbox" name="ship_to_different_address"><span>Lieferung an eine andere Adresse senden?</span></label>
+            <div class="field"><label for="b-notes">Anmerkungen zur Bestellung <span class="optional">(optional)</span></label><textarea id="b-notes" rows="4"></textarea></div>
+          </fieldset>
+        </div>
+
+        <aside class="panel order-review" aria-labelledby="h-order">
+          <h2 class="form-title" id="h-order">Deine Bestellung</h2>
+          <table>
+            <thead><tr><th scope="col">Produkt</th><th scope="col">Zwischensumme</th></tr></thead>
+            <tbody>
+              <tr><td>SCI Prophet VS NEW PSU - A × 1<small>Stecker: A</small></td><td>146,37 €</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row">Zwischensumme</th><td>146,37 €</td></tr>
+              <tr><th scope="row">Versand</th><td>Versandkostenpauschale: 5,89 €</td></tr>
+              <tr class="total"><th scope="row">Gesamtsumme</th><td>152,26 €<small>(inkl. 24,31 € MwSt.)</small></td></tr>
+            </tfoot>
+          </table>
+
+          <div class="payment" role="radiogroup" aria-label="Zahlungsart">
+            <div class="pay-option">
+              <label><input type="radio" name="payment" checked>Direkte Banküberweisung</label>
+              <p>Überweise den Betrag direkt auf unser Bankkonto. Bitte gib die Bestellnummer als Verwendungszweck an.</p>
+            </div>
+            <div class="pay-option">
+              <label><input type="radio" name="payment">PayPal</label>
+              <p>Bezahle mit PayPal; du kannst auch per Kreditkarte zahlen, wenn du kein PayPal-Konto hast.</p>
+            </div>
+          </div>
+
+          <p class="legal-note">Deine persönlichen Daten werden verwendet, um deine Bestellung zu bearbeiten und für andere in unserer <a href="datenschutz.html">Datenschutzerklärung</a> beschriebene Zwecke.</p>
+          <label class="check"><input type="checkbox" required><span>Ich habe die <a href="agb.html">AGB</a> gelesen und stimme ihnen zu.</span></label>
+          <button class="btn btn--block" type="submit">Zahlungspflichtig bestellen</button>
+          <p class="form-response" role="status"></p>
+        </aside>
+      </form>
+    </div>

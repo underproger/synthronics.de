@@ -1,0 +1,31 @@
+<!--{"title": "Reparaturanleitungen für Gerät XY", "nav": "reparaturanleitung", "bodyClass": "page-guides"}-->
+    <div class="wrap pb-section">
+      <div class="article-top">
+        <nav class="crumbs crumbs--flush" aria-label="Brotkrümelnavigation">
+          <ol>
+            <li><a href="index.html">Startseite</a></li>
+            <li><a href="marken.html?set=reparaturanleitung">Reparaturanleitungen</a></li>
+            <li><a href="marke.html?set=reparaturanleitung">Marke XY</a></li>
+            <li><span aria-current="page">Gerät XY</span></li>
+          </ol>
+        </nav>
+{{> support}}
+      </div>
+
+      <header class="page-head">
+        <h1 class="display">Welches Problem hast du mit Gerät XY?</h1>
+      </header>
+
+      <div class="quick-search">
+        <label class="visually-hidden" for="filter-guides">Anleitungen filtern</label>
+        {{icon search}}
+        <input class="input js-filter" id="filter-guides" type="search" data-target="guides" placeholder="Gib hier ein Schlagwort ein">
+      </div>
+
+      <ul class="row-list" id="guides">
+        <li><a href="reparaturanleitung.html">An/Aus-Schalter reagiert nicht{{icon chevron-right}}</a></li>
+        <li><a href="reparaturanleitung.html">An/Aus-Schalter reagiert nicht{{icon chevron-right}}</a></li>
+        <li><a href="reparaturanleitung.html">An/Aus-Schalter reagiert nicht{{icon chevron-right}}</a></li>
+        <li class="row-list__empty" hidden>Keine Anleitung gefunden. Versuche ein anderes Schlagwort.</li>
+      </ul>
+    </div>
