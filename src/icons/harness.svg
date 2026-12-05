@@ -10,9 +10,8 @@
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M6 4H5a3 3 0 0 0 0 6h1"/>
-  <path d="M6 4h5v6H6z"/>
-  <path d="M8.5 7h0"/>
-  <path d="M11 7c6.5 0 1.5 12 8 12h3"/>
-  <path d="M19 17v4"/>
+  <rect x="12" y="3" width="9" height="18" rx="1"/>
+  <path d="M11 3h11M11 21h11"/>
+  <path d="M15.5 6.00h2.5M15.5 10.00h2.5M15.5 14.00h2.5M15.5 18.00h2.5"/>
+  <path d="M12 6.00c-2.5 0-2.5 1.50-5 1.50H2M12 10.00c-2.5 0-2.5 0.50-5 0.50H2M12 14.00c-2.5 0-2.5 -0.50-5 -0.50H2M12 18.00c-2.5 0-2.5 -1.50-5 -1.50H2"/>
 </svg>
