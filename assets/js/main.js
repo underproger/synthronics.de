@@ -265,12 +265,10 @@
 
   /* ---------- product variations ---------- */
   $$('.js-variations').forEach((form) => {
-    const price = $('.js-variation-price', form);
     const sku = $('.js-variation-sku', form);
     const update = () => {
       const r = $('input[type="radio"]:checked', form);
       if (!r) return;
-      if (price) price.textContent = r.dataset.price;
       if (sku) sku.textContent = r.dataset.sku;
     };
     form.addEventListener('change', update);
