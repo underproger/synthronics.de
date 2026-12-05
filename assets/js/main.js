@@ -35,20 +35,23 @@
   /* ---------- burger menu ---------- */
   const burger = $('.js-menu-toggle');
   const menu = $('#menu-panel');
+  const backdrop = $('.js-menu-backdrop');
   const header = $('.site-header');
   const setMenu = (open) => {
     if (!burger || !menu) return;
     if (open) {
       const bottom = header.getBoundingClientRect().bottom;
-      menu.style.setProperty('--menu-top', `${Math.max(0, bottom)}px`);
+      document.documentElement.style.setProperty('--menu-top', `${Math.max(0, bottom)}px`);
       setSearch(false);
     }
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     menu.classList.toggle('is-open', open);
+    backdrop?.classList.toggle('is-open', open);
     menu.inert = !open;
     lock('menu', open);
   };
+  backdrop?.addEventListener('click', () => setMenu(false));
   burger?.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
   window.addEventListener('resize', () => { if (window.innerWidth > 1024 && menu?.classList.contains('is-open')) setMenu(false); });
   $$('.menu-group__toggle').forEach((btn) => {
@@ -322,7 +325,7 @@
       el.hidden = total === 0;
       if (bump && !reduceMotion) { el.classList.remove('is-bumped'); void el.offsetWidth; el.classList.add('is-bumped'); }
     });
-    $$('.js-inquiry-open').forEach((a) => a.setAttribute('aria-label', `Inquiry list, ${total} ${total === 1 ? 'item' : 'items'}`));
+    $$('.js-inquiry-open').forEach((a) => a.setAttribute('aria-label', `Cart (inquiry list), ${total} ${total === 1 ? 'item' : 'items'}`));
   };
 
   const renderList = () => {
