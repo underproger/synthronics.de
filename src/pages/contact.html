@@ -1,0 +1,43 @@
+<!--{"title": "Contact", "nav": "contact", "bodyClass": "page-contact"}-->
+    <div class="wrap pb-section">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li><span aria-current="page">Contact</span></li>
+        </ol>
+      </nav>
+
+      <header class="page-head">
+        <h1 class="display">Contact</h1>
+      </header>
+
+      <div class="contact">
+        <div class="panel panel--alu">
+          <address>
+            <strong>synthfix.tech</strong><br>
+            Owner: Andrej Shenshyn<br>
+            Breitscheidstr. 45<br>
+            01156 Dresden, Germany
+          </address>
+          <dl>
+            <dt>Phone</dt><dd><a href="tel:+491602380327">+49 (0)160 2380327</a></dd>
+            <dt>VAT ID</dt><dd>DE309997844</dd>
+            <dt>WEEE reg. no.</dt><dd>DE 66353525</dd>
+          </dl>
+        </div>
+
+        <form class="js-demo-form" action="#" method="post" data-success="Thank you! Your message has been sent.">
+          <div class="field-row">
+            <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+          </div>
+          <div class="field"><label for="c-phone">Phone <span class="optional">(optional)</span></label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" rows="7" required></textarea></div>
+          <label class="check"><input type="checkbox" name="privacy" required><span>I agree to the processing of my details in line with the <a href="privacy-policy.html">privacy policy</a>.</span></label>
+          <div class="form-actions">
+            <button class="btn" type="submit">{{icon send}}Send message</button>
+            <p class="form-response" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </div>

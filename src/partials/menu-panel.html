@@ -1,0 +1,50 @@
+  <div class="menu-panel" id="menu-panel" aria-label="Menu" inert>
+    <div class="menu-panel__scroll">
+      <div class="wrap menu-panel__inner">
+        <form class="search-field menu-panel__search" action="search.html" method="get" role="search">
+          <label class="visually-hidden" for="s-menu">Search</label>
+          {{icon search search-field__icon}}
+          <input id="s-menu" name="s" type="search" placeholder="Search for a part, model or brand" autocomplete="off">
+          <button class="btn" type="submit">Search</button>
+        </form>
+
+        <nav class="menu-main" aria-label="Main">
+          <a class="menu-main__link" href="index.html" data-nav="home">Home</a>
+          <div class="menu-group">
+            <button class="menu-main__link menu-group__toggle" type="button" aria-expanded="false" aria-controls="menu-parts">Spare parts{{icon chevron-down}}</button>
+            <div class="menu-group__body" id="menu-parts">
+              <div class="menu-group__inner">
+                <p class="menu-group__title">By brand</p>
+                <div class="menu-group__links">
+{{> brand-links}}
+                  <a class="menu-group__all" href="brands.html">All brands</a>
+                </div>
+                <p class="menu-group__title">By category</p>
+                <div class="menu-group__links menu-group__links--icons">
+{{> category-links}}
+                </div>
+              </div>
+            </div>
+          </div>
+          <a class="menu-main__link" href="brands.html?set=repair-guides" data-nav="repair-guides">Repair guides</a>
+          <a class="menu-main__link" href="brands.html?set=restoration" data-nav="restoration">Restoration</a>
+          <a class="menu-main__link" href="used-gear.html" data-nav="used-gear">Used gear</a>
+        </nav>
+
+        <a class="btn btn--block menu-panel__cta" href="repair-service.html">{{icon wrench}}Repair service</a>
+
+        <nav class="menu-secondary" aria-label="Service">
+          <a href="brands.html?set=synth-photos" data-nav="synth-photos">{{icon camera}}Synth photos</a>
+          <a href="brands.html?set=chip-photos" data-nav="chip-photos">{{icon cpu}}Chip photos</a>
+          <a href="repair-tips.html" data-nav="repair-tips">{{icon circle-help}}Repair tips</a>
+          <a href="contact.html" data-nav="contact">{{icon mail}}Contact</a>
+          <a href="account.html" data-nav="account">{{icon user}}My account</a>
+        </nav>
+
+        <div class="menu-panel__foot">
+          <a class="topbar__phone" href="tel:+491602380327">{{icon phone}}<span>+49 160 2380327</span></a>
+{{> lang}}
+        </div>
+      </div>
+    </div>
+  </div>

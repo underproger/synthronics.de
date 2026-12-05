@@ -1,8 +1,8 @@
-  <section class="facts" aria-label="Darum Synthfix">
+  <section class="facts" aria-label="Why Synthfix">
     <ul class="wrap facts__list">
-      <li class="fact">{{icon award}}<span>über 10 Jahre Erfahrung</span></li>
+      <li class="fact">{{icon award}}<span>Over 10 years of experience</span></li>
       <li class="fact">{{icon hand}}<span>Handmade in Germany</span></li>
-      <li class="fact">{{icon cpu}}<span>Eigene hochwertige Synth-Ersatzteile</span></li>
+      <li class="fact">{{icon cpu}}<span>Our own high-quality synth spare parts</span></li>
     </ul>
   </section>
 
@@ -13,51 +13,67 @@
         <address>
           Synthfix<br>
           Breitscheidstr. 45<br>
-          01156 Dresden<br>
+          01156 Dresden, Germany<br>
           <a href="tel:+491602380327">+49 160 2380327</a>
         </address>
       </div>
 
       <nav class="site-footer__col" aria-labelledby="f-info">
-        <h2 class="site-footer__title" id="f-info">Informationen</h2>
-        <a href="kontakt.html">Kontakt</a>
-        <a href="impressum.html">Impressum</a>
-        <a href="rueckgabe.html">Rückgabe</a>
+        <h2 class="site-footer__title" id="f-info">Information</h2>
+        <a href="contact.html">Contact</a>
+        <a href="legal-notice.html">Legal notice</a>
+        <a href="returns.html">Returns</a>
       </nav>
 
       <nav class="site-footer__col" aria-labelledby="f-misc">
-        <h2 class="site-footer__title" id="f-misc">Sonstiges</h2>
-        <a href="versand.html">Versand</a>
-        <a href="datenschutz.html">Datenschutz</a>
-        <a href="agb.html">AGB</a>
+        <h2 class="site-footer__title" id="f-misc">Good to know</h2>
+        <a href="shipping.html">Shipping</a>
+        <a href="privacy-policy.html">Privacy policy</a>
+        <a href="terms.html">Terms &amp; conditions</a>
         <a href="faq.html">FAQ</a>
-        <a href="zahlungsoptionen.html">Zahlungsoptionen</a>
+        <a href="payment-options.html">Payment options</a>
       </nav>
 
       <nav class="site-footer__col" aria-labelledby="f-service">
         <h2 class="site-footer__title" id="f-service">Service</h2>
-        <a href="reparatur-service.html">Reparaturservice</a>
-        <a href="reparaturtipps.html">Reparaturtipps</a>
-        <a href="marken.html?set=synthiefotos">Synthie-Fotos</a>
-        <a href="marken.html?set=chipsfotos">Chips-Fotos</a>
+        <a href="repair-service.html">Repair service</a>
+        <a href="repair-tips.html">Repair tips</a>
+        <a href="brands.html?set=synth-photos">Synth photos</a>
+        <a href="brands.html?set=chip-photos">Chip photos</a>
       </nav>
     </div>
 
     <div class="wrap">
       <div class="site-footer__bottom">
         <p>© {{year}} synthfix.tech</p>
-        <p>Alle Preise zzgl. MwSt. und Versand</p>
+        <p>All prices excl. VAT</p>
 {{> lang}}
       </div>
     </div>
   </footer>
 
-  <dialog class="lightbox" id="lightbox" aria-label="Bildansicht">
-    <button class="icon-btn lightbox__close js-lightbox-close" type="button" aria-label="Schließen">{{icon x}}</button>
-    <button class="icon-btn lightbox__nav lightbox__prev js-lightbox-prev" type="button" aria-label="Vorheriges Bild">{{icon chevron-left}}</button>
+{{#unless noDrawer}}
+  <div class="drawer" id="inquiry-drawer" inert>
+    <div class="drawer__backdrop js-drawer-close"></div>
+    <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="inq-title">
+      <button class="icon-btn drawer__close js-drawer-close" type="button" aria-label="Close">{{icon x}}</button>
+{{> inquiry}}
+    </div>
+  </div>
+{{/unless}}
+
+  <template id="icon-minus">{{icon minus}}</template>
+  <template id="icon-plus">{{icon plus}}</template>
+  <template id="icon-trash-2">{{icon trash-2}}</template>
+  <template id="icon-file-text">{{icon file-text}}</template>
+  <template id="icon-x">{{icon x}}</template>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Image view">
+    <button class="icon-btn lightbox__close js-lightbox-close" type="button" aria-label="Close">{{icon x}}</button>
+    <button class="icon-btn lightbox__nav lightbox__prev js-lightbox-prev" type="button" aria-label="Previous image">{{icon chevron-left}}</button>
     <figure class="lightbox__figure">
       <img src="" alt="">
       <figcaption></figcaption>
     </figure>
-    <button class="icon-btn lightbox__nav lightbox__next js-lightbox-next" type="button" aria-label="Nächstes Bild">{{icon chevron-right}}</button>
+    <button class="icon-btn lightbox__nav lightbox__next js-lightbox-next" type="button" aria-label="Next image">{{icon chevron-right}}</button>
   </dialog>

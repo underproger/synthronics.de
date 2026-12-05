@@ -2,10 +2,10 @@
     <div class="wrap topbar__inner">
       <a class="topbar__phone" href="tel:+491602380327">{{icon phone}}<span>+49 160 2380327</span></a>
       <nav class="topbar__nav" aria-label="Service">
-        <a href="marken.html?set=synthiefotos" data-nav="synthiefotos">Synthie-Fotos</a>
-        <a href="marken.html?set=chipsfotos" data-nav="chipsfotos">Chips-Fotos</a>
-        <a href="reparaturtipps.html" data-nav="reparaturtipps">Reparaturtipps</a>
-        <a href="kontakt.html" data-nav="kontakt">Kontakt</a>
+        <a href="brands.html?set=synth-photos" data-nav="synth-photos">Synth photos</a>
+        <a href="brands.html?set=chip-photos" data-nav="chip-photos">Chip photos</a>
+        <a href="repair-tips.html" data-nav="repair-tips">Repair tips</a>
+        <a href="contact.html" data-nav="contact">Contact</a>
       </nav>
 {{> lang}}
     </div>
@@ -14,79 +14,54 @@
   <header class="site-header">
     <div class="wrap site-header__inner">
       <a class="brand" href="index.html">
-        <img src="assets/img/logo.svg" alt="Synthfix – Startseite" width="268" height="34">
+        <img src="assets/img/logo.svg" alt="Synthfix – home" width="268" height="34">
       </a>
 
-      <nav class="main-nav" aria-label="Hauptmenü">
-        <a href="marken.html?set=reparaturanleitung" data-nav="reparaturanleitung">Reparaturanleitungen</a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="brands.html?set=repair-guides" data-nav="repair-guides">Repair guides</a>
         <div class="nav-item js-mega">
-          <a href="marken.html" data-nav="ersatzteile">Ersatzteile</a>
-          <button class="nav-item__toggle" type="button" aria-expanded="false" aria-controls="mega-parts" aria-label="Untermenü Ersatzteile">{{icon chevron-down}}</button>
+          <a href="brands.html" data-nav="spare-parts">Spare parts</a>
+          <button class="nav-item__toggle" type="button" aria-expanded="false" aria-controls="mega-parts" aria-label="Spare parts menu">{{icon chevron-down}}</button>
           <div class="mega" id="mega-parts">
             <div class="mega__col">
-              <p class="mega__title">Nach Marke</p>
-              <a href="marke.html">Korg</a>
-              <a href="marke.html">Moog</a>
-              <a href="marke.html">Roland</a>
-              <a href="marke.html">Marke XY</a>
-              <a class="mega__all" href="marken.html">Alle Marken</a>
+              <p class="mega__title">By brand</p>
+{{> brand-links}}
+              <a class="mega__all" href="brands.html">All brands</a>
             </div>
             <div class="mega__col">
-              <p class="mega__title">Nach Kategorie</p>
+              <p class="mega__title">By category</p>
               <div class="mega__grid">
-                <a href="kategorie.html">{{icon plug-zap}}Netzteile</a>
-                <a href="kategorie.html">{{icon keyboard-music}}Tastaturen &amp; Kontakte</a>
-                <a href="kategorie.html">{{icon sliders-vertical}}Potis &amp; Fader</a>
-                <a href="kategorie.html">{{icon toggle-left}}Schalter &amp; Taster</a>
-                <a href="kategorie.html">{{icon monitor}}Displays &amp; LEDs</a>
-                <a href="kategorie.html">{{icon microchip}}ICs &amp; Chips</a>
-                <a href="kategorie.html">{{icon circuit-board}}Platinen</a>
-                <a href="kategorie.html">{{icon box}}Gehäuse &amp; Mechanik</a>
+{{> category-links}}
               </div>
-              <a class="mega__all" href="marken.html#kategorien">Alle Kategorien</a>
+              <a class="mega__all" href="brands.html#categories">All categories</a>
             </div>
           </div>
         </div>
-        <a href="marken.html?set=renovieranleitung" data-nav="renovieranleitung">Renovierung</a>
-        <a href="gebrauchtgeraete.html" data-nav="gebrauchtgeraete">Gebrauchtgeräte</a>
+        <a href="brands.html?set=restoration" data-nav="restoration">Restoration</a>
+        <a href="used-gear.html" data-nav="used-gear">Used gear</a>
       </nav>
 
       <div class="header-actions">
-        <button class="icon-btn js-search-toggle" type="button" aria-expanded="false" aria-controls="header-search" aria-label="Suche öffnen">{{icon search}}</button>
-        <a class="icon-btn" href="mein-konto.html" aria-label="Mein Konto">{{icon user}}</a>
-        <a class="icon-btn cart-link" href="warenkorb.html" aria-label="Warenkorb, 1 Artikel">{{icon shopping-cart}}<span class="cart-count">1</span></a>
-        <a class="btn btn--small header-cta" href="reparatur-service.html">Reparaturservice</a>
-        <button class="icon-btn menu-toggle js-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menü öffnen">{{icon menu}}</button>
+        <button class="icon-btn js-search-toggle" type="button" aria-expanded="false" aria-controls="header-search" aria-label="Open search">{{icon search}}</button>
+        <a class="icon-btn header-account" href="account.html" aria-label="My account">{{icon user}}</a>
+        <a class="icon-btn inquiry-link js-inquiry-open" href="inquiry.html" aria-label="Inquiry list">{{icon clipboard-list}}<span class="inquiry-count js-inquiry-count" hidden>0</span></a>
+        <a class="btn btn--small header-cta" href="repair-service.html">Repair service</a>
+        <button class="burger js-menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Open menu"><span></span><span></span><span></span></button>
       </div>
     </div>
 
-    <div class="header-search" id="header-search" hidden>
-      <div class="wrap">
-        <form class="search-field" action="suche.html" method="get" role="search">
-          <label class="visually-hidden" for="s-header">Suche</label>
-          {{icon search search-field__icon}}
-          <input id="s-header" name="s" type="search" placeholder="Ersatzteil, Gerät oder Marke suchen" autocomplete="off">
-          <button class="btn" type="submit">Suchen</button>
-        </form>
+    <div class="header-search" id="header-search">
+      <div class="header-search__inner">
+        <div class="wrap">
+          <form class="search-field" action="search.html" method="get" role="search">
+            <label class="visually-hidden" for="s-header">Search</label>
+            {{icon search search-field__icon}}
+            <input id="s-header" name="s" type="search" placeholder="Search for a part, model or brand" autocomplete="off">
+            <button class="btn" type="submit">Search</button>
+          </form>
+        </div>
       </div>
-    </div>
-
-    <div class="mobile-nav" id="mobile-nav" hidden>
-      <nav class="wrap mobile-nav__inner" aria-label="Mobiles Menü">
-        <a href="index.html" data-nav="home">Startseite</a>
-        <a href="marken.html?set=reparaturanleitung" data-nav="reparaturanleitung">Reparaturanleitungen</a>
-        <a href="marken.html" data-nav="ersatzteile">Ersatzteile nach Marke</a>
-        <a href="marken.html#kategorien">Ersatzteile nach Kategorie</a>
-        <a href="marken.html?set=renovieranleitung" data-nav="renovieranleitung">Renovierung</a>
-        <a href="gebrauchtgeraete.html" data-nav="gebrauchtgeraete">Gebrauchtgeräte</a>
-        <a href="reparatur-service.html" data-nav="reparaturservice">Reparaturservice</a>
-        <span class="mobile-nav__sep" role="separator"></span>
-        <a href="marken.html?set=synthiefotos" data-nav="synthiefotos">Synthie-Fotos</a>
-        <a href="marken.html?set=chipsfotos" data-nav="chipsfotos">Chips-Fotos</a>
-        <a href="reparaturtipps.html" data-nav="reparaturtipps">Reparaturtipps</a>
-        <a href="kontakt.html" data-nav="kontakt">Kontakt</a>
-        <a href="mein-konto.html" data-nav="konto">Mein Konto</a>
-{{> lang}}
-      </nav>
     </div>
   </header>
+
+{{> menu-panel}}

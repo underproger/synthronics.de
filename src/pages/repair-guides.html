@@ -1,0 +1,31 @@
+<!--{"title": "Repair guides for Model XY", "nav": "repair-guides", "bodyClass": "page-guides"}-->
+    <div class="wrap pb-section">
+      <div class="article-top">
+      <nav class="crumbs crumbs--flush" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="brands.html?set=repair-guides">Repair guides</a></li>
+          <li><a href="brand.html?set=repair-guides">Brand XY</a></li>
+          <li><span aria-current="page">Model XY</span></li>
+        </ol>
+      </nav>
+{{> support}}
+      </div>
+
+      <header class="page-head">
+        <h1 class="display">What problem do you have with Model XY?</h1>
+      </header>
+
+      <div class="quick-search">
+        <label class="visually-hidden" for="filter-guides">Filter guides</label>
+        {{icon search}}
+        <input class="input js-filter" id="filter-guides" type="search" data-target="filter-guides-list" placeholder="Enter a keyword">
+      </div>
+
+      <ul class="row-list" id="filter-guides-list">
+        <li><a href="repair-guide.html">On/off switch not responding{{icon chevron-right}}</a></li>
+        <li><a href="repair-guide.html">On/off switch not responding{{icon chevron-right}}</a></li>
+        <li><a href="repair-guide.html">On/off switch not responding{{icon chevron-right}}</a></li>
+        <li class="row-list__empty" hidden>No guide found. Try another keyword.</li>
+      </ul>
+    </div>

@@ -1,63 +1,106 @@
-/* Synthfix — kleine Interaktionen ohne Abhängigkeiten */
+/* Synthfix — small interactions, no dependencies */
 (() => {
   'use strict';
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const icon = (name) => {
+    const tpl = document.getElementById('icon-' + name);
+    return tpl ? tpl.innerHTML : '';
+  };
+  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])';
 
-  /* ---------- Header: Mobilmenü & Suche ---------- */
-  const toggle = (btn, panel, labels) => {
-    if (!btn || !panel) return;
+  /* ---------- scroll lock shared by menu and drawer ---------- */
+  const locks = new Set();
+  const lock = (key, on) => {
+    if (on) locks.add(key); else locks.delete(key);
+    document.body.classList.toggle('is-locked', locks.size > 0);
+  };
+
+  /* ---------- header search (slides open) ---------- */
+  const searchBtn = $('.js-search-toggle');
+  const searchPanel = $('#header-search');
+  const setSearch = (open) => {
+    if (!searchBtn || !searchPanel) return;
+    searchBtn.setAttribute('aria-expanded', String(open));
+    searchBtn.setAttribute('aria-label', open ? 'Close search' : 'Open search');
+    searchPanel.classList.toggle('is-open', open);
+    searchPanel.inert = !open;
+    if (open) setTimeout(() => $('input', searchPanel)?.focus(), reduceMotion ? 0 : 150);
+  };
+  if (searchPanel) searchPanel.inert = true;
+  searchBtn?.addEventListener('click', () => setSearch(searchBtn.getAttribute('aria-expanded') !== 'true'));
+
+  /* ---------- burger menu ---------- */
+  const burger = $('.js-menu-toggle');
+  const menu = $('#menu-panel');
+  const header = $('.site-header');
+  const setMenu = (open) => {
+    if (!burger || !menu) return;
+    if (open) {
+      const bottom = header.getBoundingClientRect().bottom;
+      menu.style.setProperty('--menu-top', `${Math.max(0, bottom)}px`);
+      setSearch(false);
+    }
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.classList.toggle('is-open', open);
+    menu.inert = !open;
+    lock('menu', open);
+  };
+  burger?.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+  window.addEventListener('resize', () => { if (window.innerWidth > 1024 && menu?.classList.contains('is-open')) setMenu(false); });
+  $$('.menu-group__toggle').forEach((btn) => {
+    const body = document.getElementById(btn.getAttribute('aria-controls'));
+    if (body) body.inert = true;
     btn.addEventListener('click', () => {
       const open = btn.getAttribute('aria-expanded') !== 'true';
       btn.setAttribute('aria-expanded', String(open));
-      panel.hidden = !open;
-      if (labels) btn.setAttribute('aria-label', open ? labels[1] : labels[0]);
-      if (open) $('input', panel)?.focus();
-    });
-  };
-  const menuBtn = $('.js-menu-toggle');
-  const searchBtn = $('.js-search-toggle');
-  toggle(menuBtn, $('#mobile-nav'), ['Menü öffnen', 'Menü schließen']);
-  toggle(searchBtn, $('#header-search'), ['Suche öffnen', 'Suche schließen']);
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    [[menuBtn, '#mobile-nav'], [searchBtn, '#header-search']].forEach(([btn, id]) => {
-      if (btn && btn.getAttribute('aria-expanded') === 'true') { btn.click(); btn.focus(); }
+      body.classList.toggle('is-open', open);
+      body.inert = !open;
     });
   });
+  // links to an anchor on the current page close the menu
+  $$('#menu-panel a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 
-  /* ---------- Katalog: Bereich (?set=) ---------- */
+  /* ---------- mega menu (hover opens it with CSS; the arrow button opens it for keyboard and touch) ---------- */
+  $$('.js-mega').forEach((item) => {
+    const btn = $('.nav-item__toggle', item);
+    const panel = $('.mega', item);
+    const set = (open) => { btn.setAttribute('aria-expanded', String(open)); panel.classList.toggle('is-open', open); };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    item.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('is-open')) { set(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (!item.contains(e.target)) set(false); });
+  });
+
+  /* ---------- active section on catalogue pages (?set=) ---------- */
   const SETS = {
-    ersatzteile: { label: 'Ersatzteile', device: 'geraet.html' },
-    reparaturanleitung: { label: 'Reparaturanleitungen', device: 'reparaturanleitungen.html' },
-    renovieranleitung: { label: 'Renovierung', device: 'renovierung.html' },
-    synthiefotos: { label: 'Synthie-Fotos', device: 'galerie.html' },
-    chipsfotos: { label: 'Chips-Fotos', device: 'galerie.html' },
+    'spare-parts': { label: 'Spare parts', model: 'model.html' },
+    'repair-guides': { label: 'Repair guides', model: 'repair-guides.html' },
+    restoration: { label: 'Restoration', model: 'restoration-guides.html' },
+    'synth-photos': { label: 'Synth photos', model: 'gallery.html' },
+    'chip-photos': { label: 'Chip photos', model: 'gallery.html' },
   };
   if (document.body.classList.contains('js-set-page')) {
     const param = new URLSearchParams(location.search).get('set');
-    const set = SETS[param] ? param : 'ersatzteile';
-    const query = set === 'ersatzteile' ? '' : `?set=${set}`;
-
+    const set = SETS[param] ? param : 'spare-parts';
+    const query = set === 'spare-parts' ? '' : `?set=${set}`;
+    const base = document.body.dataset.setBase;
     $$('.set-switch a').forEach((a) => {
-      const active = a.dataset.set === set;
-      a.toggleAttribute('aria-current', active);
-      if (active) a.setAttribute('aria-current', 'page');
-      if (a.dataset.set !== 'ersatzteile' && document.body.dataset.setBase) {
-        a.href = `${document.body.dataset.setBase}?set=${a.dataset.set}`;
-      } else if (document.body.dataset.setBase) {
-        a.href = document.body.dataset.setBase;
-      }
+      a.removeAttribute('aria-current');
+      if (a.dataset.set === set) a.setAttribute('aria-current', 'page');
+      if (base) a.href = a.dataset.set === 'spare-parts' ? base : `${base}?set=${a.dataset.set}`;
     });
     $$('[data-nav][aria-current]').forEach((a) => a.removeAttribute('aria-current'));
     $$(`[data-nav="${set}"]`).forEach((a) => a.setAttribute('aria-current', 'page'));
-    $$('[data-set-link="brand"]').forEach((a) => { a.href = `marke.html${query}`; });
-    $$('[data-set-link="device"]').forEach((a) => { a.href = SETS[set].device; });
-    $$('.js-set-crumb').forEach((a) => { a.textContent = SETS[set].label; a.href = `marken.html${query}`; });
+    $$('[data-set-link="brand"]').forEach((a) => { a.href = `brand.html${query}`; });
+    $$('[data-set-link="model"]').forEach((a) => { a.href = SETS[set].model; });
+    $$('.js-set-crumb').forEach((a) => { a.textContent = SETS[set].label; a.href = `brands.html${query}`; });
     $$('[data-set-only]').forEach((el) => { el.hidden = el.dataset.setOnly !== set; });
   }
 
-  /* ---------- Schnellfilter für Listen ---------- */
+  /* ---------- quick filter for lists ---------- */
   $$('.js-filter').forEach((input) => {
     const list = document.getElementById(input.dataset.target);
     if (!list) return;
@@ -75,17 +118,7 @@
     });
   });
 
-  /* ---------- Mega-Menü „Ersatzteile“ ---------- */
-  $$('.js-mega').forEach((item) => {
-    const btn = $('.nav-item__toggle', item);
-    const panel = $('.mega', item);
-    const set = (open) => { btn.setAttribute('aria-expanded', String(open)); panel.classList.toggle('is-open', open); };
-    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
-    item.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('is-open')) { set(false); btn.focus(); } });
-    document.addEventListener('click', (e) => { if (!item.contains(e.target)) set(false); });
-  });
-
-  /* ---------- Katalogfilter: Marke, Gerät, Kategorie ---------- */
+  /* ---------- catalogue filter: brand, model, category ---------- */
   $$('.js-catalog-filter').forEach((box) => {
     const items = $$('.product-card', box);
     const chips = $$('.filter-chip[data-filter]', box);
@@ -93,13 +126,10 @@
     const countEl = $('.js-filter-count', box);
     const nounEl = $('.js-filter-noun', box);
     const empty = $('.js-filter-empty', box);
-    const state = { brand: '', device: '', cat: '' };
+    const state = { brand: '', model: '', cat: '' };
     const params = new URLSearchParams(location.search);
-    if (params.get('marke')) state.brand = params.get('marke');
-    if (params.get('geraet')) state.device = params.get('geraet');
-    if (params.get('kategorie')) state.cat = params.get('kategorie');
+    ['brand', 'model', 'cat'].forEach((k) => { if (params.get(k)) state[k] = params.get(k); });
 
-    // counts on chips, chips without products are disabled
     chips.forEach((c) => {
       if (!c.dataset.value) return;
       const n = items.filter((it) => it.dataset[c.dataset.filter] === c.dataset.value).length;
@@ -110,44 +140,47 @@
       if (!n) c.disabled = true;
     });
 
-    const apply = () => {
+    const apply = (animate) => {
       if (select) {
-        // only devices of the chosen brand
         Array.from(select.options).forEach((o) => { o.hidden = !!(o.value && state.brand && o.dataset.brand !== state.brand); });
-        const cur = select.selectedOptions[0];
-        if (state.device && cur && cur.hidden) state.device = '';
-        select.value = state.device;
+        const cur = Array.from(select.options).find((o) => o.value === state.model);
+        if (state.model && (!cur || cur.hidden)) state.model = '';
+        select.value = state.model;
       }
       chips.forEach((c) => c.setAttribute('aria-pressed', String(state[c.dataset.filter] === c.dataset.value)));
       let shown = 0;
       items.forEach((it) => {
-        const ok = ['brand', 'device', 'cat'].every((k) => !state[k] || it.dataset[k] === state[k]);
+        const ok = ['brand', 'model', 'cat'].every((k) => !state[k] || it.dataset[k] === state[k]);
+        const wasHidden = it.hidden;
         it.hidden = !ok;
-        if (ok) shown += 1;
+        if (ok) {
+          shown += 1;
+          if (animate && wasHidden !== false && !reduceMotion) {
+            it.classList.remove('is-entering'); void it.offsetWidth; it.classList.add('is-entering');
+          }
+        }
       });
       if (countEl) countEl.textContent = shown;
-      if (nounEl) nounEl.textContent = shown === 1 ? 'Produkt' : 'Produkte';
+      if (nounEl) nounEl.textContent = shown === 1 ? 'product' : 'products';
       if (empty) empty.hidden = shown > 0;
     };
-
     chips.forEach((c) => c.addEventListener('click', () => {
       state[c.dataset.filter] = c.dataset.value;
-      if (c.dataset.filter === 'brand') state.device = '';
-      apply();
+      if (c.dataset.filter === 'brand') state.model = '';
+      apply(true);
     }));
     select?.addEventListener('change', () => {
-      state.device = select.value;
+      state.model = select.value;
       const o = select.selectedOptions[0];
       if (o && o.dataset.brand) state.brand = o.dataset.brand;
-      apply();
+      apply(true);
     });
-    $$('.js-filter-reset', box).forEach((b) => b.addEventListener('click', () => {
-      state.brand = ''; state.device = ''; state.cat = ''; apply();
-    }));
-    apply();
+    $$('.js-filter-reset', box).forEach((b) => b.addEventListener('click', () => { state.brand = ''; state.model = ''; state.cat = ''; apply(true); }));
+    items.forEach((it) => { it.hidden = false; });
+    apply(false);
   });
 
-  /* ---------- Lightbox ---------- */
+  /* ---------- lightbox ---------- */
   const box = $('#lightbox');
   let group = [];
   let index = 0;
@@ -155,6 +188,8 @@
     index = (i + group.length) % group.length;
     const a = group[index];
     const img = $('img', box);
+    img.classList.add('is-loading');
+    img.onload = () => img.classList.remove('is-loading');
     img.src = a.getAttribute('href');
     img.alt = a.dataset.caption || $('img', a)?.alt || '';
     $('figcaption', box).textContent = a.dataset.caption || '';
@@ -167,8 +202,8 @@
     box.showModal();
   };
   document.addEventListener('click', (e) => {
-    const a = e.target.closest('[data-lightbox]');
-    if (a && a.tagName === 'A') { e.preventDefault(); openBox(a); }
+    const a = e.target.closest('a[data-lightbox]');
+    if (a) { e.preventDefault(); openBox(a); }
   });
   if (box) {
     $('.js-lightbox-close', box).addEventListener('click', () => box.close());
@@ -181,7 +216,7 @@
     });
   }
 
-  /* ---------- Produktgalerie ---------- */
+  /* ---------- product gallery ---------- */
   $$('.js-gallery').forEach((g) => {
     const main = $('.gallery__main img', g);
     const mainBtn = $('.gallery__main button', g);
@@ -190,6 +225,8 @@
     thumbs.forEach((t, i) => t.addEventListener('click', () => {
       thumbs.forEach((x) => x.removeAttribute('aria-current'));
       t.setAttribute('aria-current', 'true');
+      main.classList.add('is-loading');
+      main.onload = () => main.classList.remove('is-loading');
       main.src = t.dataset.full;
       main.alt = $('img', t).alt;
       current = i;
@@ -200,7 +237,7 @@
     });
   });
 
-  /* ---------- Tabs ---------- */
+  /* ---------- tabs ---------- */
   $$('.js-tabs').forEach((tabs) => {
     const buttons = $$('[role="tab"]', tabs);
     const select = (btn, focus) => {
@@ -223,7 +260,7 @@
     });
   });
 
-  /* ---------- Variationen ---------- */
+  /* ---------- product variations ---------- */
   $$('.js-variations').forEach((form) => {
     const price = $('.js-variation-price', form);
     const sku = $('.js-variation-sku', form);
@@ -237,35 +274,206 @@
     update();
   });
 
-  /* ---------- Mengenfeld ---------- */
+  /* ---------- quantity fields ---------- */
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-step]');
-    if (!b) return;
+    if (!b || !b.closest('.qty')) return;
     const input = $('input', b.closest('.qty'));
     const min = Number(input.min || 1);
     input.value = Math.max(min, Number(input.value || min) + Number(b.dataset.step));
     input.dispatchEvent(new Event('change', { bubbles: true }));
   });
 
-  /* ---------- Formulare (Vorschau ohne Versand) ---------- */
+  /* ---------- simple forms (preview: they validate and confirm, nothing is sent) ---------- */
+  const validate = (form) => {
+    let first = null;
+    $$('[required]', form).forEach((f) => {
+      const bad = f.type === 'checkbox' ? !f.checked : !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value));
+      f.setAttribute('aria-invalid', String(bad));
+      if (bad && !first) first = f;
+    });
+    if (first) first.focus();
+    return !first;
+  };
   $$('.js-demo-form').forEach((form) => {
     form.noValidate = true;
     const out = $('.form-response', form);
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      let firstInvalid = null;
-      $$('[required]', form).forEach((f) => {
-        const bad = f.type === 'checkbox' ? !f.checked : !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value));
-        f.setAttribute('aria-invalid', String(bad));
-        if (bad && !firstInvalid) firstInvalid = f;
-      });
-      if (firstInvalid) {
-        firstInvalid.focus();
-        if (out) out.innerHTML = '';
-        return;
-      }
-      if (out) out.textContent = form.dataset.success || 'Gesendet.';
+      if (!validate(form)) { if (out) out.textContent = ''; return; }
+      if (out) out.textContent = form.dataset.success || 'Sent.';
       form.reset();
     });
+  });
+
+  /* =====================================================================
+     Inquiry list (replaces cart and checkout)
+     ===================================================================== */
+  const KEY = 'synthfix-inquiry';
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return memory; } };
+  let memory = [];
+  const save = (list) => { memory = list; try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { /* private mode */ } };
+  let items = load();
+
+  const renderCount = (bump) => {
+    const total = items.reduce((n, it) => n + it.qty, 0);
+    $$('.js-inquiry-count').forEach((el) => {
+      el.textContent = total;
+      el.hidden = total === 0;
+      if (bump && !reduceMotion) { el.classList.remove('is-bumped'); void el.offsetWidth; el.classList.add('is-bumped'); }
+    });
+    $$('.js-inquiry-open').forEach((a) => a.setAttribute('aria-label', `Inquiry list, ${total} ${total === 1 ? 'item' : 'items'}`));
+  };
+
+  const renderList = () => {
+    $$('.js-inquiry').forEach((root) => {
+      const ul = $('.js-inquiry-items', root);
+      const totalEl = $('.js-inquiry-total', root);
+      const emptyEl = $('.js-inquiry-empty', root);
+      const n = items.length;
+      if (totalEl) totalEl.textContent = `${n} ${n === 1 ? 'item' : 'items'}`;
+      if (emptyEl) emptyEl.hidden = n > 0;
+      ul.innerHTML = items.map((it, i) => `
+        <li class="inquiry-item" data-index="${i}">
+          <img src="${esc(it.img)}" alt="">
+          <div>
+            <span class="inquiry-item__brand">${esc(it.brand)}</span>
+            <a class="inquiry-item__title" href="${esc(it.url)}">${esc(it.title)}</a>
+            <p class="inquiry-item__meta">SKU: ${esc(it.sku)}${it.variant ? `<br>${esc(it.option || 'Variant')}: ${esc(it.variant)}` : ''}</p>
+            <div class="inquiry-item__qty">
+              <span>Quantity</span>
+              <div class="qty qty--small">
+                <button type="button" data-step="-1" aria-label="Decrease quantity">${icon('minus')}</button>
+                <input type="number" value="${it.qty}" min="1" inputmode="numeric" aria-label="Quantity of ${esc(it.title)}">
+                <button type="button" data-step="1" aria-label="Increase quantity">${icon('plus')}</button>
+              </div>
+            </div>
+          </div>
+          <button class="icon-btn inquiry-item__remove" type="button" aria-label="Remove ${esc(it.title)}">${icon('trash-2')}</button>
+        </li>`).join('');
+    });
+  };
+  const refresh = (bump) => { save(items); renderList(); renderCount(bump); };
+
+  document.addEventListener('change', (e) => {
+    const input = e.target.closest('.inquiry-item input');
+    if (!input) return;
+    const i = Number(input.closest('.inquiry-item').dataset.index);
+    items[i].qty = Math.max(1, parseInt(input.value, 10) || 1);
+    save(items); renderCount(false);
+  });
+  document.addEventListener('click', (e) => {
+    const rm = e.target.closest('.inquiry-item__remove');
+    if (!rm) return;
+    const li = rm.closest('.inquiry-item');
+    const i = Number(li.dataset.index);
+    const done = () => { items.splice(i, 1); refresh(false); };
+    if (reduceMotion) done(); else { li.classList.add('is-leaving'); setTimeout(done, 200); }
+  });
+
+  // drawer
+  const drawer = $('#inquiry-drawer');
+  let lastFocus = null;
+  const setDrawer = (open) => {
+    if (!drawer) return;
+    if (open) { lastFocus = document.activeElement; setMenu(false); }
+    drawer.classList.toggle('is-open', open);
+    drawer.inert = !open;
+    lock('drawer', open);
+    if (open) setTimeout(() => $('.drawer__close', drawer).focus(), reduceMotion ? 0 : 200);
+    else if (lastFocus) lastFocus.focus();
+  };
+  $$('.js-inquiry-open').forEach((a) => a.addEventListener('click', (e) => { if (drawer) { e.preventDefault(); setDrawer(true); } }));
+  $$('.js-drawer-close').forEach((b) => b.addEventListener('click', () => setDrawer(false)));
+  $$('.js-inquiry-more').forEach((a) => a.addEventListener('click', (e) => {
+    if (drawer && drawer.classList.contains('is-open') && /brands\.html$/.test(location.pathname)) { e.preventDefault(); setDrawer(false); }
+  }));
+  drawer?.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const f = $$(FOCUSABLE, $('.drawer__panel', drawer)).filter((el) => el.offsetParent !== null);
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+
+  // "Add to inquiry" on the product page
+  $$('.js-add-to-inquiry').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const base = JSON.parse(form.dataset.item);
+      const r = $('input[type="radio"]:checked', form);
+      const qty = Math.max(1, parseInt($('input[name="quantity"]', form).value, 10) || 1);
+      const variant = r ? r.value : '';
+      const sku = r ? r.dataset.sku : base.sku || '';
+      const existing = items.find((it) => it.id === base.id && it.variant === variant);
+      if (existing) existing.qty += qty;
+      else items.push({ ...base, variant, sku, qty });
+      refresh(true);
+      if (drawer) setDrawer(true); else location.href = 'inquiry.html';
+    });
+  });
+
+  // attachments
+  const MAX_FILES = 10;
+  const MAX_SIZE = 10 * 1024 * 1024;
+  const OK_TYPES = ['image/jpeg', 'image/png', 'application/pdf'];
+  const kb = (b) => (b > 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
+  $$('.js-inquiry-form').forEach((form) => {
+    const zone = $('.js-dropzone', form);
+    const input = $('input[type="file"]', zone);
+    const list = $('.js-file-list', form);
+    const err = $('.js-file-error', form);
+    let files = [];
+    const syncInput = () => {
+      try { const dt = new DataTransfer(); files.forEach((f) => dt.items.add(f)); input.files = dt.files; } catch (e) { /* older browsers */ }
+    };
+    const renderFiles = () => {
+      list.innerHTML = files.map((f, i) => `<li>${icon('file-text')}<span class="file-list__name">${esc(f.name)}</span><span class="file-list__size">${kb(f.size)}</span><button class="icon-btn" type="button" data-file="${i}" aria-label="Remove ${esc(f.name)}">${icon('x')}</button></li>`).join('');
+    };
+    const add = (incoming) => {
+      const problems = [];
+      Array.from(incoming).forEach((f) => {
+        if (!OK_TYPES.includes(f.type)) problems.push(`${f.name}: only JPG, PNG or PDF`);
+        else if (f.size > MAX_SIZE) problems.push(`${f.name}: larger than 10 MB`);
+        else if (files.length >= MAX_FILES) problems.push(`${f.name}: 10 files max`);
+        else files.push(f);
+      });
+      err.textContent = problems.join(' · ');
+      err.hidden = problems.length === 0;
+      syncInput(); renderFiles();
+    };
+    input.addEventListener('change', () => add(input.files));
+    ['dragenter', 'dragover'].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.add('is-over'); }));
+    ['dragleave', 'drop'].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.remove('is-over'); }));
+    zone.addEventListener('drop', (e) => add(e.dataTransfer.files));
+    list.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-file]');
+      if (!b) return;
+      files.splice(Number(b.dataset.file), 1);
+      syncInput(); renderFiles();
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!validate(form)) return;
+      const section = form.closest('.inquiry__form');
+      $('.js-inquiry-form-wrap', section).hidden = true;
+      const ok = $('.js-inquiry-success', section);
+      ok.hidden = false;
+      ok.focus();
+      items = []; files = [];
+      form.reset(); renderFiles(); refresh(false);
+    });
+  });
+
+  renderList();
+  renderCount(false);
+
+  /* ---------- Escape closes whatever is open ---------- */
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (drawer?.classList.contains('is-open')) { setDrawer(false); return; }
+    if (menu?.classList.contains('is-open')) { setMenu(false); burger.focus(); return; }
+    if (searchBtn?.getAttribute('aria-expanded') === 'true') { setSearch(false); searchBtn.focus(); }
   });
 })();

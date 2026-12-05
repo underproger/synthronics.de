@@ -1,0 +1,36 @@
+<!--{"title": "My account", "nav": "account", "bodyClass": "page-account"}-->
+    <div class="wrap pb-section">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li><span aria-current="page">My account</span></li>
+        </ol>
+      </nav>
+
+      <header class="page-head">
+        <h1 class="display">My account</h1>
+      </header>
+
+      <div class="account">
+        <form class="panel js-demo-form" action="#" method="post" data-success="You are logged in.">
+          <h2 class="form-title">Log in</h2>
+          <div class="field"><label for="l-user">Username or email address</label><input id="l-user" type="text" autocomplete="username" required></div>
+          <div class="field"><label for="l-pass">Password</label><input id="l-pass" type="password" autocomplete="current-password" required></div>
+          <label class="check"><input type="checkbox"><span>Remember me</span></label>
+          <div class="form-actions">
+            <button class="btn" type="submit">Log in</button>
+            <a href="#">Lost your password?</a>
+          </div>
+          <p class="form-response" role="status"></p>
+        </form>
+
+        <form class="panel panel--alu js-demo-form" action="#" method="post" data-success="Account created. We have sent you an email.">
+          <h2 class="form-title">Register</h2>
+          <div class="field"><label for="r-email">Email address</label><input id="r-email" type="email" autocomplete="email" required></div>
+          <p class="muted">A link to set a new password will be sent to your email address.</p>
+          <p class="legal-note">Your personal data will be used to manage your account and for other purposes described in our <a href="privacy-policy.html">privacy policy</a>.</p>
+          <div class="form-actions"><button class="btn" type="submit">Register</button></div>
+          <p class="form-response" role="status"></p>
+        </form>
+      </div>
+    </div>

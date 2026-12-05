@@ -1,0 +1,104 @@
+<!--{"title": "Model XY – choose your spare part", "nav": "spare-parts", "bodyClass": "page-catalogue"}-->
+{{> searchband}}
+    <div class="wrap pb-section">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="brands.html">Spare parts</a></li>
+          <li><a href="brand.html">Brand XY</a></li>
+          <li><span aria-current="page">Model XY</span></li>
+        </ol>
+      </nav>
+
+      <header class="page-head">
+        <span class="page-head__context">Model XY</span>
+        <h1 class="display">Choose your spare part</h1>
+      </header>
+
+      <div class="with-aside">
+        <aside class="aside-card" aria-label="About this model">
+          <div class="aside-card__media"><img src="assets/img/demo-model.png" alt="Model XY" width="309" height="138"></div>
+          <div class="aside-card__body">
+            <p class="aside-card__title">Model XY</p>
+            <nav class="aside-links" aria-label="More for this model">
+              <a href="repair-guides.html">{{icon wrench}}Repair guides{{icon chevron-right}}</a>
+              <a href="restoration-guides.html">{{icon paintbrush}}Restoration guides{{icon chevron-right}}</a>
+              <a href="gallery.html">{{icon camera}}Synth photos{{icon chevron-right}}</a>
+              <a href="gallery.html">{{icon cpu}}Chip photos{{icon chevron-right}}</a>
+            </nav>
+          </div>
+        </aside>
+
+        <div class="js-catalog-filter">
+          <div class="filter-bar">
+            <div class="filter-group" role="group" aria-labelledby="f-cat">
+              <span class="filter-label" id="f-cat">Category</span>
+              <div class="filter-chips">
+                <button class="filter-chip" type="button" data-filter="cat" data-value="" aria-pressed="true">All</button>
+                <button class="filter-chip" type="button" data-filter="cat" data-value="power-supplies" aria-pressed="false">Power supplies</button>
+                <button class="filter-chip" type="button" data-filter="cat" data-value="pots-faders" aria-pressed="false">Pots &amp; faders</button>
+                <button class="filter-chip" type="button" data-filter="cat" data-value="switches" aria-pressed="false">Switches &amp; buttons</button>
+                <button class="filter-chip" type="button" data-filter="cat" data-value="ics" aria-pressed="false">ICs &amp; chips</button>
+              </div>
+            </div>
+            <p class="filter-count" aria-live="polite"><strong class="js-filter-count">6</strong> <span class="js-filter-noun">products</span></p>
+          </div>
+
+          <div class="product-grid">
+          <a class="product-card" href="product.html" data-cat="power-supplies">
+            <span class="product-card__media"><img src="assets/img/psu-02.jpg" alt="" width="1300" height="863" loading="lazy"></span>
+            <span class="product-card__body">
+              <span class="product-card__title">SCI Prophet VS NEW PSU</span>
+              <span class="stock stock--in">In stock</span>
+              <span class="product-card__price">€99.00&nbsp;–&nbsp;€975.00<small>excl. VAT</small></span>
+            </span>
+          </a>
+          <a class="product-card" href="product.html" data-cat="pots-faders">
+            <span class="product-card__media product-card__media--contain"><img src="assets/img/demo-product.png" alt="" width="228" height="167" loading="lazy"></span>
+            <span class="product-card__body">
+              <span class="product-card__title">Product XY</span>
+              <span class="stock stock--in">In stock</span>
+              <span class="product-card__price">€28.92<small>excl. VAT</small></span>
+            </span>
+          </a>
+          <a class="product-card" href="product.html" data-cat="switches">
+            <span class="product-card__media product-card__media--contain"><img src="assets/img/demo-product.png" alt="" width="228" height="167" loading="lazy"></span>
+            <span class="product-card__body">
+              <span class="product-card__title">Product AB</span>
+              <span class="stock stock--in">In stock</span>
+              <span class="product-card__price">€28.92<small>excl. VAT</small></span>
+            </span>
+          </a>
+          <a class="product-card" href="product.html" data-cat="power-supplies">
+            <span class="product-card__media product-card__media--contain"><img src="assets/img/demo-product.png" alt="" width="228" height="167" loading="lazy"></span>
+            <span class="product-card__body">
+              <span class="product-card__title">Product AB (copy)</span>
+              <span class="stock stock--out">Out of stock</span>
+              <span class="product-card__price">€28.92<small>excl. VAT</small></span>
+            </span>
+          </a>
+          <a class="product-card" href="product.html" data-cat="ics">
+            <span class="product-card__media product-card__media--contain"><img src="assets/img/demo-product.png" alt="" width="228" height="167" loading="lazy"></span>
+            <span class="product-card__body">
+              <span class="product-card__title">Product AB (copy) (copy)</span>
+              <span class="stock stock--in">In stock</span>
+              <span class="product-card__price">€28.92<small>excl. VAT</small></span>
+            </span>
+          </a>
+          <a class="product-card" href="product.html" data-cat="power-supplies">
+            <span class="product-card__media product-card__media--contain"><img src="assets/img/demo-product.png" alt="" width="228" height="167" loading="lazy"></span>
+            <span class="product-card__body">
+              <span class="product-card__title">Product AB (copy) (copy) (copy)</span>
+              <span class="stock stock--in">In stock</span>
+              <span class="product-card__price">€28.92<small>excl. VAT</small></span>
+            </span>
+          </a>
+          </div>
+
+          <div class="empty-note filter-empty js-filter-empty" hidden>
+            {{icon info}}
+            <p>No spare parts for this selection yet. <button type="button" class="js-filter-reset">Reset filters</button></p>
+          </div>
+        </div>
+      </div>
+    </div>
