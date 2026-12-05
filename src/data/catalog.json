@@ -2,19 +2,19 @@
   "categories": [
     { "id": "pcbs", "name": "Printed circuit boards", "short": "PCBs", "note": "PCBs", "icon": "circuit-board" },
     { "id": "psus", "name": "Power supply units", "short": "PSUs", "note": "PSUs", "icon": "plug-zap" },
-    { "id": "knobs", "name": "Knobs", "short": "Knobs", "note": "For switches and potentiometers", "icon": "circle-dot" },
+    { "id": "knobs", "name": "Knobs", "short": "Knobs", "note": "For switches and potentiometers", "icon": "knob" },
     { "id": "electronic-parts", "name": "Electronic parts", "short": "Electronic parts", "note": "Switches, potentiometers, ICs, transistors", "icon": "microchip" },
-    { "id": "dust-covers", "name": "Dust cover sets", "short": "Dust covers", "note": "For switches and potentiometers", "icon": "layers" },
-    { "id": "keyboards", "name": "Keyboards", "short": "Keybeds", "note": "Keybeds", "icon": "keyboard-music" },
-    { "id": "harnesses", "name": "Harnesses", "short": "Harnesses", "note": "Cable bundles and wires", "icon": "cable" },
-    { "id": "enclosures", "name": "Enclosures & co.", "short": "Enclosures", "note": "Wooden chassis and metal panels", "icon": "box" }
+    { "id": "dust-covers", "name": "Dust cover sets", "short": "Dust covers", "note": "For switches and potentiometers", "icon": "dust-cover" },
+    { "id": "keyboards", "name": "Keyboards", "short": "Keybeds", "note": "Keybeds", "icon": "keybed" },
+    { "id": "harnesses", "name": "Harnesses", "short": "Harnesses", "note": "Cable bundles and wires", "icon": "harness" },
+    { "id": "enclosures", "name": "Enclosures & co.", "short": "Enclosures", "note": "Wooden chassis and metal panels", "icon": "panel" }
   ],
   "types": [
     {
       "id": "synthesizers",
       "page": "synthesizers.html",
       "name": "Synthesizers",
-      "icon": "piano",
+      "icon": "keyboard-music",
       "lead": "Replacement parts for vintage analog synthesizers.",
       "brands": [
         {
