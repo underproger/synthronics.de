@@ -924,9 +924,9 @@ a, .icon-btn, .chip, .set-switch a, .filter-chip, .option span, .gallery__thumbs
 .filter-row .filter-count { margin-left: auto; }
 
 /* ---------- Renovations: before / after comparison ---------- */
-.ba-hint { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; color: var(--muted); font-size: .9375rem; }
+.ba-hint { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; color: var(--muted); font-size: .9375rem; }
 .ba-hint .icon { width: 18px; height: 18px; color: var(--pcb); }
-.renovations { margin-top: 8px; }
+.renovations { scroll-margin-top: var(--header-h); }
 .ba { margin: 0; }
 .ba__frame {
   position: relative; aspect-ratio: var(--r, 1.3333); overflow: hidden;
@@ -957,9 +957,8 @@ a, .icon-btn, .chip, .set-switch a, .filter-chip, .option span, .gallery__thumbs
 .ba__expand { position: absolute; right: 12px; bottom: 12px; background: rgb(255 255 255 / 92%); color: var(--ink); }
 .ba__expand:hover { background: #fff; color: var(--pcb); }
 .ba__caption { margin-top: 12px; color: var(--ink); font-weight: 600; }
-.ba--featured { margin-bottom: 44px; }
-.ba--featured .ba__caption { font-size: 1.0625rem; }
-.ba-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
+.ba-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
+.ba-grid .ba__frame { aspect-ratio: 4 / 3; }
 
 .ba-dialog {
   width: min(1240px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px);
@@ -983,6 +982,7 @@ a, .icon-btn, .chip, .set-switch a, .filter-chip, .option span, .gallery__thumbs
 }
 
 @media (max-width: 1024px) {
+  .ba-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .main-nav, .header-cta, .topbar__nav { display: none; }
   .burger { display: inline-block; }
   .topbar .lang { margin-left: auto; }
@@ -1023,7 +1023,6 @@ a, .icon-btn, .chip, .set-switch a, .filter-chip, .option span, .gallery__thumbs
   .filter-count { margin-left: 0; }
   .category-grid { grid-template-columns: minmax(0, 1fr); }
   .ba-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .ba--featured .ba__frame { aspect-ratio: 4 / 3; }
   .ba__knob { width: 40px; height: 40px; }
   .ba__label { top: 10px; }
   .ba__label--before { left: 10px; }

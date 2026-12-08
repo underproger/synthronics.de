@@ -146,12 +146,11 @@ function catalog(token) {
 }
 
 /* ---------------------------------------------------------------- renovations (before / after) */
-function baFigure(it, { featured = false, lazy = true } = {}) {
+function baFigure(it, { hint = false } = {}) {
   const r = (it.w / it.h).toFixed(4);
-  const ld = lazy ? ' loading="lazy"' : '';
   const name = esc(it.name);
-  const img = (side) => `<img class="ba__img" src="assets/img/renovations/${it.slug}-${side}.jpg" alt="${name} ${side} renovation" width="${it.w}" height="${it.h}"${ld}>`;
-  return `<figure class="ba js-ba${featured ? ' ba--featured js-ba-hint' : ''}" style="--pos: 50%; --r: ${r}">
+  const img = (side) => `<img class="ba__img" src="assets/img/renovations/${it.slug}-${side}.jpg" alt="${name} ${side} renovation" width="${it.w}" height="${it.h}" loading="lazy">`;
+  return `<figure class="ba js-ba${hint ? ' js-ba-hint' : ''}" style="--pos: 50%; --r: ${r}">
           <div class="ba__frame">
             ${img('after')}
             <div class="ba__before">${img('before')}</div>
@@ -165,11 +164,7 @@ function baFigure(it, { featured = false, lazy = true } = {}) {
         </figure>`;
 }
 function renovations(token) {
-  const [name, arg] = token.split(':');
-  const featured = renovationsData.items.find((it) => it.featured);
-  const rest = renovationsData.items.filter((it) => !it.featured);
-  if (name === 'featured') return featured ? baFigure(featured, { featured: true, lazy: false }) : '';
-  if (name === 'grid') return `<div class="ba-grid">\n${rest.slice(0, arg ? Number(arg) : undefined).map((it) => baFigure(it)).join('\n')}\n</div>`;
+  if (token === 'grid') return `<div class="ba-grid">\n${renovationsData.items.map((it, i) => baFigure(it, { hint: i === 0 })).join('\n')}\n</div>`;
   throw new Error(`Unknown renovations token: ${token}`);
 }
 
@@ -184,7 +179,7 @@ function render(tpl, vars, depth = 0) {
   tpl = tpl.replace(/\{\{#unless (\w+)\}\}([\s\S]*?)\{\{\/unless\}\}/g, (_, k, body) => (vars[k] ? '' : body));
   // catalogue data: {{catalog:token:arg}}
   tpl = tpl.replace(/\{\{catalog:([\w:-]+)\}\}/g, (_, t) => catalog(t));
-  // before/after pairs: {{renovations:featured}}, {{renovations:grid}}, {{renovations:grid:2}}
+  // before/after pairs: {{renovations:grid}}
   tpl = tpl.replace(/\{\{renovations:([\w:-]+)\}\}/g, (_, t) => renovations(t));
   // icons: {{icon name}} or {{icon name extra-class}}
   tpl = tpl.replace(/\{\{icon ([\w-]+)(?: ([\w-]+))?\}\}/g, (_, n, c) => icon(n, c));
