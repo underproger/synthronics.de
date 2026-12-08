@@ -1,27 +1,38 @@
-<!--{"title": "Have your instrument repaired by us", "nav": "repair-service", "bodyClass": "page-service"}-->
+<!--{"title": "Send your inquiry", "nav": "repair-service", "bodyClass": "page-service"}-->
     <div class="wrap pb-section">
       <div class="article-top">
       <nav class="crumbs crumbs--flush" aria-label="Breadcrumb">
         <ol>
           <li><a href="index.html">Home</a></li>
-          <li><span aria-current="page">Repair service</span></li>
+          <li><span aria-current="page">Inquiry</span></li>
         </ol>
       </nav>
 {{> support}}
       </div>
 
       <header class="page-head">
-        <h1 class="display">Have your instrument repaired by us</h1>
+        <h1 class="display">Send your inquiry</h1>
       </header>
 
-      <form class="panel js-demo-form" action="#" method="post" data-success="Thank you! Your request has been sent. We will get back to you.">
+      <form class="panel js-demo-form" action="#" method="post" data-success="Thank you! Your inquiry has been sent. We will get back to you.">
         <div class="form-grid">
           <fieldset class="fieldset">
             <legend>Instrument details</legend>
             <div class="field"><label for="rs-manufacturer">Manufacturer</label><input id="rs-manufacturer" name="manufacturer" type="text" required></div>
             <div class="field"><label for="rs-model">Model</label><input id="rs-model" name="model" type="text" required></div>
-            <div class="field"><label for="rs-serial">Serial number <span class="optional">(optional)</span></label><input id="rs-serial" name="serialnumber" type="text"></div>
+            <div class="field"><label for="rs-serial">Serial number</label><input id="rs-serial" name="serialnumber" type="text" required></div>
             <div class="field"><label for="rs-error">Fault description (as the player experiences it)</label><textarea id="rs-error" name="errordescription" rows="6" required></textarea></div>
+            <div class="field js-attach" data-types="image/jpeg" data-type-label="JPEG" data-max-mb="1" data-max-files="10">
+              <span class="field__label" id="rs-att-label">Attach files <span class="optional">(optional)</span></span>
+              <label class="dropzone js-dropzone">
+                <input class="visually-hidden" type="file" name="attachments" multiple accept=".jpg,.jpeg,image/jpeg" aria-labelledby="rs-att-label" aria-describedby="rs-att-hint">
+                {{icon upload}}
+                <span><strong>Click to upload</strong> or drag and drop</span>
+              </label>
+              <p class="field__hint" id="rs-att-hint">Only JPEG up to 1 MB per file accepted. Max. 10 files.</p>
+              <ul class="file-list js-file-list"></ul>
+              <p class="field__error js-file-error" role="alert" hidden></p>
+            </div>
           </fieldset>
 
           <fieldset class="fieldset">
@@ -31,11 +42,12 @@
               <div class="field"><label for="rs-last">Last name</label><input id="rs-last" name="lastname" type="text" autocomplete="family-name" required></div>
             </div>
             <div class="field"><label for="rs-email">Email</label><input id="rs-email" name="email" type="email" autocomplete="email" required></div>
-            <div class="field"><label for="rs-phone">Phone <span class="optional">(optional)</span></label><input id="rs-phone" name="phone" type="tel" autocomplete="tel"></div>
+            <div class="field"><label for="rs-phone">Phone (incl. country prefix)</label><input id="rs-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+49 160 1234567" pattern="(\+|00)[0-9][0-9 ()/\-]{5,}" required></div>
             <div class="field"><label for="rs-zip">Postcode and city</label><input id="rs-zip" name="zipcity" type="text" autocomplete="address-level2" required></div>
+            <p class="form-note">{{icon triangle-alert}}<span><strong>Note:</strong> Your inquiry will be ignored and deleted in case you write incorrect data and don't describe the fault carefully.</span></p>
             <label class="check"><input type="checkbox" name="privacy" required><span>I agree to the processing of my details in line with the <a href="privacy-policy.html">privacy policy</a>.</span></label>
             <div class="form-actions">
-              <button class="btn" type="submit">{{icon send}}Send request</button>
+              <button class="btn" type="submit">{{icon send}}Send inquiry</button>
               <p class="form-response" role="status"></p>
             </div>
           </fieldset>

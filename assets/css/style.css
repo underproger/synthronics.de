@@ -401,14 +401,16 @@ body.is-locked { overflow: hidden; }
 
 /* ---------- Fakten, Footer ---------- */
 .facts { background: var(--alu); border-top: 1px solid var(--line); }
-.facts__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; padding-block: 26px; }
+.facts__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; list-style: none; padding-block: 26px; }
 .fact { display: flex; align-items: center; gap: 14px; font-weight: 600; color: var(--ink); }
 .fact .icon { width: 28px; height: 28px; color: var(--pcb); }
+.contact__title { margin-bottom: 14px; }
+#imprint { scroll-margin-top: calc(var(--header-h) + 24px); }
 
 .site-footer { background: #000; color: #c9cec9; font-size: .9375rem; }
 .site-footer a { color: #e9ece9; text-decoration: none; }
 .site-footer a:hover { color: #fff; text-decoration: underline; }
-.site-footer__grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 32px; padding-block: 56px 40px; }
+.site-footer__grid { display: grid; grid-template-columns: 2fr repeat(2, 1fr); gap: 32px; padding-block: 56px 40px; }
 .site-footer__logo { width: 210px; height: auto; margin-bottom: 22px; }
 .site-footer__brand address { line-height: 1.7; }
 .site-footer__col { display: flex; flex-direction: column; gap: 9px; }
@@ -781,6 +783,8 @@ body.is-locked { overflow: hidden; }
 /* attachments */
 .field__label { color: var(--ink); font-weight: 500; font-size: .9375rem; }
 .field__hint { margin: 0; color: var(--muted); font-size: .8125rem; }
+.form-note { display: flex; align-items: flex-start; gap: 10px; margin: 0; padding: 12px 14px; border-left: 3px solid var(--led); border-radius: 0 8px 8px 0; background: #fff8e8; color: var(--ink); font-size: .875rem; line-height: 1.45; }
+.form-note .icon { flex: none; width: 18px; height: 18px; margin-top: 1px; color: #b87800; }
 .dropzone {
   display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; min-height: 84px; padding: 16px;
   border: 1.5px dashed #b9c0b9; border-radius: var(--r-card); background: #fff; color: var(--text); text-align: center; cursor: pointer;

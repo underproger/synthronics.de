@@ -80,10 +80,8 @@
   /* ---------- active section on catalogue pages (?set=) ---------- */
   const SETS = {
     'spare-parts': { label: 'Spare parts', model: 'model.html' },
-    'repair-guides': { label: 'Repair guides', model: 'repair-guides.html' },
-    restoration: { label: 'Restoration', model: 'restoration-guides.html' },
-    'synth-photos': { label: 'Synth photos', model: 'gallery.html' },
-    'chip-photos': { label: 'Chip photos', model: 'gallery.html' },
+    'repair-guides': { label: 'Repairs', model: 'repair-guides.html' },
+    restoration: { label: 'Full restorations', model: 'restoration-guides.html' },
   };
   if (document.body.classList.contains('js-set-page')) {
     const param = new URLSearchParams(location.search).get('set');
@@ -313,7 +311,9 @@
   const validate = (form) => {
     let first = null;
     $$('[required]', form).forEach((f) => {
-      const bad = f.type === 'checkbox' ? !f.checked : !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value));
+      const v = f.value.trim();
+      const bad = f.type === 'checkbox' ? !f.checked
+        : !v || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(v)) || (f.pattern && !new RegExp(`^(?:${f.pattern})$`).test(v));
       f.setAttribute('aria-invalid', String(bad));
       if (bad && !first) first = f;
     });
@@ -329,6 +329,52 @@
       if (out) out.textContent = form.dataset.success || 'Sent.';
       form.reset();
     });
+  });
+
+  /* ---------- file attachments: types, size and count come from data attributes ---------- */
+  const kb = (b) => (b > 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
+  const EXT = { 'image/jpeg': ['jpg', 'jpeg'], 'image/png': ['png'], 'application/pdf': ['pdf'] };
+  $$('.js-attach').forEach((field) => {
+    const types = (field.dataset.types || 'image/jpeg').split(',');
+    const exts = types.flatMap((t) => EXT[t] || []);
+    const typeLabel = field.dataset.typeLabel || 'JPEG';
+    const maxMb = Number(field.dataset.maxMb || 1);
+    const maxFiles = Number(field.dataset.maxFiles || 10);
+    const zone = $('.js-dropzone', field);
+    const input = $('input[type="file"]', zone);
+    const list = $('.js-file-list', field);
+    const err = $('.js-file-error', field);
+    let files = [];
+    const syncInput = () => {
+      try { const dt = new DataTransfer(); files.forEach((f) => dt.items.add(f)); input.files = dt.files; } catch (e) { /* older browsers */ }
+    };
+    const render = () => {
+      list.innerHTML = files.map((f, i) => `<li>${icon('file-text')}<span class="file-list__name">${esc(f.name)}</span><span class="file-list__size">${kb(f.size)}</span><button class="icon-btn" type="button" data-file="${i}" aria-label="Remove ${esc(f.name)}">${icon('x')}</button></li>`).join('');
+    };
+    const add = (incoming) => {
+      const problems = [];
+      Array.from(incoming).forEach((f) => {
+        const ext = (f.name.split('.').pop() || '').toLowerCase();
+        if (!types.includes(f.type) && !exts.includes(ext)) problems.push(`${f.name}: only ${typeLabel} files`);
+        else if (f.size > maxMb * 1024 * 1024) problems.push(`${f.name}: larger than ${maxMb} MB`);
+        else if (files.length >= maxFiles) problems.push(`${f.name}: ${maxFiles} files max`);
+        else files.push(f);
+      });
+      err.textContent = problems.join(' · ');
+      err.hidden = problems.length === 0;
+      syncInput(); render();
+    };
+    input.addEventListener('change', () => add(input.files));
+    ['dragenter', 'dragover'].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.add('is-over'); }));
+    ['dragleave', 'drop'].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.remove('is-over'); }));
+    zone.addEventListener('drop', (e) => add(e.dataTransfer.files));
+    list.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-file]');
+      if (!b) return;
+      files.splice(Number(b.dataset.file), 1);
+      syncInput(); render();
+    });
+    field.closest('form')?.addEventListener('reset', () => { files = []; err.hidden = true; render(); });
   });
 
   /* =====================================================================
@@ -438,46 +484,7 @@
     });
   });
 
-  // attachments
-  const MAX_FILES = 10;
-  const MAX_SIZE = 10 * 1024 * 1024;
-  const OK_TYPES = ['image/jpeg', 'image/png', 'application/pdf'];
-  const kb = (b) => (b > 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
   $$('.js-inquiry-form').forEach((form) => {
-    const zone = $('.js-dropzone', form);
-    const input = $('input[type="file"]', zone);
-    const list = $('.js-file-list', form);
-    const err = $('.js-file-error', form);
-    let files = [];
-    const syncInput = () => {
-      try { const dt = new DataTransfer(); files.forEach((f) => dt.items.add(f)); input.files = dt.files; } catch (e) { /* older browsers */ }
-    };
-    const renderFiles = () => {
-      list.innerHTML = files.map((f, i) => `<li>${icon('file-text')}<span class="file-list__name">${esc(f.name)}</span><span class="file-list__size">${kb(f.size)}</span><button class="icon-btn" type="button" data-file="${i}" aria-label="Remove ${esc(f.name)}">${icon('x')}</button></li>`).join('');
-    };
-    const add = (incoming) => {
-      const problems = [];
-      Array.from(incoming).forEach((f) => {
-        if (!OK_TYPES.includes(f.type)) problems.push(`${f.name}: only JPG, PNG or PDF`);
-        else if (f.size > MAX_SIZE) problems.push(`${f.name}: larger than 10 MB`);
-        else if (files.length >= MAX_FILES) problems.push(`${f.name}: 10 files max`);
-        else files.push(f);
-      });
-      err.textContent = problems.join(' · ');
-      err.hidden = problems.length === 0;
-      syncInput(); renderFiles();
-    };
-    input.addEventListener('change', () => add(input.files));
-    ['dragenter', 'dragover'].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.add('is-over'); }));
-    ['dragleave', 'drop'].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.remove('is-over'); }));
-    zone.addEventListener('drop', (e) => add(e.dataTransfer.files));
-    list.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-file]');
-      if (!b) return;
-      files.splice(Number(b.dataset.file), 1);
-      syncInput(); renderFiles();
-    });
-
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!validate(form)) return;
@@ -486,8 +493,8 @@
       const ok = $('.js-inquiry-success', section);
       ok.hidden = false;
       ok.focus();
-      items = []; files = [];
-      form.reset(); renderFiles(); refresh(false);
+      items = [];
+      form.reset(); refresh(false);
     });
   });
 
