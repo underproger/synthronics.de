@@ -923,6 +923,55 @@ a, .icon-btn, .chip, .set-switch a, .filter-chip, .option span, .gallery__thumbs
 .filter-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 28px; }
 .filter-row .filter-count { margin-left: auto; }
 
+/* ---------- Renovations: before / after comparison ---------- */
+.ba-hint { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; color: var(--muted); font-size: .9375rem; }
+.ba-hint .icon { width: 18px; height: 18px; color: var(--pcb); }
+.renovations { margin-top: 8px; }
+.ba { margin: 0; }
+.ba__frame {
+  position: relative; aspect-ratio: var(--r, 1.3333); overflow: hidden;
+  border-radius: var(--r-card); background: var(--alu);
+  cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.ba__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.ba__before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.ba__handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 12%); pointer-events: none; }
+.ba__knob {
+  position: absolute; top: 50%; left: 50%; display: grid; place-items: center;
+  width: 46px; height: 46px; border-radius: 50%; background: #fff; color: var(--ink);
+  box-shadow: 0 8px 20px -8px rgb(0 0 0 / 55%); transform: translate(-50%, -50%);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.ba__knob .icon { width: 22px; height: 22px; }
+.ba__frame:hover .ba__knob, .ba.is-dragging .ba__knob { transform: translate(-50%, -50%) scale(1.08); }
+.ba__frame:has(.ba__range:focus-visible) .ba__knob { outline: 3px solid var(--pcb); outline-offset: 3px; }
+.ba__label {
+  position: absolute; top: 14px; padding: 5px 11px; border-radius: 999px;
+  color: #fff; font-size: .8125rem; font-weight: 600; line-height: 1.2;
+  pointer-events: none; transition: opacity .2s ease;
+}
+.ba__label--before { left: 14px; background: rgb(0 0 0 / 72%); }
+.ba__label--after { right: 14px; background: var(--pcb); }
+.ba.hide-before .ba__label--before, .ba.hide-after .ba__label--after { opacity: 0; }
+.ba__range { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; padding: 0; opacity: 0; }
+.ba__expand { position: absolute; right: 12px; bottom: 12px; background: rgb(255 255 255 / 92%); color: var(--ink); }
+.ba__expand:hover { background: #fff; color: var(--pcb); }
+.ba__caption { margin-top: 12px; color: var(--ink); font-weight: 600; }
+.ba--featured { margin-bottom: 44px; }
+.ba--featured .ba__caption { font-size: 1.0625rem; }
+.ba-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
+
+.ba-dialog {
+  width: min(1240px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px);
+  padding: 56px 20px 20px; border: 0; border-radius: var(--r-card); background: #000; color: #fff; overflow: auto;
+}
+.ba-dialog::backdrop { background: rgb(0 0 0 / 82%); }
+.ba-dialog[open] { animation: fade-up .25s ease; }
+.ba-dialog .ba__frame { width: min(100%, calc((100dvh - 170px) * var(--r))); margin-inline: auto; }
+.ba-dialog .ba__caption { color: #fff; text-align: center; }
+.ba-dialog__close { position: absolute; top: 10px; right: 10px; color: #fff; }
+.ba-dialog__close:hover { background: rgb(255 255 255 / 12%); color: #fff; }
+
 /* =========================================================================
    Responsive
    ========================================================================= */
@@ -973,6 +1022,12 @@ a, .icon-btn, .chip, .set-switch a, .filter-chip, .option span, .gallery__thumbs
   .filter-select { width: 100%; }
   .filter-count { margin-left: 0; }
   .category-grid { grid-template-columns: minmax(0, 1fr); }
+  .ba-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .ba--featured .ba__frame { aspect-ratio: 4 / 3; }
+  .ba__knob { width: 40px; height: 40px; }
+  .ba__label { top: 10px; }
+  .ba__label--before { left: 10px; }
+  .ba__label--after { right: 10px; }
   .model-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .model-card__name { padding: 8px 9px 10px; font-size: .875rem; overflow-wrap: anywhere; }
   .model-card__name small { font-size: .75rem; }

@@ -331,6 +331,76 @@
     });
   });
 
+  /* ---------- before / after comparison ---------- */
+  const setupBA = (ba) => {
+    const frame = $('.ba__frame', ba);
+    const range = $('.ba__range', ba);
+    const set = (v) => {
+      const pos = Math.max(0, Math.min(100, v));
+      ba.style.setProperty('--pos', `${pos}%`);
+      range.value = Math.round(pos);
+      ba.classList.toggle('hide-before', pos < 14);
+      ba.classList.toggle('hide-after', pos > 86);
+    };
+    ba.baSet = set;
+    const fromX = (x) => { const r = frame.getBoundingClientRect(); set(((x - r.left) / r.width) * 100); };
+    let drag = null;
+    frame.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || e.target.closest('button')) return;
+      ba.baTouched = true;
+      drag = e.pointerId;
+      ba.classList.add('is-dragging');
+      // on touch the divider follows only sideways moves, so the page can still scroll
+      if (e.pointerType !== 'touch') { frame.setPointerCapture(e.pointerId); fromX(e.clientX); }
+    });
+    frame.addEventListener('pointermove', (e) => { if (drag === e.pointerId) fromX(e.clientX); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => frame.addEventListener(ev, () => { drag = null; ba.classList.remove('is-dragging'); }));
+    range.addEventListener('input', () => { ba.baTouched = true; set(Number(range.value)); });
+    set(Number(range.value));
+  };
+  $$('.js-ba').forEach(setupBA);
+
+  // one short sweep on the first comparison, so it is clear the divider moves
+  $$('.js-ba-hint').forEach((ba) => {
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      const start = performance.now();
+      const step = (t) => {
+        if (ba.baTouched) return;
+        const k = Math.min(1, (t - start) / 1400);
+        ba.baSet(50 + Math.sin(k * Math.PI * 2) * 14 * (1 - k));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      setTimeout(() => requestAnimationFrame(step), 400);
+    }, { threshold: 0.6 });
+    io.observe(ba);
+  });
+
+  // enlarge in a dialog
+  const baDialog = $('.js-ba-dialog');
+  if (baDialog) {
+    const big = $('.js-ba', baDialog);
+    $$('.js-ba-open').forEach((btn) => btn.addEventListener('click', () => {
+      const src = btn.closest('.js-ba');
+      const [after, before] = $$('.ba__img', src);
+      const a = $('.js-ba-after', big);
+      const b = $('.js-ba-before', big);
+      a.src = after.src; a.alt = after.alt;
+      b.src = before.src; b.alt = before.alt;
+      big.style.setProperty('--r', src.style.getPropertyValue('--r'));
+      $('.js-ba-caption', big).textContent = $('.ba__caption', src).textContent;
+      $('.ba__range', big).setAttribute('aria-label', `${$('.ba__caption', src).textContent}: move the divider between before and after`);
+      big.baSet(50);
+      baDialog.showModal();
+      baDialog.baOpener = btn;
+    }));
+    $('.js-ba-close', baDialog).addEventListener('click', () => baDialog.close());
+    baDialog.addEventListener('click', (e) => { if (e.target === baDialog) baDialog.close(); });
+    baDialog.addEventListener('close', () => baDialog.baOpener?.focus());
+  }
+
   /* ---------- file attachments: types, size and count come from data attributes ---------- */
   const kb = (b) => (b > 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
   const EXT = { 'image/jpeg': ['jpg', 'jpeg'], 'image/png': ['png'], 'application/pdf': ['pdf'] };
