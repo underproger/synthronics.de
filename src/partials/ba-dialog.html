@@ -1,0 +1,14 @@
+    <dialog class="ba-dialog js-ba-dialog" aria-label="Before and after">
+      <button class="icon-btn ba-dialog__close js-ba-close" type="button" aria-label="Close">{{icon x}}</button>
+      <figure class="ba js-ba" style="--pos: 50%; --r: 1.3333">
+        <div class="ba__frame">
+          <img class="ba__img js-ba-after" src="assets/img/renovations/polysix-after.jpg" alt="" width="849" height="636">
+          <div class="ba__before"><img class="ba__img js-ba-before" src="assets/img/renovations/polysix-before.jpg" alt="" width="849" height="636"></div>
+          <span class="ba__label ba__label--before" aria-hidden="true">Before</span>
+          <span class="ba__label ba__label--after" aria-hidden="true">After</span>
+          <span class="ba__handle" aria-hidden="true"><span class="ba__knob">{{icon chevrons-left-right}}</span></span>
+          <input class="ba__range" type="range" min="0" max="100" step="1" value="50" aria-label="Move the divider between before and after">
+        </div>
+        <figcaption class="ba__caption js-ba-caption"></figcaption>
+      </figure>
+    </dialog>

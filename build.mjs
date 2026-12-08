@@ -1,5 +1,6 @@
 // Minimal static build: assembles src/pages/*.html with src/layout.html,
-// partials, inline icons and the catalogue data (src/data/catalog.json)
+// partials, inline icons, the catalogue data (src/data/catalog.json)
+// and the before/after pairs (src/data/renovations.json)
 // into ready-to-open HTML files in the repo root.
 // Usage: node build.mjs   (no dependencies)
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
@@ -9,6 +10,7 @@ const root = new URL('.', import.meta.url).pathname;
 const src = join(root, 'src');
 const read = (p) => readFileSync(p, 'utf8');
 const data = JSON.parse(read(join(src, 'data', 'catalog.json')));
+const renovationsData = JSON.parse(read(join(src, 'data', 'renovations.json')));
 
 const iconCache = new Map();
 function icon(name, extraClass = '') {
@@ -143,6 +145,34 @@ function catalog(token) {
   return tokens[name](...args);
 }
 
+/* ---------------------------------------------------------------- renovations (before / after) */
+function baFigure(it, { featured = false, lazy = true } = {}) {
+  const r = (it.w / it.h).toFixed(4);
+  const ld = lazy ? ' loading="lazy"' : '';
+  const name = esc(it.name);
+  const img = (side) => `<img class="ba__img" src="assets/img/renovations/${it.slug}-${side}.jpg" alt="${name} ${side} renovation" width="${it.w}" height="${it.h}"${ld}>`;
+  return `<figure class="ba js-ba${featured ? ' ba--featured js-ba-hint' : ''}" style="--pos: 50%; --r: ${r}">
+          <div class="ba__frame">
+            ${img('after')}
+            <div class="ba__before">${img('before')}</div>
+            <span class="ba__label ba__label--before" aria-hidden="true">Before</span>
+            <span class="ba__label ba__label--after" aria-hidden="true">After</span>
+            <span class="ba__handle" aria-hidden="true"><span class="ba__knob">{{icon chevrons-left-right}}</span></span>
+            <input class="ba__range" type="range" min="0" max="100" step="1" value="50" aria-label="${name}: move the divider between before and after">
+            <button class="icon-btn ba__expand js-ba-open" type="button" aria-label="Enlarge ${name}">{{icon maximize-2}}</button>
+          </div>
+          <figcaption class="ba__caption">${name}</figcaption>
+        </figure>`;
+}
+function renovations(token) {
+  const [name, arg] = token.split(':');
+  const featured = renovationsData.items.find((it) => it.featured);
+  const rest = renovationsData.items.filter((it) => !it.featured);
+  if (name === 'featured') return featured ? baFigure(featured, { featured: true, lazy: false }) : '';
+  if (name === 'grid') return `<div class="ba-grid">\n${rest.slice(0, arg ? Number(arg) : undefined).map((it) => baFigure(it)).join('\n')}\n</div>`;
+  throw new Error(`Unknown renovations token: ${token}`);
+}
+
 /* ---------------------------------------------------------------- templates */
 function render(tpl, vars, depth = 0) {
   if (depth > 10) throw new Error('Include depth exceeded');
@@ -154,6 +184,8 @@ function render(tpl, vars, depth = 0) {
   tpl = tpl.replace(/\{\{#unless (\w+)\}\}([\s\S]*?)\{\{\/unless\}\}/g, (_, k, body) => (vars[k] ? '' : body));
   // catalogue data: {{catalog:token:arg}}
   tpl = tpl.replace(/\{\{catalog:([\w:-]+)\}\}/g, (_, t) => catalog(t));
+  // before/after pairs: {{renovations:featured}}, {{renovations:grid}}, {{renovations:grid:2}}
+  tpl = tpl.replace(/\{\{renovations:([\w:-]+)\}\}/g, (_, t) => renovations(t));
   // icons: {{icon name}} or {{icon name extra-class}}
   tpl = tpl.replace(/\{\{icon ([\w-]+)(?: ([\w-]+))?\}\}/g, (_, n, c) => icon(n, c));
   // variables: {{key}}

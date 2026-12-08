@@ -1,0 +1,41 @@
+{
+  "items": [
+    {
+      "slug": "jupiter-8",
+      "name": "Roland Jupiter-8",
+      "w": 1280,
+      "h": 414,
+      "featured": true
+    },
+    {
+      "slug": "polysix",
+      "name": "KORG Polysix",
+      "w": 849,
+      "h": 636
+    },
+    {
+      "slug": "harness",
+      "name": "Renovation XY",
+      "w": 600,
+      "h": 450
+    },
+    {
+      "slug": "prophet-vs-psu",
+      "name": "Sequential Circuits (SCI) Prophet VS",
+      "w": 1150,
+      "h": 863
+    },
+    {
+      "slug": "psu-board",
+      "name": "Renovation XY",
+      "w": 1150,
+      "h": 863
+    },
+    {
+      "slug": "psu-detail",
+      "name": "Renovation XY",
+      "w": 1150,
+      "h": 863
+    }
+  ]
+}
