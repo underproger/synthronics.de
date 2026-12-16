@@ -1,0 +1,17 @@
+<!-- Synthfix icon, drawn for this site in the Lucide style (24 grid, 2px stroke) -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10.5"/>
+  <circle cx="12" cy="12" r="7.25"/>
+  <path d="M14.25 5.1v13.8"/>
+  <rect x="16" y="10.75" width="1.6" height="2.5" rx=".3" fill="currentColor" stroke="none"/>
+</svg>

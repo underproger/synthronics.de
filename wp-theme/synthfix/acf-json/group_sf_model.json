@@ -1,0 +1,101 @@
+{
+    "key": "group_sf_model",
+    "title": "Model",
+    "fields": [
+        {
+            "key": "field_sf_model_alias",
+            "label": "Short name",
+            "name": "alias",
+            "type": "text",
+            "instructions": "Shown under the name, e.g. JU-6 for Juno-6.",
+            "required": 0
+        },
+        {
+            "key": "field_sf_model_instrument",
+            "label": "Instrument type",
+            "name": "instrument",
+            "type": "taxonomy",
+            "instructions": "",
+            "required": 1,
+            "taxonomy": "sf_instrument",
+            "field_type": "select",
+            "allow_null": 0,
+            "add_term": 1,
+            "save_terms": 1,
+            "load_terms": 1,
+            "return_format": "id",
+            "multiple": 0,
+            "wrapper": {
+                "width": "34"
+            }
+        },
+        {
+            "key": "field_sf_model_brand",
+            "label": "Brand",
+            "name": "brand",
+            "type": "taxonomy",
+            "instructions": "",
+            "required": 1,
+            "taxonomy": "sf_brand",
+            "field_type": "select",
+            "allow_null": 0,
+            "add_term": 1,
+            "save_terms": 1,
+            "load_terms": 1,
+            "return_format": "id",
+            "multiple": 0,
+            "wrapper": {
+                "width": "33"
+            }
+        },
+        {
+            "key": "field_sf_model_series",
+            "label": "Series",
+            "name": "series",
+            "type": "taxonomy",
+            "instructions": "Only for brands shown by series (Roland synthesizers).",
+            "required": 0,
+            "taxonomy": "sf_series",
+            "field_type": "select",
+            "allow_null": 1,
+            "add_term": 1,
+            "save_terms": 1,
+            "load_terms": 1,
+            "return_format": "id",
+            "multiple": 0,
+            "wrapper": {
+                "width": "33"
+            }
+        },
+        {
+            "key": "field_sf_model_help",
+            "label": "",
+            "name": "help",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "message": "The photo of the model is the featured image. The order within the brand is the \"Order\" under Page attributes. Repairs and restorations of this model are separate entries under Repairs and Restorations.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "sf_model"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797446294
+}

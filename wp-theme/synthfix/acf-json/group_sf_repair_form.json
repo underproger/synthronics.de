@@ -1,0 +1,45 @@
+{
+    "key": "group_sf_repair_form",
+    "title": "Inquiry form",
+    "fields": [
+        {
+            "key": "field_sf_repair_form_form_note",
+            "label": "Note above the button",
+            "name": "form_note",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": "",
+            "default_value": "Your inquiry will be ignored and deleted in case you write incorrect data and don't describe the fault carefully."
+        },
+        {
+            "key": "field_sf_repair_form_success_message",
+            "label": "Message after sending",
+            "name": "success_message",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Thank you! Your inquiry has been sent. We will get back to you."
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "templates/repair-inquiry.php"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797446294
+}

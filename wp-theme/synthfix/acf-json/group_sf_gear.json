@@ -1,0 +1,99 @@
+{
+    "key": "group_sf_gear",
+    "title": "Gear for sale",
+    "fields": [
+        {
+            "key": "field_sf_gear_model",
+            "label": "Model",
+            "name": "model",
+            "type": "post_object",
+            "instructions": "",
+            "required": 1,
+            "post_type": [
+                "sf_model"
+            ],
+            "return_format": "id",
+            "multiple": 0,
+            "allow_null": 0,
+            "ui": 1,
+            "wrapper": {
+                "width": "50"
+            }
+        },
+        {
+            "key": "field_sf_gear_status",
+            "label": "Status",
+            "name": "status",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "choices": {
+                "available": "Available",
+                "reserved": "Reserved",
+                "sold": "Sold"
+            },
+            "ui": 0,
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "default_value": "available",
+            "wrapper": {
+                "width": "50"
+            }
+        },
+        {
+            "key": "field_sf_gear_headline",
+            "label": "Headline",
+            "name": "headline",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "wrapper": {
+                "width": "70"
+            },
+            "placeholder": "FOR SALE: Korg Polysix as NEW!!"
+        },
+        {
+            "key": "field_sf_gear_serial",
+            "label": "Serial number",
+            "name": "serial",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "wrapper": {
+                "width": "30"
+            }
+        },
+        {
+            "key": "field_sf_gear_gallery",
+            "label": "Photos",
+            "name": "gallery",
+            "type": "gallery",
+            "instructions": "",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "insert": "append"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "sf_gear"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797446294
+}

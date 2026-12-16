@@ -1,0 +1,34 @@
+{
+    "key": "group_sf_series",
+    "title": "Series",
+    "fields": [
+        {
+            "key": "field_sf_series_order",
+            "label": "Order",
+            "name": "order",
+            "type": "number",
+            "instructions": "",
+            "required": 0,
+            "default_value": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "taxonomy",
+                "operator": "==",
+                "value": "sf_series"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797446294
+}

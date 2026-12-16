@@ -1,0 +1,160 @@
+{
+    "key": "group_sf_restoration",
+    "title": "Restoration",
+    "fields": [
+        {
+            "key": "field_sf_restoration_tab_main",
+            "label": "Main",
+            "name": "tab_main",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_sf_restoration_model",
+            "label": "Model",
+            "name": "model",
+            "type": "post_object",
+            "instructions": "",
+            "required": 1,
+            "post_type": [
+                "sf_model"
+            ],
+            "return_format": "id",
+            "multiple": 0,
+            "allow_null": 0,
+            "ui": 1
+        },
+        {
+            "key": "field_sf_restoration_gallery",
+            "label": "Photos",
+            "name": "gallery",
+            "type": "gallery",
+            "instructions": "",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "insert": "append"
+        },
+        {
+            "key": "field_sf_restoration_tab_compare",
+            "label": "Before / after",
+            "name": "tab_compare",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_sf_restoration_compare_help",
+            "label": "",
+            "name": "compare_help",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "message": "Pairs of photos shown under the description with a sliding divider. Leave empty and the block is not shown.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
+            "key": "field_sf_restoration_compare_label_before",
+            "label": "Label of the first photo",
+            "name": "compare_label_before",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Before",
+            "wrapper": {
+                "width": "50"
+            }
+        },
+        {
+            "key": "field_sf_restoration_compare_label_after",
+            "label": "Label of the second photo",
+            "name": "compare_label_after",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "After",
+            "wrapper": {
+                "width": "50"
+            }
+        },
+        {
+            "key": "field_sf_restoration_compare_pairs",
+            "label": "Pairs",
+            "name": "compare_pairs",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Add pair",
+            "sub_fields": [
+                {
+                    "key": "field_sf_restoration_compare_pairs_before",
+                    "label": "Before",
+                    "name": "before",
+                    "type": "image",
+                    "instructions": "",
+                    "required": 1,
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "wrapper": {
+                        "width": "40"
+                    }
+                },
+                {
+                    "key": "field_sf_restoration_compare_pairs_after",
+                    "label": "After",
+                    "name": "after",
+                    "type": "image",
+                    "instructions": "",
+                    "required": 1,
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "wrapper": {
+                        "width": "40"
+                    }
+                },
+                {
+                    "key": "field_sf_restoration_compare_pairs_caption",
+                    "label": "Caption",
+                    "name": "caption",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "wrapper": {
+                        "width": "20"
+                    }
+                }
+            ],
+            "min": 0,
+            "max": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "sf_restoration"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797446294
+}

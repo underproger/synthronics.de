@@ -1,0 +1,63 @@
+{
+    "key": "group_sf_category",
+    "title": "Product category",
+    "fields": [
+        {
+            "key": "field_sf_category_code",
+            "label": "Code in the table",
+            "name": "code",
+            "type": "text",
+            "instructions": "PCB, PSU, KNOB …",
+            "required": 0
+        },
+        {
+            "key": "field_sf_category_note",
+            "label": "Note",
+            "name": "note",
+            "type": "text",
+            "instructions": "Short line under the name, e.g. “For switches and potentiometers”.",
+            "required": 0
+        },
+        {
+            "key": "field_sf_category_icon",
+            "label": "Icon",
+            "name": "icon",
+            "type": "select",
+            "instructions": "",
+            "required": 1,
+            "choices": {},
+            "ui": 1,
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0
+        },
+        {
+            "key": "field_sf_category_order",
+            "label": "Order",
+            "name": "order",
+            "type": "number",
+            "instructions": "",
+            "required": 0,
+            "default_value": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "taxonomy",
+                "operator": "==",
+                "value": "sf_category"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797446294
+}

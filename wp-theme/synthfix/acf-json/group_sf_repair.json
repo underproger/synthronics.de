@@ -1,0 +1,180 @@
+{
+    "key": "group_sf_repair",
+    "title": "Repair",
+    "fields": [
+        {
+            "key": "field_sf_repair_tab_main",
+            "label": "Main",
+            "name": "tab_main",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_sf_repair_model",
+            "label": "Model",
+            "name": "model",
+            "type": "post_object",
+            "instructions": "",
+            "required": 1,
+            "post_type": [
+                "sf_model"
+            ],
+            "return_format": "id",
+            "multiple": 0,
+            "allow_null": 0,
+            "ui": 1
+        },
+        {
+            "key": "field_sf_repair_help",
+            "label": "",
+            "name": "help",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "message": "The text of the page is the main text field. If there is a PDF report, fill in the report tab: buyers get a one-time code from you and download the file with it.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
+            "key": "field_sf_repair_tab_report",
+            "label": "PDF report",
+            "name": "tab_report",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_sf_repair_report_title",
+            "label": "Title of the report",
+            "name": "report_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "wrapper": {
+                "width": "50"
+            }
+        },
+        {
+            "key": "field_sf_repair_report_file",
+            "label": "PDF file",
+            "name": "report_file",
+            "type": "file",
+            "instructions": "Uploaded to a protected folder (sf-private), not reachable by its address. Downloads only with a code.",
+            "required": 0,
+            "return_format": "id",
+            "library": "uploadedTo",
+            "mime_types": "pdf",
+            "wrapper": {
+                "width": "50"
+            }
+        },
+        {
+            "key": "field_sf_repair_report_pages",
+            "label": "Pages",
+            "name": "report_pages",
+            "type": "number",
+            "instructions": "",
+            "required": 0,
+            "wrapper": {
+                "width": "25"
+            }
+        },
+        {
+            "key": "field_sf_repair_report_language",
+            "label": "Language",
+            "name": "report_language",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "wrapper": {
+                "width": "25"
+            }
+        },
+        {
+            "key": "field_sf_repair_report_cover",
+            "label": "Cover (first page)",
+            "name": "report_cover",
+            "type": "image",
+            "instructions": "",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "wrapper": {
+                "width": "50"
+            }
+        },
+        {
+            "key": "field_sf_repair_codes",
+            "label": "One-time codes",
+            "name": "codes",
+            "type": "repeater",
+            "instructions": "Each code works once.",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Add code",
+            "sub_fields": [
+                {
+                    "key": "field_sf_repair_codes_code",
+                    "label": "Code",
+                    "name": "code",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 1,
+                    "wrapper": {
+                        "width": "35"
+                    }
+                },
+                {
+                    "key": "field_sf_repair_codes_note",
+                    "label": "Note (customer, order)",
+                    "name": "note",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "wrapper": {
+                        "width": "35"
+                    }
+                },
+                {
+                    "key": "field_sf_repair_codes_used_at",
+                    "label": "Used",
+                    "name": "used_at",
+                    "type": "text",
+                    "instructions": "Filled in when the code is used.",
+                    "required": 0,
+                    "readonly": 1,
+                    "wrapper": {
+                        "width": "30"
+                    }
+                }
+            ],
+            "min": 0,
+            "max": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "sf_repair"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797446294
+}

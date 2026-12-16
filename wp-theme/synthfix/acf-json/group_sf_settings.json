@@ -1,0 +1,184 @@
+{
+    "key": "group_sf_settings",
+    "title": "Site settings",
+    "fields": [
+        {
+            "key": "field_sf_settings_tab_contact",
+            "label": "Contact",
+            "name": "tab_contact",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_sf_settings_phone",
+            "label": "Phone",
+            "name": "phone",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "+49 160 2380327",
+            "wrapper": {
+                "width": "50"
+            }
+        },
+        {
+            "key": "field_sf_settings_inquiry_email",
+            "label": "Inquiries go to",
+            "name": "inquiry_email",
+            "type": "email",
+            "instructions": "Address for all forms. Empty: the admin email of the site.",
+            "required": 0,
+            "wrapper": {
+                "width": "50"
+            }
+        },
+        {
+            "key": "field_sf_settings_address",
+            "label": "Address",
+            "name": "address",
+            "type": "textarea",
+            "instructions": "Footer and contact page. One line per row.",
+            "required": 0,
+            "rows": 5,
+            "new_lines": "",
+            "default_value": "SynthFix\nInh. Andrej Shenshyn\nGroßdrebnitzer Str. 33\n01877 Bischofswerda, Germany"
+        },
+        {
+            "key": "field_sf_settings_vat_id",
+            "label": "VAT ID",
+            "name": "vat_id",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "DE309997844",
+            "wrapper": {
+                "width": "50"
+            }
+        },
+        {
+            "key": "field_sf_settings_weee",
+            "label": "WEEE reg. no.",
+            "name": "weee",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "DE 66353525",
+            "wrapper": {
+                "width": "50"
+            }
+        },
+        {
+            "key": "field_sf_settings_tab_facts",
+            "label": "Facts above the footer",
+            "name": "tab_facts",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_sf_settings_facts",
+            "label": "Facts",
+            "name": "facts",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Add fact",
+            "sub_fields": [
+                {
+                    "key": "field_sf_settings_facts_icon",
+                    "label": "Icon",
+                    "name": "icon",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 0,
+                    "choices": {},
+                    "ui": 1,
+                    "return_format": "value",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "wrapper": {
+                        "width": "30"
+                    }
+                },
+                {
+                    "key": "field_sf_settings_facts_text",
+                    "label": "Text",
+                    "name": "text",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 1,
+                    "wrapper": {
+                        "width": "70"
+                    }
+                }
+            ],
+            "min": 0,
+            "max": 0
+        },
+        {
+            "key": "field_sf_settings_tab_intros",
+            "label": "Introductions",
+            "name": "tab_intros",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_sf_settings_repairs_intro",
+            "label": "Repairs",
+            "name": "repairs_intro",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_sf_settings_restorations_intro",
+            "label": "Full restorations",
+            "name": "restorations_intro",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_sf_settings_gear_intro",
+            "label": "Gear for sale",
+            "name": "gear_intro",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "sf-settings"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797446294
+}

@@ -1,0 +1,65 @@
+{
+    "key": "group_sf_instrument",
+    "title": "Instrument type",
+    "fields": [
+        {
+            "key": "field_sf_instrument_icon",
+            "label": "Icon",
+            "name": "icon",
+            "type": "select",
+            "instructions": "",
+            "required": 1,
+            "choices": {},
+            "ui": 1,
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0
+        },
+        {
+            "key": "field_sf_instrument_lead",
+            "label": "Subtitle",
+            "name": "lead",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_sf_instrument_intro",
+            "label": "Introduction",
+            "name": "intro",
+            "type": "textarea",
+            "instructions": "Shown next to the title on the page of the type.",
+            "required": 0,
+            "rows": 4,
+            "new_lines": ""
+        },
+        {
+            "key": "field_sf_instrument_order",
+            "label": "Order",
+            "name": "order",
+            "type": "number",
+            "instructions": "",
+            "required": 0,
+            "default_value": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "taxonomy",
+                "operator": "==",
+                "value": "sf_instrument"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797446294
+}

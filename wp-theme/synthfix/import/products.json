@@ -1,0 +1,1771 @@
+{
+  "products": [
+    {
+      "sku": "SF.052-032C.ASS",
+      "id": "sf-052-032c-ass",
+      "category": "pcbs",
+      "title": "PCB 052-032C ASS",
+      "models": [
+        "roland-jupiter-4"
+      ]
+    },
+    {
+      "sku": "SF.052-035E.MBC",
+      "id": "sf-052-035e-mbc",
+      "category": "pcbs",
+      "title": "PCB 052-035E MBC",
+      "models": [
+        "roland-jupiter-4"
+      ]
+    },
+    {
+      "sku": "SF.052-237C.PAT",
+      "id": "sf-052-237c-pat",
+      "category": "pcbs",
+      "title": "PCB 052-237C PAT",
+      "models": [
+        "roland-jupiter-4"
+      ]
+    },
+    {
+      "sku": "SF.052-314E.MB",
+      "id": "sf-052-314e-mb",
+      "category": "pcbs",
+      "title": "PCB 052-314E MB",
+      "models": [
+        "roland-jupiter-4"
+      ]
+    },
+    {
+      "sku": "SF.052-328D.C",
+      "id": "sf-052-328d-c",
+      "category": "pcbs",
+      "title": "PCB 052-328D C",
+      "models": [
+        "roland-jupiter-4"
+      ]
+    },
+    {
+      "sku": "SF.052-329E.B",
+      "id": "sf-052-329e-b",
+      "category": "pcbs",
+      "title": "PCB 052-329E B",
+      "models": [
+        "roland-jupiter-4"
+      ]
+    },
+    {
+      "sku": "SF.052-330E.A",
+      "id": "sf-052-330e-a",
+      "category": "pcbs",
+      "title": "PCB 052-330E A",
+      "models": [
+        "roland-jupiter-4"
+      ]
+    },
+    {
+      "sku": "SF.052-335AQ.AssSW",
+      "id": "sf-052-335aq-asssw",
+      "category": "pcbs",
+      "title": "PCB 052-335AQ AssSW",
+      "models": [
+        "roland-jupiter-4"
+      ]
+    },
+    {
+      "sku": "SF.052-364A.MothB",
+      "id": "sf-052-364a-mothb",
+      "category": "pcbs",
+      "title": "PCB 052-364A MothB",
+      "models": [
+        "roland-jupiter-4"
+      ]
+    },
+    {
+      "sku": "SF.052H267.CPU",
+      "id": "sf-052h267-cpu",
+      "category": "pcbs",
+      "title": "PCB 052H267 CPU",
+      "models": [
+        "roland-jupiter-8"
+      ]
+    },
+    {
+      "sku": "SF.052H268_INTF",
+      "id": "sf-052h268-intf",
+      "category": "pcbs",
+      "title": "PCB 052H268 INTF",
+      "models": [
+        "roland-jupiter-8"
+      ]
+    },
+    {
+      "sku": "SF.052H269_MOD-CON",
+      "id": "sf-052h269-mod-con",
+      "category": "pcbs",
+      "title": "PCB 052H269 MOD-CON",
+      "models": [
+        "roland-jupiter-8"
+      ]
+    },
+    {
+      "sku": "SF.052H270_MB",
+      "id": "sf-052h270-mb",
+      "category": "pcbs",
+      "title": "PCB 052H270 MB",
+      "models": [
+        "roland-jupiter-8"
+      ]
+    },
+    {
+      "sku": "SF.052H271_PNL-A",
+      "id": "sf-052h271-pnl-a",
+      "category": "pcbs",
+      "title": "PCB 052H271 PNL-A",
+      "models": [
+        "roland-jupiter-8"
+      ]
+    },
+    {
+      "sku": "SF.052H272C_PNL-B",
+      "id": "sf-052h272c-pnl-b",
+      "category": "pcbs",
+      "title": "PCB 052H272C PNL-B",
+      "models": [
+        "roland-jupiter-8"
+      ]
+    },
+    {
+      "sku": "SF.052H273C_PNL-C",
+      "id": "sf-052h273c-pnl-c",
+      "category": "pcbs",
+      "title": "PCB 052H273C PNL-C",
+      "models": [
+        "roland-jupiter-8"
+      ]
+    },
+    {
+      "sku": "SF.052H274C_PNL-D",
+      "id": "sf-052h274c-pnl-d",
+      "category": "pcbs",
+      "title": "PCB 052H274C PNL-D",
+      "models": [
+        "roland-jupiter-8"
+      ]
+    },
+    {
+      "sku": "SF.052H275_PNL-E_push",
+      "id": "sf-052h275-pnl-e-push",
+      "category": "pcbs",
+      "title": "PCB 052H275 PNL-E push",
+      "models": [
+        "roland-jupiter-8"
+      ]
+    },
+    {
+      "sku": "SF.052H276B_PNL-F_DISPL",
+      "id": "sf-052h276b-pnl-f-displ",
+      "category": "pcbs",
+      "title": "PCB 052H276B PNL-F DISPL",
+      "models": [
+        "roland-jupiter-8"
+      ]
+    },
+    {
+      "sku": "SF.052H277_PNL-G_push",
+      "id": "sf-052h277-pnl-g-push",
+      "category": "pcbs",
+      "title": "PCB 052H277 PNL-G push",
+      "models": [
+        "roland-jupiter-8"
+      ]
+    },
+    {
+      "sku": "SF.052H278_BEND",
+      "id": "sf-052h278-bend",
+      "category": "pcbs",
+      "title": "PCB 052H278 BEND",
+      "models": [
+        "roland-jupiter-8"
+      ]
+    },
+    {
+      "sku": "SF.052H330-JFET",
+      "id": "sf-052h330-jfet",
+      "category": "pcbs",
+      "title": "PCB 052H330-JFET",
+      "models": [
+        "roland-jupiter-8"
+      ]
+    },
+    {
+      "sku": "SF.052H402C.CPU",
+      "id": "sf-052h402c-cpu",
+      "category": "pcbs",
+      "title": "PCB 052H402C CPU",
+      "models": [
+        "roland-jupiter-6"
+      ]
+    },
+    {
+      "sku": "SF.Chroma.33-82.VB",
+      "id": "sf-chroma-33-82-vb",
+      "category": "pcbs",
+      "title": "PCB Chroma 33-82 VB",
+      "models": [
+        "rhodes-chroma"
+      ]
+    },
+    {
+      "sku": "SF.JP-4.pcb-ext",
+      "id": "sf-jp-4-pcb-ext",
+      "category": "pcbs",
+      "title": "PCB extension for Roland Jupiter 4",
+      "models": [
+        "roland-jupiter-4"
+      ]
+    },
+    {
+      "sku": "SF.JP-8.quad-ENV",
+      "id": "sf-jp-8-quad-env",
+      "category": "pcbs",
+      "title": "PCB Jupiter 8 quad-ENV",
+      "models": [
+        "roland-jupiter-8"
+      ]
+    },
+    {
+      "sku": "SF.KLM-366B",
+      "id": "sf-klm-366b",
+      "category": "pcbs",
+      "title": "PCB KLM-366B",
+      "models": [
+        "korg-polysix"
+      ]
+    },
+    {
+      "sku": "SF.KLM-367A",
+      "id": "sf-klm-367a",
+      "category": "pcbs",
+      "title": "PCB KLM-367A",
+      "models": [
+        "korg-polysix"
+      ]
+    },
+    {
+      "sku": "SF.KLM-368A",
+      "id": "sf-klm-368a",
+      "category": "pcbs",
+      "title": "PCB KLM-368A",
+      "models": [
+        "korg-polysix"
+      ]
+    },
+    {
+      "sku": "SF.KLM-369",
+      "id": "sf-klm-369",
+      "category": "pcbs",
+      "title": "PCB KLM-369",
+      "models": [
+        "korg-polysix"
+      ]
+    },
+    {
+      "sku": "SF.KLM-370",
+      "id": "sf-klm-370",
+      "category": "pcbs",
+      "title": "PCB KLM-370",
+      "models": [
+        "korg-polysix"
+      ]
+    },
+    {
+      "sku": "SF.KLM-371",
+      "id": "sf-klm-371",
+      "category": "pcbs",
+      "title": "PCB KLM-371",
+      "models": [
+        "korg-polysix"
+      ]
+    },
+    {
+      "sku": "SF.KLM-509A",
+      "id": "sf-klm-509a",
+      "category": "pcbs",
+      "title": "PCB KLM-509A",
+      "models": [
+        "korg-poly-61"
+      ]
+    },
+    {
+      "sku": "SF.M6.SW-243",
+      "id": "sf-m6-sw-243",
+      "category": "pcbs",
+      "title": "PCB Matrix 6 SW-243",
+      "models": [
+        "oberheim-matrix-6"
+      ]
+    },
+    {
+      "sku": "SF.OB-X.VB",
+      "id": "sf-ob-x-vb",
+      "category": "pcbs",
+      "title": "PCB OB-X VB",
+      "models": [
+        "oberheim-ob-x"
+      ]
+    },
+    {
+      "sku": "SF.OB-Xa.VB",
+      "id": "sf-ob-xa-vb",
+      "category": "pcbs",
+      "title": "PCB OB-Xa VB",
+      "models": [
+        "oberheim-ob-xa"
+      ]
+    },
+    {
+      "sku": "SF.Ody.AI",
+      "id": "sf-ody-ai",
+      "category": "pcbs",
+      "title": "PCB Odyssey AI",
+      "models": [
+        "arp-odyssey"
+      ]
+    },
+    {
+      "sku": "SF.Ody.AII",
+      "id": "sf-ody-aii",
+      "category": "pcbs",
+      "title": "PCB Odyssey AII",
+      "models": [
+        "arp-odyssey"
+      ]
+    },
+    {
+      "sku": "SF.Ody.BI",
+      "id": "sf-ody-bi",
+      "category": "pcbs",
+      "title": "PCB Odyssey BI",
+      "models": [
+        "arp-odyssey"
+      ]
+    },
+    {
+      "sku": "SF.Ody.BII",
+      "id": "sf-ody-bii",
+      "category": "pcbs",
+      "title": "PCB Odyssey BII",
+      "models": [
+        "arp-odyssey"
+      ]
+    },
+    {
+      "sku": "SF.Ody.CI",
+      "id": "sf-ody-ci",
+      "category": "pcbs",
+      "title": "PCB Odyssey CI",
+      "models": [
+        "arp-odyssey"
+      ]
+    },
+    {
+      "sku": "SF.Ody.CII",
+      "id": "sf-ody-cii",
+      "category": "pcbs",
+      "title": "PCB Odyssey CII",
+      "models": [
+        "arp-odyssey"
+      ]
+    },
+    {
+      "sku": "SF.P5.AT-MOD",
+      "id": "sf-p5-at-mod",
+      "category": "pcbs",
+      "title": "PCB Prophet 5 AT-MOD",
+      "models": [
+        "sequential-prophet-5"
+      ]
+    },
+    {
+      "sku": "SF.SX-210.SYN-42",
+      "id": "sf-sx-210-syn-42",
+      "category": "pcbs",
+      "title": "PCB SX-210 SYN-42",
+      "models": [
+        "kawai-sx-210"
+      ]
+    },
+    {
+      "sku": "SF.SP-12.PSU",
+      "id": "sf-sp-12-psu",
+      "category": "psus",
+      "title": "Power supply unit for E-mu SP-12",
+      "models": [
+        "e-mu-sp-12"
+      ]
+    },
+    {
+      "sku": "SF.SP-1200.PSU",
+      "id": "sf-sp-1200-psu",
+      "category": "psus",
+      "title": "Power supply unit for E-mu SP-1200",
+      "models": [
+        "e-mu-sp-1200"
+      ]
+    },
+    {
+      "sku": "SF.SX.PSU",
+      "id": "sf-sx-psu",
+      "category": "psus",
+      "title": "Power supply unit for Elka Synthex",
+      "models": [
+        "elka-synthex"
+      ]
+    },
+    {
+      "sku": "SF.H3000.PSU",
+      "id": "sf-h3000-psu",
+      "category": "psus",
+      "title": "Power supply unit for Eventide H3000",
+      "models": [
+        "eventide-h3000"
+      ]
+    },
+    {
+      "sku": "SF.H3500.PSU",
+      "id": "sf-h3500-psu",
+      "category": "psus",
+      "title": "Power supply unit for Eventide H3500",
+      "models": [
+        "eventide-h3500"
+      ]
+    },
+    {
+      "sku": "SF.MP.PSU",
+      "id": "sf-mp-psu",
+      "category": "psus",
+      "title": "Power supply unit for KORG Mono/Poly",
+      "models": [
+        "korg-mono-poly"
+      ]
+    },
+    {
+      "sku": "SF.P6.PSU",
+      "id": "sf-p6-psu",
+      "category": "psus",
+      "title": "Power supply unit for KORG Polysix",
+      "models": [
+        "korg-polysix"
+      ]
+    },
+    {
+      "sku": "SF.LD.PSU",
+      "id": "sf-ld-psu",
+      "category": "psus",
+      "title": "Power supply unit for Linn Electronics Linndrum",
+      "models": [
+        "linn-linndrum"
+      ]
+    },
+    {
+      "sku": "SF.MM.PSU",
+      "id": "sf-mm-psu",
+      "category": "psus",
+      "title": "Power supply unit for Moog Memorymoog",
+      "models": [
+        "moog-memorymoog"
+      ]
+    },
+    {
+      "sku": "SF.PM.PSU",
+      "id": "sf-pm-psu",
+      "category": "psus",
+      "title": "Power supply unit for Moog Polymoog",
+      "models": [
+        "moog-polymoog"
+      ]
+    },
+    {
+      "sku": "SF.M1000.PSU",
+      "id": "sf-m1000-psu",
+      "category": "psus",
+      "title": "Power supply unit for Oberheim Matrix 1000",
+      "models": [
+        "oberheim-matrix-1000"
+      ]
+    },
+    {
+      "sku": "SF.M12.PSU",
+      "id": "sf-m12-psu",
+      "category": "psus",
+      "title": "Power supply unit for Oberheim Matrix 12",
+      "models": [
+        "oberheim-matrix-12"
+      ]
+    },
+    {
+      "sku": "SF.OB-8.PSU",
+      "id": "sf-ob-8-psu",
+      "category": "psus",
+      "title": "Power supply unit for Oberheim OB-8",
+      "models": [
+        "oberheim-ob-8"
+      ]
+    },
+    {
+      "sku": "SF.OB-X.PSU",
+      "id": "sf-ob-x-psu",
+      "category": "psus",
+      "title": "Power supply unit for Oberheim OB-X",
+      "models": [
+        "oberheim-ob-x"
+      ]
+    },
+    {
+      "sku": "SF.OB-Xa.PSU",
+      "id": "sf-ob-xa-psu",
+      "category": "psus",
+      "title": "Power supply unit for Oberheim OB-Xa",
+      "models": [
+        "oberheim-ob-xa"
+      ]
+    },
+    {
+      "sku": "SF.XP.PSU",
+      "id": "sf-xp-psu",
+      "category": "psus",
+      "title": "Power supply unit for Oberheim Xpander",
+      "models": [
+        "oberheim-xpander"
+      ]
+    },
+    {
+      "sku": "SF.CHR.PSU",
+      "id": "sf-chr-psu",
+      "category": "psus",
+      "title": "Power supply unit for Rhodes Chroma",
+      "models": [
+        "rhodes-chroma"
+      ]
+    },
+    {
+      "sku": "SF.JU-106.PSU",
+      "id": "sf-ju-106-psu",
+      "category": "psus",
+      "title": "Power supply unit for Roland Juno-106",
+      "models": [
+        "roland-juno-106"
+      ]
+    },
+    {
+      "sku": "SF.JU-6.PSU",
+      "id": "sf-ju-6-psu",
+      "category": "psus",
+      "title": "Power supply unit for Roland Juno-6",
+      "models": [
+        "roland-juno-6"
+      ]
+    },
+    {
+      "sku": "SF.JU-60.PSU",
+      "id": "sf-ju-60-psu",
+      "category": "psus",
+      "title": "Power supply unit for Roland Juno-60",
+      "models": [
+        "roland-juno-60"
+      ]
+    },
+    {
+      "sku": "SF.JP-4.PSU",
+      "id": "sf-jp-4-psu",
+      "category": "psus",
+      "title": "Power supply unit for Roland Jupiter 4",
+      "models": [
+        "roland-jupiter-4"
+      ]
+    },
+    {
+      "sku": "SF.JP-6.PSU",
+      "id": "sf-jp-6-psu",
+      "category": "psus",
+      "title": "Power supply unit for Roland Jupiter 6",
+      "models": [
+        "roland-jupiter-6"
+      ]
+    },
+    {
+      "sku": "SF.JP-8.PSU",
+      "id": "sf-jp-8-psu",
+      "category": "psus",
+      "title": "Power supply unit for Roland Jupiter 8",
+      "models": [
+        "roland-jupiter-8"
+      ]
+    },
+    {
+      "sku": "SF.JX-3P.PSU",
+      "id": "sf-jx-3p-psu",
+      "category": "psus",
+      "title": "Power supply unit for Roland JX-3P",
+      "models": [
+        "roland-jx-3p"
+      ]
+    },
+    {
+      "sku": "SF.JX-8P.PSU",
+      "id": "sf-jx-8p-psu",
+      "category": "psus",
+      "title": "Power supply unit for Roland JX-8P",
+      "models": [
+        "roland-jx-8p"
+      ]
+    },
+    {
+      "sku": "SF.MRS-2.PSU",
+      "id": "sf-mrs-2-psu",
+      "category": "psus",
+      "title": "Power supply unit for Roland Promars",
+      "models": [
+        "roland-promars"
+      ]
+    },
+    {
+      "sku": "SF.TR-808.PSU",
+      "id": "sf-tr-808-psu",
+      "category": "psus",
+      "title": "Power supply unit for Roland TR-808",
+      "models": [
+        "roland-tr-808"
+      ]
+    },
+    {
+      "sku": "SF.P10.PSU",
+      "id": "sf-p10-psu",
+      "category": "psus",
+      "title": "Power supply unit for Sequential Circuits (SCI) Prophet 10",
+      "models": [
+        "sequential-prophet-10"
+      ]
+    },
+    {
+      "sku": "SF.P5.PSU",
+      "id": "sf-p5-psu",
+      "category": "psus",
+      "title": "Power supply unit for Sequential Circuits (SCI) Prophet 5",
+      "models": [
+        "sequential-prophet-5"
+      ]
+    },
+    {
+      "sku": "SF.P600.PSU",
+      "id": "sf-p600-psu",
+      "category": "psus",
+      "title": "Power supply unit for Sequential Circuits (SCI) Prophet 600",
+      "models": [
+        "sequential-prophet-600"
+      ]
+    },
+    {
+      "sku": "SF.P-T8.PSU",
+      "id": "sf-p-t8-psu",
+      "category": "psus",
+      "title": "Power supply unit for Sequential Circuits (SCI) Prophet T8",
+      "models": [
+        "sequential-prophet-t8"
+      ]
+    },
+    {
+      "sku": "SF.P-VS.PSU",
+      "id": "sf-p-vs-psu",
+      "category": "psus",
+      "title": "Power supply unit for Sequential Circuits (SCI) Prophet VS",
+      "models": [
+        "sequential-prophet-vs"
+      ]
+    },
+    {
+      "sku": "SF.CS-50.PSU",
+      "id": "sf-cs-50-psu",
+      "category": "psus",
+      "title": "Power supply unit for Yamaha CS-50",
+      "models": [
+        "yamaha-cs-50"
+      ]
+    },
+    {
+      "sku": "SF.CS-60.PSU",
+      "id": "sf-cs-60-psu",
+      "category": "psus",
+      "title": "Power supply unit for Yamaha CS-60",
+      "models": [
+        "yamaha-cs-60"
+      ]
+    },
+    {
+      "sku": "ARP-slide-newer",
+      "id": "arp-slide-newer",
+      "category": "knobs",
+      "title": "ARP slider knob, newer type",
+      "models": [
+        "arp-axxe",
+        "arp-odyssey",
+        "arp-quadra"
+      ]
+    },
+    {
+      "sku": "Chroma-slide",
+      "id": "chroma-slide",
+      "category": "knobs",
+      "title": "Chroma slider knob",
+      "models": [
+        "rhodes-chroma"
+      ]
+    },
+    {
+      "sku": "Kawai-push-knob",
+      "id": "kawai-push-knob",
+      "category": "knobs",
+      "title": "Kawai push knob",
+      "models": [
+        "kawai-sx-400"
+      ]
+    },
+    {
+      "sku": "Kawai-rot-knob-big",
+      "id": "kawai-rot-knob-big",
+      "category": "knobs",
+      "title": "Kawai rotary knob, big",
+      "models": [
+        "kawai-sx-400"
+      ]
+    },
+    {
+      "sku": "Kawai-rot-knob-biggest",
+      "id": "kawai-rot-knob-biggest",
+      "category": "knobs",
+      "title": "Kawai rotary knob, biggest",
+      "models": [
+        "kawai-sx-210",
+        "kawai-sx-240"
+      ]
+    },
+    {
+      "sku": "Kawai-rot-knob-small",
+      "id": "kawai-rot-knob-small",
+      "category": "knobs",
+      "title": "Kawai rotary knob, small",
+      "models": [
+        "kawai-sx-400"
+      ]
+    },
+    {
+      "sku": "Kawai-slide-knob",
+      "id": "kawai-slide-knob",
+      "category": "knobs",
+      "title": "Kawai slider knob",
+      "models": [
+        "kawai-sx-210",
+        "kawai-sx-240",
+        "kawai-sx-400"
+      ]
+    },
+    {
+      "sku": "Korg-lever-1",
+      "id": "korg-lever-1",
+      "category": "knobs",
+      "title": "KORG lever",
+      "models": [
+        "korg-trident-mk-1",
+        "korg-trident-mk-2",
+        "korg-lambda"
+      ]
+    },
+    {
+      "sku": "Korg-push-cap-BR",
+      "id": "korg-push-cap-br",
+      "category": "knobs",
+      "title": "KORG push button cap, brown",
+      "models": [
+        "korg-polysix",
+        "korg-trident-mk-1",
+        "korg-trident-mk-2"
+      ]
+    },
+    {
+      "sku": "Korg-push-cap-GN",
+      "id": "korg-push-cap-gn",
+      "category": "knobs",
+      "title": "KORG push button cap, green",
+      "models": [
+        "korg-trident-mk-1"
+      ]
+    },
+    {
+      "sku": "Korg-push-cap-GY",
+      "id": "korg-push-cap-gy",
+      "category": "knobs",
+      "title": "KORG push button cap, grey",
+      "models": [
+        "korg-mono-poly",
+        "korg-polysix",
+        "korg-trident-mk-1",
+        "korg-trident-mk-2"
+      ]
+    },
+    {
+      "sku": "Korg-push-cap-OR",
+      "id": "korg-push-cap-or",
+      "category": "knobs",
+      "title": "KORG push button cap, orange",
+      "models": [
+        "korg-mono-poly",
+        "korg-polysix",
+        "korg-trident-mk-1",
+        "korg-trident-mk-2"
+      ]
+    },
+    {
+      "sku": "Korg-push-cap-RD",
+      "id": "korg-push-cap-rd",
+      "category": "knobs",
+      "title": "KORG push button cap, red",
+      "models": [
+        "korg-polysix",
+        "korg-trident-mk-1",
+        "korg-trident-mk-2"
+      ]
+    },
+    {
+      "sku": "Korg-push-cap-WH",
+      "id": "korg-push-cap-wh",
+      "category": "knobs",
+      "title": "KORG push button cap, white",
+      "models": [
+        "korg-mono-poly",
+        "korg-polysix",
+        "korg-trident-mk-1",
+        "korg-trident-mk-2"
+      ]
+    },
+    {
+      "sku": "Korg-rot-knob-big",
+      "id": "korg-rot-knob-big",
+      "category": "knobs",
+      "title": "KORG rotary knob, big",
+      "models": [
+        "korg-ms-10",
+        "korg-ms-20",
+        "korg-ms-50",
+        "korg-ps-3100",
+        "korg-vc-10"
+      ]
+    },
+    {
+      "sku": "Korg-rot-knob-small",
+      "id": "korg-rot-knob-small",
+      "category": "knobs",
+      "title": "KORG rotary knob, small",
+      "models": [
+        "korg-ms-10",
+        "korg-ms-20",
+        "korg-ms-50",
+        "korg-ps-3100",
+        "korg-trident-mk-1",
+        "korg-trident-mk-2",
+        "korg-vc-10",
+        "korg-lambda"
+      ]
+    },
+    {
+      "sku": "Oberheim-rot-knob",
+      "id": "oberheim-rot-knob",
+      "category": "knobs",
+      "title": "Oberheim rotary knob",
+      "models": [
+        "oberheim-matrix-12",
+        "oberheim-xpander",
+        "oberheim-ob-x",
+        "oberheim-ob-xa"
+      ]
+    },
+    {
+      "sku": "Rol-bend-lever",
+      "id": "rol-bend-lever",
+      "category": "knobs",
+      "title": "Roland bender lever",
+      "models": [
+        "roland-juno-6",
+        "roland-juno-60",
+        "roland-juno-106",
+        "roland-promars",
+        "roland-jupiter-4",
+        "roland-jupiter-6",
+        "roland-jupiter-8"
+      ]
+    },
+    {
+      "sku": "Rol-bend-mod-cap 12479703 KT3-2",
+      "id": "rol-bend-mod-cap-12479703-kt3-2",
+      "category": "knobs",
+      "title": "Roland bender modulation button cap (12479703 KT3-2)",
+      "models": [
+        "roland-juno-6",
+        "roland-juno-60",
+        "roland-jupiter-6",
+        "roland-jupiter-8",
+        "roland-sh-1",
+        "roland-sh-2",
+        "roland-sh-7",
+        "roland-sh-09",
+        "roland-sh-101"
+      ]
+    },
+    {
+      "sku": "Rol-push-cap-GN 016H014",
+      "id": "rol-push-cap-gn-016h014",
+      "category": "knobs",
+      "title": "Roland push button cap, green (016H014)",
+      "models": [
+        "roland-jupiter-8",
+        "roland-vp-330"
+      ]
+    },
+    {
+      "sku": "Rol-push-cap-OR 016H012",
+      "id": "rol-push-cap-or-016h012",
+      "category": "knobs",
+      "title": "Roland push button cap, orange (016H012)",
+      "models": [
+        "roland-ep-09",
+        "roland-jupiter-8",
+        "roland-vp-330",
+        "roland-tr-808"
+      ]
+    },
+    {
+      "sku": "Rol-push-cap-RD 016H018",
+      "id": "rol-push-cap-rd-016h018",
+      "category": "knobs",
+      "title": "Roland push button cap, red (016H018)",
+      "models": [
+        "roland-jupiter-8",
+        "roland-tr-808"
+      ]
+    },
+    {
+      "sku": "Rol-push-cap-TQ 016H013",
+      "id": "rol-push-cap-tq-016h013",
+      "category": "knobs",
+      "title": "Roland push button cap, turquoise (016H013)",
+      "models": [
+        "roland-jupiter-8",
+        "roland-rs-09"
+      ]
+    },
+    {
+      "sku": "Rol-push-cap-VL 016H011",
+      "id": "rol-push-cap-vl-016h011",
+      "category": "knobs",
+      "title": "Roland push button cap, violet (016H011)",
+      "models": [
+        "roland-jupiter-8"
+      ]
+    },
+    {
+      "sku": "Rol-push-cap-WH 016H010",
+      "id": "rol-push-cap-wh-016h010",
+      "category": "knobs",
+      "title": "Roland push button cap, white (016H010)",
+      "models": [
+        "roland-ep-09",
+        "roland-jupiter-8",
+        "roland-rs-09",
+        "roland-vp-330",
+        "roland-tr-808"
+      ]
+    },
+    {
+      "sku": "Rol-push-cap-YE 016H017",
+      "id": "rol-push-cap-ye-016h017",
+      "category": "knobs",
+      "title": "Roland push button cap, yellow (016H017)",
+      "models": [
+        "roland-ep-09",
+        "roland-jupiter-8",
+        "roland-rs-09",
+        "roland-vp-330",
+        "roland-tr-808"
+      ]
+    },
+    {
+      "sku": "Rol-rot-knob-H102 016H102 big",
+      "id": "rol-rot-knob-h102-016h102-big",
+      "category": "knobs",
+      "title": "Roland rotary knob H102, big (016H102)",
+      "models": [
+        "roland-jupiter-6"
+      ]
+    },
+    {
+      "sku": "Rol-rot-knob-H106 016H106 small",
+      "id": "rol-rot-knob-h106-016h106-small",
+      "category": "knobs",
+      "title": "Roland rotary knob H106, small (016H106)",
+      "models": [
+        "roland-jupiter-6"
+      ]
+    },
+    {
+      "sku": "Rol-rot-knob-No.43 016-043 big",
+      "id": "rol-rot-knob-no-43-016-043-big",
+      "category": "knobs",
+      "title": "Roland rotary knob No. 43, big (016-043)",
+      "models": [
+        "roland-cr-68",
+        "roland-cr-78"
+      ]
+    },
+    {
+      "sku": "Rol-rot-knob-No.44 016-044 small",
+      "id": "rol-rot-knob-no-44-016-044-small",
+      "category": "knobs",
+      "title": "Roland rotary knob No. 44, small (016-044)",
+      "models": [
+        "roland-cr-68",
+        "roland-cr-78"
+      ]
+    },
+    {
+      "sku": "Rol-rot-knob-No.78 016-078",
+      "id": "rol-rot-knob-no-78-016-078",
+      "category": "knobs",
+      "title": "Roland rotary knob No. 78 (016-078)",
+      "models": [
+        "roland-ep-09",
+        "roland-juno-6",
+        "roland-juno-60",
+        "roland-jupiter-8",
+        "roland-rs-09",
+        "roland-saturn-09",
+        "roland-tr-808",
+        "roland-cr-2000"
+      ]
+    },
+    {
+      "sku": "Rol-rot-knob-alu-20mm 016-056",
+      "id": "rol-rot-knob-alu-20mm-016-056",
+      "category": "knobs",
+      "title": "Roland rotary knob, aluminium 20 mm (016-056)",
+      "models": [
+        "roland-promars",
+        "roland-jupiter-4",
+        "roland-vp-330"
+      ]
+    },
+    {
+      "sku": "Rol-rot-knob-alu-25mm 016-057",
+      "id": "rol-rot-knob-alu-25mm-016-057",
+      "category": "knobs",
+      "title": "Roland rotary knob, aluminium 25 mm (016-057)",
+      "models": [
+        "roland-promars",
+        "roland-jupiter-4",
+        "roland-sh-2",
+        "roland-vp-330"
+      ]
+    },
+    {
+      "sku": "Rol-push-sel-cap-BK 016-009",
+      "id": "rol-push-sel-cap-bk-016-009",
+      "category": "knobs",
+      "title": "Roland select button cap, black (016-009)",
+      "models": [
+        "roland-ep-09",
+        "roland-promars",
+        "roland-jupiter-4",
+        "roland-rs-09",
+        "roland-saturn-09",
+        "roland-tr-808"
+      ]
+    },
+    {
+      "sku": "Rol-push-sel-cap-BL 016-089",
+      "id": "rol-push-sel-cap-bl-016-089",
+      "category": "knobs",
+      "title": "Roland select button cap, blue (016-089)",
+      "models": [
+        "roland-promars",
+        "roland-jupiter-4",
+        "roland-cr-68",
+        "roland-cr-78"
+      ]
+    },
+    {
+      "sku": "Rol-push-sel-cap-GN 016-087",
+      "id": "rol-push-sel-cap-gn-016-087",
+      "category": "knobs",
+      "title": "Roland select button cap, green (016-087)",
+      "models": [
+        "roland-promars",
+        "roland-jupiter-4",
+        "roland-cr-68",
+        "roland-cr-78"
+      ]
+    },
+    {
+      "sku": "Rol-push-sel-cap-GY 016-008",
+      "id": "rol-push-sel-cap-gy-016-008",
+      "category": "knobs",
+      "title": "Roland select button cap, grey (016-008)",
+      "models": [
+        "roland-jupiter-4",
+        "roland-sh-2",
+        "roland-sh-7",
+        "roland-sh-09",
+        "roland-cr-68",
+        "roland-cr-78"
+      ]
+    },
+    {
+      "sku": "Rol-push-sel-cap-RD 016-086",
+      "id": "rol-push-sel-cap-rd-016-086",
+      "category": "knobs",
+      "title": "Roland select button cap, red (016-086)",
+      "models": [
+        "roland-promars",
+        "roland-jupiter-4",
+        "roland-cr-68",
+        "roland-cr-78"
+      ]
+    },
+    {
+      "sku": "Rol-push-sel-cap-WH 016-085",
+      "id": "rol-push-sel-cap-wh-016-085",
+      "category": "knobs",
+      "title": "Roland select button cap, white (016-085)",
+      "models": [
+        "roland-promars",
+        "roland-jupiter-4",
+        "roland-cr-68",
+        "roland-cr-78"
+      ]
+    },
+    {
+      "sku": "Rol-push-sel-cap-YE 016-088",
+      "id": "rol-push-sel-cap-ye-016-088",
+      "category": "knobs",
+      "title": "Roland select button cap, yellow (016-088)",
+      "models": [
+        "roland-promars",
+        "roland-jupiter-4",
+        "roland-cr-68",
+        "roland-cr-78"
+      ]
+    },
+    {
+      "sku": "Rol-slide-knob-H4 016H004",
+      "id": "rol-slide-knob-h4-016h004",
+      "category": "knobs",
+      "title": "Roland slider knob H4 (016H004)",
+      "models": [
+        "roland-ep-09",
+        "roland-juno-6",
+        "roland-juno-60",
+        "roland-jupiter-8",
+        "roland-rs-09",
+        "roland-saturn-09",
+        "roland-vp-330"
+      ]
+    },
+    {
+      "sku": "Rol-slide-knob-H98 016H098",
+      "id": "rol-slide-knob-h98-016h098",
+      "category": "knobs",
+      "title": "Roland slider knob H98 (016H098)",
+      "models": [
+        "roland-jupiter-6"
+      ]
+    },
+    {
+      "sku": "Rol-slide-knob-No.33 016-033",
+      "id": "rol-slide-knob-no-33-016-033",
+      "category": "knobs",
+      "title": "Roland slider knob No. 33 (016-033)",
+      "models": [
+        "roland-promars",
+        "roland-jupiter-4",
+        "roland-rs-505",
+        "roland-sh-1",
+        "roland-sh-2",
+        "roland-sh-7",
+        "roland-sh-09"
+      ]
+    },
+    {
+      "sku": "PS-3100-jack-kit",
+      "id": "ps-3100-jack-kit",
+      "category": "electronic-parts",
+      "title": "Jack kit for KORG PS-3100",
+      "models": [
+        "korg-ps-3100"
+      ]
+    },
+    {
+      "sku": "SF.MM5824",
+      "id": "sf-mm5824",
+      "category": "electronic-parts",
+      "title": "MM5824",
+      "models": [
+        "korg-ps-3100",
+        "korg-ps-3200",
+        "korg-ps-3300"
+      ]
+    },
+    {
+      "sku": "PS-extension",
+      "id": "ps-extension",
+      "category": "electronic-parts",
+      "title": "PCB extension for KORG PS series",
+      "models": [
+        "korg-ps-3100",
+        "korg-ps-3200",
+        "korg-ps-3300"
+      ]
+    },
+    {
+      "sku": "PS-3100-pot-kit",
+      "id": "ps-3100-pot-kit",
+      "category": "electronic-parts",
+      "title": "Potentiometer kit for KORG PS-3100",
+      "models": [
+        "korg-ps-3100"
+      ]
+    },
+    {
+      "sku": "Rol-SW-slide-2-pos",
+      "id": "rol-sw-slide-2-pos",
+      "category": "electronic-parts",
+      "title": "Roland slide switch, 2 positions",
+      "models": [
+        "roland-promars",
+        "roland-jupiter-4"
+      ]
+    },
+    {
+      "sku": "Rol-SW-slide-4-pos",
+      "id": "rol-sw-slide-4-pos",
+      "category": "electronic-parts",
+      "title": "Roland slide switch, 4 positions",
+      "models": [
+        "roland-promars",
+        "roland-jupiter-4"
+      ]
+    },
+    {
+      "sku": "Rol-SW-toggle-2-pos",
+      "id": "rol-sw-toggle-2-pos",
+      "category": "electronic-parts",
+      "title": "Roland toggle switch, 2 positions",
+      "models": [
+        "roland-ep-09",
+        "roland-juno-6",
+        "roland-juno-60",
+        "roland-promars",
+        "roland-jupiter-4",
+        "roland-jupiter-8",
+        "roland-rs-09",
+        "roland-saturn-09",
+        "roland-sh-7"
+      ]
+    },
+    {
+      "sku": "Rol-SW-toggle-3-pos",
+      "id": "rol-sw-toggle-3-pos",
+      "category": "electronic-parts",
+      "title": "Roland toggle switch, 3 positions",
+      "models": [
+        "roland-ep-09",
+        "roland-juno-6",
+        "roland-juno-60",
+        "roland-juno-106",
+        "roland-promars",
+        "roland-jupiter-4",
+        "roland-jupiter-8",
+        "roland-rs-505",
+        "roland-saturn-09",
+        "roland-vp-330"
+      ]
+    },
+    {
+      "sku": "SY-1-slide-pot-100KA",
+      "id": "sy-1-slide-pot-100ka",
+      "category": "electronic-parts",
+      "title": "Slide potentiometer 100K A for Pearl Syncussion SY-1",
+      "models": [
+        "pearl-syncussion-sy-1"
+      ]
+    },
+    {
+      "sku": "SY-1-slide-pot-10KA",
+      "id": "sy-1-slide-pot-10ka",
+      "category": "electronic-parts",
+      "title": "Slide potentiometer 10K A for Pearl Syncussion SY-1",
+      "models": [
+        "pearl-syncussion-sy-1"
+      ]
+    },
+    {
+      "sku": "SF.1601.DUST",
+      "id": "sf-1601-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for 1601 replica",
+      "models": [
+        "other-1601-replica"
+      ]
+    },
+    {
+      "sku": "SF.208.DUST",
+      "id": "sf-208-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for Black Easel 208",
+      "models": [
+        "other-black-easel-208"
+      ]
+    },
+    {
+      "sku": "SF.SP-12.DUST",
+      "id": "sf-sp-12-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for E-mu SP-12",
+      "models": [
+        "e-mu-sp-12"
+      ]
+    },
+    {
+      "sku": "SF.OPUS.DUST",
+      "id": "sf-opus-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for Moog Opus",
+      "models": [
+        "moog-opus"
+      ]
+    },
+    {
+      "sku": "SF.SY-1.DUST",
+      "id": "sf-sy-1-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for Pearl Syncussion SY-1",
+      "models": [
+        "pearl-syncussion-sy-1"
+      ]
+    },
+    {
+      "sku": "SF.JU-106.DUST",
+      "id": "sf-ju-106-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for Roland Juno-106",
+      "models": [
+        "roland-juno-106"
+      ]
+    },
+    {
+      "sku": "SF.JU-6.DUST",
+      "id": "sf-ju-6-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for Roland Juno-6",
+      "models": [
+        "roland-juno-6"
+      ]
+    },
+    {
+      "sku": "SF.JU-60.DUST",
+      "id": "sf-ju-60-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for Roland Juno-60",
+      "models": [
+        "roland-juno-60"
+      ]
+    },
+    {
+      "sku": "SF.JP-4.DUST",
+      "id": "sf-jp-4-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for Roland Jupiter 4",
+      "models": [
+        "roland-jupiter-4"
+      ]
+    },
+    {
+      "sku": "SF.JP-6.DUST",
+      "id": "sf-jp-6-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for Roland Jupiter 6",
+      "models": [
+        "roland-jupiter-6"
+      ]
+    },
+    {
+      "sku": "SF.JP-8.DUST",
+      "id": "sf-jp-8-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for Roland Jupiter 8",
+      "models": [
+        "roland-jupiter-8"
+      ]
+    },
+    {
+      "sku": "SF.MKS-7.DUST",
+      "id": "sf-mks-7-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for Roland MKS-7",
+      "models": [
+        "roland-mks-7"
+      ]
+    },
+    {
+      "sku": "SF.MKS-80.DUST",
+      "id": "sf-mks-80-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for Roland MKS-80",
+      "models": [
+        "roland-mks-80"
+      ]
+    },
+    {
+      "sku": "SF.MPG-80.DUST",
+      "id": "sf-mpg-80-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for Roland MPG-80",
+      "models": [
+        "roland-mpg-80"
+      ]
+    },
+    {
+      "sku": "SF.PG-1000.DUST",
+      "id": "sf-pg-1000-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for Roland PG-1000",
+      "models": [
+        "roland-pg-1000"
+      ]
+    },
+    {
+      "sku": "SF.PG-300.DUST",
+      "id": "sf-pg-300-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for Roland PG-300",
+      "models": [
+        "roland-pg-300"
+      ]
+    },
+    {
+      "sku": "SF.PG-800.DUST",
+      "id": "sf-pg-800-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for Roland PG-800",
+      "models": [
+        "roland-pg-800"
+      ]
+    },
+    {
+      "sku": "SF.MRS-2.DUST",
+      "id": "sf-mrs-2-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for Roland Promars",
+      "models": [
+        "roland-promars"
+      ]
+    },
+    {
+      "sku": "SF.RS-09.DUST",
+      "id": "sf-rs-09-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for Roland RS-09",
+      "models": [
+        "roland-rs-09"
+      ]
+    },
+    {
+      "sku": "SF.RS-505.DUST",
+      "id": "sf-rs-505-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for Roland RS-505",
+      "models": [
+        "roland-rs-505"
+      ]
+    },
+    {
+      "sku": "SF.SH-09.DUST",
+      "id": "sf-sh-09-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for Roland SH-09",
+      "models": [
+        "roland-sh-09"
+      ]
+    },
+    {
+      "sku": "SF.SH-1.DUST",
+      "id": "sf-sh-1-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for Roland SH-1",
+      "models": [
+        "roland-sh-1"
+      ]
+    },
+    {
+      "sku": "SF.SH-1000.DUST",
+      "id": "sf-sh-1000-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for Roland SH-1000",
+      "models": [
+        "roland-sh-1000"
+      ]
+    },
+    {
+      "sku": "SF.SH-101.DUST",
+      "id": "sf-sh-101-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for Roland SH-101",
+      "models": [
+        "roland-sh-101"
+      ]
+    },
+    {
+      "sku": "SF.SH-2000.DUST",
+      "id": "sf-sh-2000-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for Roland SH-2000",
+      "models": [
+        "roland-sh-2000"
+      ]
+    },
+    {
+      "sku": "SF.TR-808.DUST",
+      "id": "sf-tr-808-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for Roland TR-808",
+      "models": [
+        "roland-tr-808"
+      ]
+    },
+    {
+      "sku": "SF.TTSH.DUST",
+      "id": "sf-ttsh-dust",
+      "category": "dust-covers",
+      "title": "Dust cover set for TTSH",
+      "models": [
+        "other-ttsh"
+      ]
+    },
+    {
+      "sku": "SF.JP-8.KBD",
+      "id": "sf-jp-8-kbd",
+      "category": "keyboards",
+      "title": "Keybed for Roland Jupiter 8",
+      "models": [
+        "roland-jupiter-8"
+      ]
+    },
+    {
+      "sku": "SF.P61.18-pole-FFC",
+      "id": "sf-p61-18-pole-ffc",
+      "category": "harnesses",
+      "title": "18-pole FFC cable for KORG Poly 61",
+      "models": [
+        "korg-poly-61"
+      ]
+    },
+    {
+      "sku": "SF.P61.6-pole-FFC",
+      "id": "sf-p61-6-pole-ffc",
+      "category": "harnesses",
+      "title": "6-pole FFC cable for KORG Poly 61",
+      "models": [
+        "korg-poly-61"
+      ]
+    },
+    {
+      "sku": "SF.PS.pcb-ext",
+      "id": "sf-ps-pcb-ext",
+      "category": "harnesses",
+      "title": "PCB extension cables for KORG PS series",
+      "models": [
+        "korg-ps-3100",
+        "korg-ps-3200",
+        "korg-ps-3300"
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "id": "roland-jupiter-4--harnesses",
+      "model": "roland-jupiter-4",
+      "category": "harnesses"
+    },
+    {
+      "id": "roland-jupiter-8--harnesses",
+      "model": "roland-jupiter-8",
+      "category": "harnesses"
+    },
+    {
+      "id": "roland-jupiter-8--enclosures",
+      "model": "roland-jupiter-8",
+      "category": "enclosures"
+    },
+    {
+      "id": "roland-sh-2--dust-covers",
+      "model": "roland-sh-2",
+      "category": "dust-covers",
+      "note": "Dimensions on request"
+    },
+    {
+      "id": "roland-sh-3--dust-covers",
+      "model": "roland-sh-3",
+      "category": "dust-covers",
+      "note": "Dimensions on request"
+    },
+    {
+      "id": "roland-sh-5--dust-covers",
+      "model": "roland-sh-5",
+      "category": "dust-covers",
+      "note": "Dimensions on request"
+    },
+    {
+      "id": "roland-sh-7--dust-covers",
+      "model": "roland-sh-7",
+      "category": "dust-covers",
+      "note": "Dimensions on request"
+    },
+    {
+      "id": "korg-polysix--electronic-parts",
+      "model": "korg-polysix",
+      "category": "electronic-parts"
+    },
+    {
+      "id": "korg-polysix--harnesses",
+      "model": "korg-polysix",
+      "category": "harnesses"
+    },
+    {
+      "id": "korg-polysix--enclosures",
+      "model": "korg-polysix",
+      "category": "enclosures"
+    },
+    {
+      "id": "korg-poly-61--knobs",
+      "model": "korg-poly-61",
+      "category": "knobs"
+    },
+    {
+      "id": "korg-ps-3100--pcbs",
+      "model": "korg-ps-3100",
+      "category": "pcbs"
+    },
+    {
+      "id": "korg-ps-3200--pcbs",
+      "model": "korg-ps-3200",
+      "category": "pcbs"
+    },
+    {
+      "id": "korg-ps-3200--knobs",
+      "model": "korg-ps-3200",
+      "category": "knobs"
+    },
+    {
+      "id": "korg-ps-3300--pcbs",
+      "model": "korg-ps-3300",
+      "category": "pcbs"
+    },
+    {
+      "id": "korg-ps-3300--knobs",
+      "model": "korg-ps-3300",
+      "category": "knobs"
+    },
+    {
+      "id": "oberheim-matrix-12--electronic-parts",
+      "model": "oberheim-matrix-12",
+      "category": "electronic-parts"
+    },
+    {
+      "id": "oberheim-xpander--electronic-parts",
+      "model": "oberheim-xpander",
+      "category": "electronic-parts"
+    },
+    {
+      "id": "oberheim-ob-8--knobs",
+      "model": "oberheim-ob-8",
+      "category": "knobs"
+    },
+    {
+      "id": "oberheim-ob-8--electronic-parts",
+      "model": "oberheim-ob-8",
+      "category": "electronic-parts"
+    },
+    {
+      "id": "oberheim-ob-sx--knobs",
+      "model": "oberheim-ob-sx",
+      "category": "knobs"
+    },
+    {
+      "id": "oberheim-ob-x--electronic-parts",
+      "model": "oberheim-ob-x",
+      "category": "electronic-parts"
+    },
+    {
+      "id": "oberheim-ob-xa--electronic-parts",
+      "model": "oberheim-ob-xa",
+      "category": "electronic-parts"
+    },
+    {
+      "id": "oberheim-tvs--knobs",
+      "model": "oberheim-tvs",
+      "category": "knobs"
+    },
+    {
+      "id": "oberheim-evs--knobs",
+      "model": "oberheim-evs",
+      "category": "knobs"
+    },
+    {
+      "id": "oberheim-sem--knobs",
+      "model": "oberheim-sem",
+      "category": "knobs"
+    },
+    {
+      "id": "sequential-prophet-5--keyboards",
+      "model": "sequential-prophet-5",
+      "category": "keyboards"
+    },
+    {
+      "id": "yamaha-cs-50--knobs",
+      "model": "yamaha-cs-50",
+      "category": "knobs"
+    },
+    {
+      "id": "yamaha-cs-60--knobs",
+      "model": "yamaha-cs-60",
+      "category": "knobs"
+    },
+    {
+      "id": "moog-sonic-six--knobs",
+      "model": "moog-sonic-six",
+      "category": "knobs"
+    },
+    {
+      "id": "kawai-sx-240--electronic-parts",
+      "model": "kawai-sx-240",
+      "category": "electronic-parts"
+    },
+    {
+      "id": "arp-axxe--electronic-parts",
+      "model": "arp-axxe",
+      "category": "electronic-parts"
+    },
+    {
+      "id": "arp-odyssey--electronic-parts",
+      "model": "arp-odyssey",
+      "category": "electronic-parts"
+    }
+  ]
+}
