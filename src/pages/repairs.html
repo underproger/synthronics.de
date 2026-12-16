@@ -1,0 +1,24 @@
+<!--{"title": "Repairs", "nav": "repair-guides", "bodyClass": "page-catalogue page-type"}-->
+{{> searchband}}
+    <div class="wrap pb-section">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li><span aria-current="page">Repairs</span></li>
+        </ol>
+      </nav>
+
+      <header class="page-head type-head">
+        <div>
+          <span class="page-head__context">{{catalog:serviceCount:rep}} models</span>
+          <h1 class="display">Repairs</h1>
+        </div>
+        <div class="text-slot" role="note">
+          {{icon info}}
+          <p>Place for a short introduction to repairs: which instruments you repair, how it works, how to send an instrument. Text to follow.</p>
+        </div>
+      </header>
+
+{{> set-switch}}
+{{catalog:serviceSections:rep}}
+    </div>

@@ -1,0 +1,267 @@
+{
+  "products": {
+    "SF.P-VS.PSU": {
+      "title": "SCI Prophet VS NEW PSU",
+      "intro": "This modern and state of art PSU is suitable to replace an old PSU in Prophet VS synthesizer. It is an <strong>universal input</strong> (85 to 265V AC) switch mode power supply (SMPS).",
+      "images": [
+        {
+          "src": "assets/img/psu-02.jpg",
+          "w": 1300,
+          "h": 863,
+          "alt": "Prophet VS PSU, board from above"
+        },
+        {
+          "src": "assets/img/psu-01.jpg",
+          "w": 1300,
+          "h": 863,
+          "alt": "Prophet VS PSU, components"
+        },
+        {
+          "src": "assets/img/psu-04.jpg",
+          "w": 1300,
+          "h": 863,
+          "alt": "Prophet VS PSU with protective cover"
+        },
+        {
+          "src": "assets/img/psu-06.jpg",
+          "w": 1300,
+          "h": 863,
+          "alt": "Prophet VS PSU with insulator plate"
+        }
+      ],
+      "tabs": [
+        {
+          "title": "Description",
+          "html": "<p>This modern and state of art PSU is suitable to replace an old PSU in Prophet VS synthesizer. It is an <strong>universal input</strong> (85 to 265V AC) switch mode power supply (SMPS).</p>\n<p>In comparison to original PSU it has several advantages</p>\n<ul>\n  <li><b>NO OVERHEAT!</b> Original transformer and aluminium heat sink become hot after several hours of operation. In this PSU, power components are 25°C warmer than the ambient temperature (e.g. for ambient +20°C it is +45°C)</li>\n  <li>Efficiency around <strong>77%</strong> (vs. 30% in old PSU) = less heat inside the synthesizer</li>\n  <li><strong>NOISE FREE</strong>: get rid of buzzing of the old transformer</li>\n  <li><strong>Precise Over Voltage and Over Current Module</strong> that monitors possible fault conditions</li>\n  <li>Weight <strong>270 g</strong> vs. 1020 g</li>\n  <li><strong>New and quality electronic parts</strong></li>\n  <li>Top metal <strong>protection</strong> plate and bottom insulator plate that covers all components under <strong>high voltage</strong></li>\n  <li><strong>Compact</strong> construction</li>\n  <li>Easy to install</li>\n</ul>\n<ul>\n  <li><strong>For sale Complete PSU module incl. insulator board and protection metal cover + all necessary parts to install the PSU</strong></li>\n</ul>"
+        },
+        {
+          "title": "Technical information",
+          "html": "<p>Below block diagram of PSU is depicted. It consists of AC/DC converter, Zener Diode (ZD) / Transient Voltage Suppressors (TVS), Overvoltage and Overcurrent Protection Module, Reset Circuit and NV-Voltage Circuit.</p>\n<p><strong>AC/DC converter</strong></p>\n<p>The converter has a universal 85…265VAC 50/60Hz input. It has internal over-load/temperature protection. If over-load/temperature event occurs, the AC/DC converter turns off (to be precise, the power stage turns off; the converter is still powered with a line voltage). The <strong>red LED</strong> (in the left down corner in pictures above) will start to lit. Disconnecting (for approx. <strong>10s</strong>) of the converter from the line voltage will reset the PSU and if no fault condition is present it will start to work normally.</p>\n<div class=\"prose-gallery\">\n  <a href=\"assets/img/psu-06.jpg\" data-lightbox=\"tech\"><img src=\"assets/img/psu-06.jpg\" alt=\"PSU with insulator plate\" width=\"1300\" height=\"863\" loading=\"lazy\"></a>\n  <a href=\"assets/img/psu-02.jpg\" data-lightbox=\"tech\"><img src=\"assets/img/psu-02.jpg\" alt=\"PSU board from above\" width=\"1300\" height=\"863\" loading=\"lazy\"></a>\n  <a href=\"assets/img/psu-01.jpg\" data-lightbox=\"tech\"><img src=\"assets/img/psu-01.jpg\" alt=\"PSU board, components\" width=\"1300\" height=\"863\" loading=\"lazy\"></a>\n  <a href=\"assets/img/psu-04.jpg\" data-lightbox=\"tech\"><img src=\"assets/img/psu-04.jpg\" alt=\"PSU with protective cover\" width=\"1300\" height=\"863\" loading=\"lazy\"></a>\n</div>\n<p>AC/DC converter uses multiple output flyback topology and the +5V rail should be always loaded with at least 200mA. To avoid useless losses in the converter, there is no internal pre-load resistor inside (as it is usual for normal multi output PSUs on the market), so be sure +5V rail is connected to the synth circuitry. At the same time +-12V rails should be also connected to the synth circuitry.</p>"
+        },
+        {
+          "title": "Installation instructions",
+          "html": "<p class=\"note\"><strong>PLEASE NOTE! We sell a fully working and tested PSU with few additional parts to mount the PSU into the Prophet VS. The following installation is an example. We are not responsible for health injuries and material damages that can cause bad installation of this PSU. Only a qualified tech should make this PSU swap. You are doing the PSU swap on your own risk.</strong></p>"
+        }
+      ]
+    },
+    "SF.JP-8.DUST": {
+      "title": "Slider dust covers (set) for Roland Jupiter 8",
+      "images": [
+        {
+          "src": "assets/img/products/sf-jp-8-dust/set.jpg",
+          "w": 1300,
+          "h": 863,
+          "caption": "Complete set: 29 individual pieces"
+        },
+        {
+          "src": "assets/img/products/sf-jp-8-dust/original-and-new.jpg",
+          "w": 1300,
+          "h": 863,
+          "caption": "Original covers (top) and the new single pieces (bottom)"
+        },
+        {
+          "src": "assets/img/products/sf-jp-8-dust/sync-range.jpg",
+          "w": 1300,
+          "h": 863,
+          "caption": "Covers on the SYNC and RANGE switches"
+        },
+        {
+          "src": "assets/img/products/sf-jp-8-dust/kybd-polarity.jpg",
+          "w": 1300,
+          "h": 863,
+          "caption": "Covers on the KYBD and POLARITY switches"
+        },
+        {
+          "src": "assets/img/products/sf-jp-8-dust/bender.jpg",
+          "w": 1300,
+          "h": 863,
+          "caption": "Single covers for VCO1 BEND, VCO2 BEND, VCF BEND, VCO MOD and VCF MOD"
+        },
+        {
+          "src": "assets/img/products/sf-jp-8-dust/display.jpg",
+          "w": 1300,
+          "h": 863,
+          "caption": "Cover around the display on board 052H276"
+        },
+        {
+          "src": "assets/img/products/sf-jp-8-dust/front-panel.jpg",
+          "w": 1300,
+          "h": 863,
+          "caption": "Front panel after installation"
+        },
+        {
+          "src": "assets/img/products/sf-jp-8-dust/pot-covers-location.png",
+          "w": 1600,
+          "h": 558,
+          "caption": "Location of the special switch dust covers, top front view",
+          "contain": true
+        }
+      ],
+      "tabs": [
+        {
+          "title": "Description",
+          "html": "<ul>\n  <li>Set consists of 29 individual pcs.</li>\n  <li>For main control panel &amp; for bender panel</li>\n  <li>Material is new and highly elastic EPDM rubber (as original). Origin: Germany</li>\n  <li>Dust covers for KYBD/POLAR, SYNC/RANGE, VCO1-BEND/VCO2-BEND/VCF-BEND/VCO-MOD/VCF-MOD are divided into single pieces (in comparison to original covers, see photo below). This avoids tearing of a dust cover.</li>\n</ul>"
+        }
+      ]
+    },
+    "SF.KLM-367A": {
+      "title": "cKLM-367A programmer board for KORG Polysix",
+      "images": [
+        {
+          "src": "assets/img/products/sf-klm-367a/component-side.jpg",
+          "w": 1500,
+          "h": 996,
+          "caption": "cKLM-367A, component side"
+        },
+        {
+          "src": "assets/img/products/sf-klm-367a/solder-side.jpg",
+          "w": 1500,
+          "h": 996,
+          "caption": "cKLM-367A, solder side"
+        }
+      ],
+      "tabs": [
+        {
+          "title": "Description",
+          "html": "<p>Battery leak of an original NiCd battery in Korg Polysix synthesizer on programmer board KLM-367A (shortly 367A) causes corrosion of vias, parts' mounting holes, electric traces and electronic components (caps, ICs, transistors and so on). Metal parts are covered with white oxides and blue-green salts. Corroded metal can't conduct anymore, so part of programmer board fails and it is not possible to program sounds. 367A board provides besides other things control voltages for synthesizer blocks as VCO, VCF, VCA.</p>\n<p>It is a very hard job to repair a PCB affected by battery corrosion. It is necessary to restore all affected traces, mounting holes, vias and to find not working parts (especially ICs).</p>\n<p>Another solution is to use a cloned 367A, that's why the name cKLM-367A. It is almost identical copy of an original 367A board. The parts are located on the same place and the board uses the same types of parts. The schematic of the circuit is as original one. The cloned board can be easily repaired and calibrated in the future using original Polysix service manual.</p>\n<p>cKLM-367A uses some hard to find parts. These are original connectors, IC22 (MCU 8048-345).</p>\n<p>Use original MCU from the old board. If your MCU is faulty or is missing, a replacement MCU is available.</p>\n<p>Q1 and Q3 were replaced by modern equivalents with same parameters.</p>"
+        }
+      ],
+      "compare": {
+        "labels": [
+          "Old",
+          "New"
+        ],
+        "pairs": [
+          {
+            "before": "assets/img/products/sf-klm-367a/compare/01-old.jpg",
+            "after": "assets/img/products/sf-klm-367a/compare/01-new.jpg",
+            "w": 1200,
+            "h": 796
+          },
+          {
+            "before": "assets/img/products/sf-klm-367a/compare/02-old.jpg",
+            "after": "assets/img/products/sf-klm-367a/compare/02-new.jpg",
+            "w": 1200,
+            "h": 796
+          },
+          {
+            "before": "assets/img/products/sf-klm-367a/compare/03-old.jpg",
+            "after": "assets/img/products/sf-klm-367a/compare/03-new.jpg",
+            "w": 1200,
+            "h": 796
+          },
+          {
+            "before": "assets/img/products/sf-klm-367a/compare/04-old.jpg",
+            "after": "assets/img/products/sf-klm-367a/compare/04-new.jpg",
+            "w": 1200,
+            "h": 796
+          },
+          {
+            "before": "assets/img/products/sf-klm-367a/compare/05-old.jpg",
+            "after": "assets/img/products/sf-klm-367a/compare/05-new.jpg",
+            "w": 1200,
+            "h": 796
+          },
+          {
+            "before": "assets/img/products/sf-klm-367a/compare/06-old.jpg",
+            "after": "assets/img/products/sf-klm-367a/compare/06-new.jpg",
+            "w": 1200,
+            "h": 796
+          },
+          {
+            "before": "assets/img/products/sf-klm-367a/compare/07-old.jpg",
+            "after": "assets/img/products/sf-klm-367a/compare/07-new.jpg",
+            "w": 1200,
+            "h": 796
+          },
+          {
+            "before": "assets/img/products/sf-klm-367a/compare/08-old.jpg",
+            "after": "assets/img/products/sf-klm-367a/compare/08-new.jpg",
+            "w": 1200,
+            "h": 796
+          }
+        ]
+      }
+    }
+  },
+  "repairs": {
+    "roland-juno-2": {
+      "title": "Roland Alpha Juno 2",
+      "file": "JU-2.REP.pdf",
+      "pages": 4,
+      "language": "German",
+      "cover": {
+        "src": "assets/img/repairs/ju-2-rep-cover.jpg",
+        "w": 496,
+        "h": 702
+      }
+    }
+  },
+  "gear": [
+    {
+      "id": "korg-polysix-383786",
+      "model": "korg-polysix",
+      "title": "KORG Polysix",
+      "headline": "FOR SALE: Korg Polysix as NEW!!",
+      "serial": "383786",
+      "images": [
+        {
+          "src": "assets/img/gear/korg-polysix-383786/01.jpg",
+          "w": 1500,
+          "h": 996
+        },
+        {
+          "src": "assets/img/gear/korg-polysix-383786/02.jpg",
+          "w": 1500,
+          "h": 996
+        },
+        {
+          "src": "assets/img/gear/korg-polysix-383786/03.jpg",
+          "w": 1500,
+          "h": 996
+        },
+        {
+          "src": "assets/img/gear/korg-polysix-383786/04.jpg",
+          "w": 1500,
+          "h": 996
+        },
+        {
+          "src": "assets/img/gear/korg-polysix-383786/05.jpg",
+          "w": 1500,
+          "h": 996
+        },
+        {
+          "src": "assets/img/gear/korg-polysix-383786/06.jpg",
+          "w": 1500,
+          "h": 996
+        },
+        {
+          "src": "assets/img/gear/korg-polysix-383786/07.jpg",
+          "w": 1500,
+          "h": 996
+        },
+        {
+          "src": "assets/img/gear/korg-polysix-383786/08.jpg",
+          "w": 1500,
+          "h": 996
+        },
+        {
+          "src": "assets/img/gear/korg-polysix-383786/09.jpg",
+          "w": 1500,
+          "h": 996
+        },
+        {
+          "src": "assets/img/gear/korg-polysix-383786/10.jpg",
+          "w": 1500,
+          "h": 996
+        },
+        {
+          "src": "assets/img/gear/korg-polysix-383786/11.jpg",
+          "w": 1500,
+          "h": 996
+        }
+      ],
+      "html": "<p>We dare to say we are selling a Polysix in the best condition on the market. It was fully renovated, calibrated and upgraded with Tubbu-MIDI. This unit got a looot of love!</p>\n<p><strong>List of carried out work:</strong></p>\n<ul>\n  <li>New metal panel = new metal part, new paint coat, new silk screen – as original</li>\n  <li>Printed texts „1 OCT DOWN“ and „2 OCT DOWN“ of the SUB OSC switch stick out of the violet rectangle around 0,5mm</li>\n  <li>New wooden case</li>\n  <li>All external and visible screws are painted in black</li>\n  <li>Repaired control board 367A with new battery</li>\n  <li>NEW KLM-370 PCB</li>\n  <li>Polysix is fully calibrated and with factory presets</li>\n  <li>The entire synth was disassembled and cleaned, incl. keyboard. The keyboard metal plate is painted to avoid further corrosion</li>\n  <li>Tubbutec MIDI installed. MIDI out and in sockets are professionally marked with silk print (see photos)</li>\n  <li>Perfect technical and optical condition</li>\n  <li>S/N: 383786</li>\n  <li>230V PSU (customers from countries with 110..130VAC line voltage may ask for new universal input PSU that will work all over the world)</li>\n</ul>"
+    }
+  ]
+}

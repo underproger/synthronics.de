@@ -9,6 +9,8 @@
     const tpl = document.getElementById('icon-' + name);
     return tpl ? tpl.innerHTML : '';
   };
+  const ROOT = document.documentElement.dataset.root || '';
+  const abs = (p) => (p ? new URL(/^[a-z]+:|^\//i.test(p) ? p : ROOT + p, location.href).href : p);
   const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])';
 
   /* ---------- scroll lock shared by menu and drawer ---------- */
@@ -77,33 +79,6 @@
     document.addEventListener('click', (e) => { if (!item.contains(e.target)) set(false); });
   });
 
-  /* ---------- active section on catalogue pages (?set=) ---------- */
-  const SETS = {
-    'spare-parts': { label: 'Spare parts', model: 'model.html' },
-    'repair-guides': { label: 'Repairs', model: 'repair-guides.html' },
-    restoration: { label: 'Full restorations', model: 'restoration-guides.html' },
-  };
-  if (document.body.classList.contains('js-set-page')) {
-    const param = new URLSearchParams(location.search).get('set');
-    const set = SETS[param] ? param : 'spare-parts';
-    const query = set === 'spare-parts' ? '' : `?set=${set}`;
-    const base = document.body.dataset.setBase;
-    $$('.set-switch a').forEach((a) => {
-      a.removeAttribute('aria-current');
-      if (a.dataset.set === set) a.setAttribute('aria-current', 'page');
-      if (base) a.href = a.dataset.set === 'spare-parts' ? base : `${base}?set=${a.dataset.set}`;
-    });
-    $$('[data-nav][aria-current]').forEach((a) => a.removeAttribute('aria-current'));
-    $$(`[data-nav="${set}"]`).forEach((a) => a.setAttribute('aria-current', 'page'));
-    $$('[data-set-keep]').forEach((a) => {
-      const [path, hash] = a.getAttribute('href').split('#');
-      a.href = path.split('?')[0] + query + (hash ? `#${hash}` : '');
-    });
-    $$('[data-set-link="model"]').forEach((a) => { a.href = SETS[set].model; });
-    $$('.js-set-crumb').forEach((a) => { a.textContent = SETS[set].label; a.href = `brands.html${query}`; });
-    $$('[data-set-only]').forEach((el) => { el.hidden = el.dataset.setOnly !== set; });
-  }
-
   /* ---------- quick filter for lists ---------- */
   $$('.js-filter').forEach((input) => {
     const list = document.getElementById(input.dataset.target);
@@ -134,7 +109,8 @@
     const state = { type: '', brand: '', model: '', cat: '' };
     const params = new URLSearchParams(location.search);
     KEYS.forEach((k) => { if (params.get(k)) state[k] = params.get(k); });
-    const matches = (it, except) => KEYS.every((k) => k === except || !state[k] || it.dataset[k] === state[k]);
+    const has = (it, k, v) => (it.dataset[k] || '').split(' ').includes(v);
+    const matches = (it, except) => KEYS.every((k) => k === except || !state[k] || has(it, k, state[k]));
 
     chips.forEach((c) => {
       if (!c.dataset.value) return;
@@ -148,13 +124,13 @@
       chips.forEach((c) => {
         if (!c.dataset.value) return;
         const key = c.dataset.filter;
-        const n = items.filter((it) => matches(it, key) && it.dataset[key] === c.dataset.value).length;
+        const n = items.filter((it) => matches(it, key) && has(it, key, c.dataset.value)).length;
         $('.filter-chip__count', c).textContent = n;
         c.disabled = n === 0 && state[key] !== c.dataset.value;
       });
       if (select) {
         Array.from(select.options).forEach((o) => {
-          o.hidden = !!o.value && !items.some((it) => matches(it, 'model') && it.dataset.model === o.value);
+          o.hidden = !!o.value && !items.some((it) => matches(it, 'model') && has(it, 'model', o.value));
         });
         select.value = state.model;
       }
@@ -182,8 +158,10 @@
     }));
     select?.addEventListener('change', () => {
       state.model = select.value;
-      const it = items.find((x) => x.dataset.model === state.model);
-      if (it) { state.brand = it.dataset.brand || state.brand; state.type = it.dataset.type || state.type; }
+      // a model belongs to one brand and one type: select them too
+      const opt = select.selectedOptions[0];
+      if (state.model && opt?.dataset.brand) state.brand = opt.dataset.brand;
+      if (state.model && opt?.dataset.type) state.type = opt.dataset.type;
       apply(true);
     });
     $$('.js-filter-reset', box).forEach((b) => b.addEventListener('click', () => { KEYS.forEach((k) => { state[k] = ''; }); apply(true); }));
@@ -254,6 +232,9 @@
       main.onload = () => main.classList.remove('is-loading');
       main.src = t.dataset.full;
       main.alt = $('img', t).alt;
+      $('.gallery__main', g).classList.toggle('is-contain', t.hasAttribute('data-contain'));
+      const cap = $('.js-gallery-caption', g);
+      if (cap) cap.textContent = t.dataset.caption || '';
       current = i;
     }));
     mainBtn?.addEventListener('click', () => {
@@ -390,8 +371,12 @@
       a.src = after.src; a.alt = after.alt;
       b.src = before.src; b.alt = before.alt;
       big.style.setProperty('--r', src.style.getPropertyValue('--r'));
-      $('.js-ba-caption', big).textContent = $('.ba__caption', src).textContent;
-      $('.ba__range', big).setAttribute('aria-label', `${$('.ba__caption', src).textContent}: move the divider between before and after`);
+      // caption and labels come from the comparison that was enlarged
+      const cap = $('.ba__caption', src);
+      $('.js-ba-caption', big).textContent = cap ? cap.textContent : '';
+      $('.js-ba-caption', big).hidden = !cap;
+      ['before', 'after'].forEach((side) => { $(`.ba__label--${side}`, big).textContent = $(`.ba__label--${side}`, src).textContent; });
+      $('.ba__range', big).setAttribute('aria-label', $('.ba__range', src).getAttribute('aria-label'));
       big.baSet(50);
       baDialog.showModal();
       baDialog.baOpener = btn;
@@ -542,15 +527,18 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const base = JSON.parse(form.dataset.item);
+      base.img = abs(base.img);
+      base.url = abs(base.url);
       const r = $('input[type="radio"]:checked', form);
-      const qty = Math.max(1, parseInt($('input[name="quantity"]', form).value, 10) || 1);
+      const qtyInput = $('input[name="quantity"]', form);
+      const qty = Math.max(1, parseInt(qtyInput ? qtyInput.value : '1', 10) || 1);
       const variant = r ? r.value : '';
       const sku = r ? r.dataset.sku : base.sku || '';
       const existing = items.find((it) => it.id === base.id && it.variant === variant);
       if (existing) existing.qty += qty;
       else items.push({ ...base, variant, sku, qty });
       refresh(true);
-      if (drawer) setDrawer(true); else location.href = 'inquiry.html';
+      if (drawer) setDrawer(true); else location.href = `${ROOT}inquiry.html`;
     });
   });
 

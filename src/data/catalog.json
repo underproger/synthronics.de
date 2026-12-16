@@ -1,13 +1,69 @@
 {
   "categories": [
-    { "id": "pcbs", "name": "Printed circuit boards", "short": "PCBs", "note": "PCBs", "icon": "circuit-board" },
-    { "id": "psus", "name": "Power supply units", "short": "PSUs", "note": "PSUs", "icon": "plug-zap" },
-    { "id": "knobs", "name": "Knobs", "short": "Knobs", "note": "For switches and potentiometers", "icon": "knob" },
-    { "id": "electronic-parts", "name": "Electronic parts", "short": "Electronic parts", "note": "Switches, potentiometers, ICs, transistors", "icon": "microchip" },
-    { "id": "dust-covers", "name": "Dust cover sets", "short": "Dust covers", "note": "For switches and potentiometers", "icon": "dust-cover" },
-    { "id": "keyboards", "name": "Keyboards", "short": "Keybeds", "note": "Keybeds", "icon": "keybed" },
-    { "id": "harnesses", "name": "Harnesses", "short": "Harnesses", "note": "Cable bundles and wires", "icon": "harness" },
-    { "id": "enclosures", "name": "Enclosures & co.", "short": "Enclosures", "note": "Wooden chassis and metal panels", "icon": "panel" }
+    {
+      "id": "pcbs",
+      "name": "Printed circuit boards",
+      "short": "PCBs",
+      "note": "PCBs",
+      "icon": "circuit-board",
+      "code": "PCB"
+    },
+    {
+      "id": "psus",
+      "name": "Power supply units",
+      "short": "PSUs",
+      "note": "PSUs",
+      "icon": "plug-zap",
+      "code": "PSU"
+    },
+    {
+      "id": "knobs",
+      "name": "Knobs",
+      "short": "Knobs",
+      "note": "For switches and potentiometers",
+      "icon": "knob",
+      "code": "KNOB"
+    },
+    {
+      "id": "electronic-parts",
+      "name": "Electronic parts",
+      "short": "Electronic parts",
+      "note": "Switches, potentiometers, ICs, transistors",
+      "icon": "microchip",
+      "code": "EL.PART"
+    },
+    {
+      "id": "dust-covers",
+      "name": "Dust cover sets",
+      "short": "Dust covers",
+      "note": "For switches and potentiometers",
+      "icon": "dust-cover",
+      "code": "DUST.COV"
+    },
+    {
+      "id": "keyboards",
+      "name": "Keyboards",
+      "short": "Keybeds",
+      "note": "Keybeds",
+      "icon": "keybed",
+      "code": "KBD"
+    },
+    {
+      "id": "harnesses",
+      "name": "Harnesses",
+      "short": "Harnesses",
+      "note": "Cable bundles and wires",
+      "icon": "harness",
+      "code": "HARN"
+    },
+    {
+      "id": "enclosures",
+      "name": "Enclosures & co.",
+      "short": "Enclosures",
+      "note": "Wooden chassis and metal panels",
+      "icon": "panel",
+      "code": "ENCL"
+    }
   ],
   "types": [
     {
@@ -21,24 +77,557 @@
           "id": "roland",
           "name": "Roland",
           "series": [
-            { "name": "Juno series", "models": ["Juno-1", "Juno-2", "Juno-6 (JU-6)", "Juno-60 (JU-60)", "Juno-106 (JU-106)"] },
-            { "name": "Jupiter series", "models": ["Jupiter 4 (JP-4)", "Jupiter 6 (JP-6)", "Jupiter 8 (JP-8)"] },
-            { "name": "MKS series", "models": ["MKS-7", "MKS-20", "MKS-50", "MKS-80"] },
-            { "name": "Programmers", "models": ["MPG-80", "PG-800", "PG-1000"] },
-            { "name": "RS series", "models": ["RS-09", "RS-505"] },
-            { "name": "SH series", "models": ["SH-2", "SH-3", "SH-5", "SH-7", "SH-09", "SH-101", "SH-1000"] },
-            { "name": "More Roland synthesizers", "models": ["JD-800", "JX-3P", "JX-8P", "JX-10", "Promars (MRS-2)", "System 100", "TB-303", "VP-330"] }
+            {
+              "name": "Juno series",
+              "models": [
+                {
+                  "id": "roland-juno-2",
+                  "name": "Juno-2 (JU-2)",
+                  "rep": "JU-2.REP"
+                },
+                {
+                  "id": "roland-juno-6",
+                  "name": "Juno-6 (JU-6)",
+                  "rep": true,
+                  "reno": true
+                },
+                {
+                  "id": "roland-juno-60",
+                  "name": "Juno-60 (JU-60)",
+                  "rep": true
+                },
+                {
+                  "id": "roland-juno-106",
+                  "name": "Juno-106 (JU-106)",
+                  "rep": true
+                }
+              ]
+            },
+            {
+              "name": "Jupiter series",
+              "models": [
+                {
+                  "id": "roland-jupiter-4",
+                  "name": "Jupiter 4 (JP-4)",
+                  "rep": true,
+                  "reno": true
+                },
+                {
+                  "id": "roland-jupiter-6",
+                  "name": "Jupiter 6 (JP-6)",
+                  "rep": true
+                },
+                {
+                  "id": "roland-jupiter-8",
+                  "name": "Jupiter 8 (JP-8)",
+                  "rep": true,
+                  "reno": true
+                }
+              ]
+            },
+            {
+              "name": "MKS series",
+              "models": [
+                {
+                  "id": "roland-mks-7",
+                  "name": "MKS-7"
+                },
+                {
+                  "id": "roland-mks-80",
+                  "name": "MKS-80"
+                }
+              ]
+            },
+            {
+              "name": "Programmers",
+              "models": [
+                {
+                  "id": "roland-mpg-80",
+                  "name": "MPG-80",
+                  "rep": true
+                },
+                {
+                  "id": "roland-pg-300",
+                  "name": "PG-300",
+                  "new": true
+                },
+                {
+                  "id": "roland-pg-800",
+                  "name": "PG-800"
+                },
+                {
+                  "id": "roland-pg-1000",
+                  "name": "PG-1000"
+                }
+              ]
+            },
+            {
+              "name": "RS series",
+              "models": [
+                {
+                  "id": "roland-rs-09",
+                  "name": "RS-09"
+                },
+                {
+                  "id": "roland-rs-505",
+                  "name": "RS-505"
+                }
+              ]
+            },
+            {
+              "name": "SH series",
+              "models": [
+                {
+                  "id": "roland-sh-1",
+                  "name": "SH-1"
+                },
+                {
+                  "id": "roland-sh-2",
+                  "name": "SH-2"
+                },
+                {
+                  "id": "roland-sh-3",
+                  "name": "SH-3"
+                },
+                {
+                  "id": "roland-sh-5",
+                  "name": "SH-5"
+                },
+                {
+                  "id": "roland-sh-7",
+                  "name": "SH-7"
+                },
+                {
+                  "id": "roland-sh-09",
+                  "name": "SH-09",
+                  "rep": true
+                },
+                {
+                  "id": "roland-sh-101",
+                  "name": "SH-101"
+                },
+                {
+                  "id": "roland-sh-1000",
+                  "name": "SH-1000"
+                },
+                {
+                  "id": "roland-sh-2000",
+                  "name": "SH-2000",
+                  "new": true
+                }
+              ]
+            },
+            {
+              "name": "More Roland synthesizers",
+              "models": [
+                {
+                  "id": "roland-jd-800",
+                  "name": "JD-800",
+                  "rep": true
+                },
+                {
+                  "id": "roland-promars",
+                  "name": "Promars (MRS-2)",
+                  "rep": true
+                },
+                {
+                  "id": "roland-jx-3p",
+                  "name": "JX-3P"
+                },
+                {
+                  "id": "roland-jx-8p",
+                  "name": "JX-8P",
+                  "rep": true
+                },
+                {
+                  "id": "roland-saturn-09",
+                  "name": "Saturn 09 (SA-09)",
+                  "new": true
+                },
+                {
+                  "id": "roland-system-100",
+                  "name": "System 100"
+                },
+                {
+                  "id": "roland-tb-303",
+                  "name": "TB-303"
+                },
+                {
+                  "id": "roland-vp-330",
+                  "name": "VP-330"
+                },
+                {
+                  "id": "roland-ep-09",
+                  "name": "EP-09",
+                  "new": true
+                }
+              ]
+            }
           ]
         },
-        { "id": "korg", "name": "KORG", "models": ["770", "DW-6000", "Mono/Poly", "MS-10", "MS-20", "MS-50", "Polysix", "Poly 61", "Poly 800", "PS-3100", "PS-3200", "PS-3300", "Trident (all revs)", "VC-10"] },
-        { "id": "oberheim", "name": "Oberheim", "models": ["Matrix 6", "Matrix 12", "Matrix 1000", "Xpander", "OB-1", "OB-8", "OB-Mx", "OB-Sx", "OB-X", "OB-Xa", "TVS", "EVS", "SEM"] },
-        { "id": "sequential", "name": "Sequential Circuits (SCI)", "models": ["Pro One", "Prophet 5", "Prophet 10", "Prophet 600", "Prophet 2000", "Prophet T8", "Prophet VS", "Sixtrak"] },
-        { "id": "yamaha", "name": "Yamaha", "models": ["CS-5", "CS-10", "CS-15D", "CS-20M", "CS-40M", "CS-50", "CS-60", "CS-70M", "CS-80", "DX-1", "DX-5", "DX-7", "DX-21", "FB-01"] },
-        { "id": "moog", "name": "Moog", "models": ["Little Phatty", "Memorymoog", "Minimoog", "Prodigy", "Rogue", "Sonic Six", "Polymoog"] },
-        { "id": "kawai", "name": "Kawai / Teisco", "models": ["K4", "S-100F", "S-100P", "SX-210", "SX-240", "SX-400", "S-110F"] },
-        { "id": "arp", "name": "ARP", "models": ["2600", "Axxe", "Odyssey", "Omni", "Quadra"] },
-        { "id": "elka", "name": "Elka", "models": ["Synthex"] },
-        { "id": "other", "name": "Other brands", "models": ["Crumar Bit One / 99", "Elektronika EM-4", "PPG Wave", "E-mu Emulator I, II, III", "Godwin String Concert", "LOGAN String Melody II", "Siel Mono"] }
+        {
+          "id": "korg",
+          "name": "KORG",
+          "models": [
+            {
+              "id": "korg-dw-6000",
+              "name": "DW-6000"
+            },
+            {
+              "id": "korg-mono-poly",
+              "name": "Mono/Poly",
+              "rep": true
+            },
+            {
+              "id": "korg-ms-10",
+              "name": "MS-10"
+            },
+            {
+              "id": "korg-ms-20",
+              "name": "MS-20"
+            },
+            {
+              "id": "korg-ms-50",
+              "name": "MS-50"
+            },
+            {
+              "id": "korg-polysix",
+              "name": "Polysix",
+              "rep": true,
+              "reno": true
+            },
+            {
+              "id": "korg-poly-61",
+              "name": "Poly 61",
+              "rep": true,
+              "reno": true
+            },
+            {
+              "id": "korg-poly-800",
+              "name": "Poly 800"
+            },
+            {
+              "id": "korg-ps-3100",
+              "name": "PS-3100",
+              "rep": true,
+              "reno": true
+            },
+            {
+              "id": "korg-ps-3200",
+              "name": "PS-3200"
+            },
+            {
+              "id": "korg-ps-3300",
+              "name": "PS-3300"
+            },
+            {
+              "id": "korg-trident-mk-1",
+              "name": "Trident Mk-1",
+              "rep": true,
+              "reno": true
+            },
+            {
+              "id": "korg-trident-mk-2",
+              "name": "Trident Mk-2",
+              "rep": true,
+              "reno": true
+            },
+            {
+              "id": "korg-vc-10",
+              "name": "VC-10"
+            },
+            {
+              "id": "korg-lambda",
+              "name": "Lambda",
+              "new": true
+            }
+          ]
+        },
+        {
+          "id": "oberheim",
+          "name": "Oberheim",
+          "models": [
+            {
+              "id": "oberheim-matrix-6",
+              "name": "Matrix 6",
+              "rep": true
+            },
+            {
+              "id": "oberheim-matrix-12",
+              "name": "Matrix 12",
+              "rep": true
+            },
+            {
+              "id": "oberheim-matrix-1000",
+              "name": "Matrix 1000"
+            },
+            {
+              "id": "oberheim-xpander",
+              "name": "Xpander",
+              "rep": true
+            },
+            {
+              "id": "oberheim-ob-1",
+              "name": "OB-1"
+            },
+            {
+              "id": "oberheim-ob-8",
+              "name": "OB-8",
+              "rep": true
+            },
+            {
+              "id": "oberheim-ob-mx",
+              "name": "OB-Mx",
+              "rep": true
+            },
+            {
+              "id": "oberheim-ob-sx",
+              "name": "OB-Sx"
+            },
+            {
+              "id": "oberheim-ob-x",
+              "name": "OB-X"
+            },
+            {
+              "id": "oberheim-ob-xa",
+              "name": "OB-Xa",
+              "rep": true
+            },
+            {
+              "id": "oberheim-tvs",
+              "name": "TVS"
+            },
+            {
+              "id": "oberheim-evs",
+              "name": "EVS"
+            },
+            {
+              "id": "oberheim-sem",
+              "name": "SEM"
+            }
+          ]
+        },
+        {
+          "id": "sequential",
+          "name": "Sequential Circuits (SCI)",
+          "models": [
+            {
+              "id": "sequential-prophet-5",
+              "name": "Prophet 5",
+              "rep": true,
+              "reno": true
+            },
+            {
+              "id": "sequential-prophet-10",
+              "name": "Prophet 10",
+              "rep": true
+            },
+            {
+              "id": "sequential-prophet-600",
+              "name": "Prophet 600",
+              "rep": true
+            },
+            {
+              "id": "sequential-prophet-t8",
+              "name": "Prophet T8",
+              "rep": true
+            },
+            {
+              "id": "sequential-prophet-vs",
+              "name": "Prophet VS",
+              "rep": true
+            }
+          ]
+        },
+        {
+          "id": "yamaha",
+          "name": "Yamaha",
+          "models": [
+            {
+              "id": "yamaha-cs-20m",
+              "name": "CS-20M",
+              "rep": true
+            },
+            {
+              "id": "yamaha-cs-40m",
+              "name": "CS-40M",
+              "rep": true
+            },
+            {
+              "id": "yamaha-cs-50",
+              "name": "CS-50",
+              "rep": true
+            },
+            {
+              "id": "yamaha-cs-60",
+              "name": "CS-60"
+            },
+            {
+              "id": "yamaha-dx-1",
+              "name": "DX-1",
+              "rep": true
+            },
+            {
+              "id": "yamaha-dx-5",
+              "name": "DX-5",
+              "rep": true
+            },
+            {
+              "id": "yamaha-fb-01",
+              "name": "FB-01",
+              "rep": true
+            }
+          ]
+        },
+        {
+          "id": "moog",
+          "name": "Moog",
+          "models": [
+            {
+              "id": "moog-little-phatty",
+              "name": "Little Phatty",
+              "rep": true
+            },
+            {
+              "id": "moog-memorymoog",
+              "name": "Memorymoog",
+              "rep": true,
+              "reno": true
+            },
+            {
+              "id": "moog-minimoog",
+              "name": "Minimoog",
+              "rep": true
+            },
+            {
+              "id": "moog-opus",
+              "name": "Opus",
+              "new": true
+            },
+            {
+              "id": "moog-sonic-six",
+              "name": "Sonic Six"
+            },
+            {
+              "id": "moog-polymoog",
+              "name": "Polymoog"
+            }
+          ]
+        },
+        {
+          "id": "kawai",
+          "name": "Kawai / Teisco",
+          "models": [
+            {
+              "id": "kawai-k4",
+              "name": "K4",
+              "rep": true
+            },
+            {
+              "id": "kawai-sx-210",
+              "name": "SX-210",
+              "rep": true
+            },
+            {
+              "id": "kawai-sx-240",
+              "name": "SX-240",
+              "rep": true
+            },
+            {
+              "id": "kawai-sx-400",
+              "name": "SX-400",
+              "rep": true,
+              "reno": true
+            }
+          ]
+        },
+        {
+          "id": "arp",
+          "name": "ARP",
+          "models": [
+            {
+              "id": "arp-2600",
+              "name": "2600",
+              "rep": true
+            },
+            {
+              "id": "arp-axxe",
+              "name": "Axxe",
+              "rep": true,
+              "reno": true
+            },
+            {
+              "id": "arp-odyssey",
+              "name": "Odyssey",
+              "rep": true,
+              "reno": true
+            },
+            {
+              "id": "arp-quadra",
+              "name": "Quadra"
+            }
+          ]
+        },
+        {
+          "id": "elka",
+          "name": "Elka",
+          "models": [
+            {
+              "id": "elka-synthex",
+              "name": "Synthex"
+            }
+          ]
+        },
+        {
+          "id": "rhodes",
+          "name": "Rhodes",
+          "models": [
+            {
+              "id": "rhodes-chroma",
+              "name": "Chroma",
+              "rep": true,
+              "reno": true,
+              "new": true
+            },
+            {
+              "id": "rhodes-chroma-polaris",
+              "name": "Chroma Polaris",
+              "rep": true,
+              "new": true
+            }
+          ]
+        },
+        {
+          "id": "other",
+          "name": "Other brands",
+          "models": [
+            {
+              "id": "other-crumar-bit-one-99",
+              "name": "Crumar Bit One / 99",
+              "rep": true
+            },
+            {
+              "id": "other-godwin-string-concert",
+              "name": "Godwin String Concert",
+              "reno": true
+            },
+            {
+              "id": "other-alesis-a6",
+              "name": "Alesis A6",
+              "rep": true,
+              "new": true
+            },
+            {
+              "id": "other-ttsh",
+              "name": "TTSH",
+              "new": true
+            },
+            {
+              "id": "other-black-easel-208",
+              "name": "Black Easel 208"
+            }
+          ]
+        }
       ]
     },
     {
@@ -48,14 +637,132 @@
       "icon": "audio-waveform",
       "lead": "Replacement parts for vintage effects units.",
       "brands": [
-        { "id": "ams", "name": "AMS", "models": ["DMX 15-80 (all revs)", "RMX 16 (all revs)"] },
-        { "id": "boss", "name": "Boss", "models": ["PH-2", "RPH-10"] },
-        { "id": "deltalab", "name": "Deltalab", "models": ["DL-2"] },
-        { "id": "dytronics", "name": "Dytronics", "models": ["CS-5"] },
-        { "id": "eventide", "name": "Eventide", "models": ["H969", "H3000", "H3500"] },
-        { "id": "ibanez", "name": "Ibanez", "models": ["AD-202", "AD-230", "FL-9", "UE-405"] },
-        { "id": "lexicon", "name": "Lexicon", "models": ["200", "224"] },
-        { "id": "roland", "name": "Roland", "models": ["PH-830", "RE-301", "RE-501", "SPH-323"] }
+        {
+          "id": "ams",
+          "name": "AMS",
+          "models": [
+            {
+              "id": "ams-dmx-15-80",
+              "name": "DMX 15-80 (all revs)",
+              "rep": true
+            },
+            {
+              "id": "ams-rmx-16",
+              "name": "RMX 16 (all revs)",
+              "rep": true
+            }
+          ]
+        },
+        {
+          "id": "eventide",
+          "name": "Eventide",
+          "models": [
+            {
+              "id": "eventide-h3000",
+              "name": "H3000"
+            },
+            {
+              "id": "eventide-h3500",
+              "name": "H3500"
+            },
+            {
+              "id": "eventide-h969",
+              "name": "H969"
+            }
+          ]
+        },
+        {
+          "id": "boss",
+          "name": "Boss",
+          "models": [
+            {
+              "id": "boss-ph-2",
+              "name": "PH-2"
+            },
+            {
+              "id": "boss-rph-10",
+              "name": "RPH-10"
+            }
+          ]
+        },
+        {
+          "id": "deltalab",
+          "name": "Deltalab",
+          "models": [
+            {
+              "id": "deltalab-dl-2",
+              "name": "DL-2"
+            }
+          ]
+        },
+        {
+          "id": "dytronics",
+          "name": "Dytronics",
+          "models": [
+            {
+              "id": "dytronics-cs-5",
+              "name": "CS-5"
+            }
+          ]
+        },
+        {
+          "id": "ibanez",
+          "name": "Ibanez",
+          "models": [
+            {
+              "id": "ibanez-ad-202",
+              "name": "AD-202"
+            },
+            {
+              "id": "ibanez-ad-230",
+              "name": "AD-230"
+            },
+            {
+              "id": "ibanez-fl-9",
+              "name": "FL-9"
+            },
+            {
+              "id": "ibanez-ue-405",
+              "name": "UE-405"
+            }
+          ]
+        },
+        {
+          "id": "lexicon",
+          "name": "Lexicon",
+          "models": [
+            {
+              "id": "lexicon-200",
+              "name": "200"
+            },
+            {
+              "id": "lexicon-224",
+              "name": "224"
+            }
+          ]
+        },
+        {
+          "id": "roland",
+          "name": "Roland",
+          "models": [
+            {
+              "id": "roland-ph-830",
+              "name": "PH-830"
+            },
+            {
+              "id": "roland-re-301",
+              "name": "RE-301"
+            },
+            {
+              "id": "roland-re-501",
+              "name": "RE-501"
+            },
+            {
+              "id": "roland-sph-323",
+              "name": "SPH-323"
+            }
+          ]
+        }
       ]
     },
     {
@@ -65,12 +772,119 @@
       "icon": "drum",
       "lead": "Replacement parts for vintage drum machines.",
       "brands": [
-        { "id": "e-mu", "name": "E-mu", "models": ["SP-12", "SP-1200"] },
-        { "id": "linn", "name": "Linn Electronics", "models": ["Linndrum", "LD-1"] },
-        { "id": "oberheim", "name": "Oberheim", "models": ["DMX"] },
-        { "id": "pearl", "name": "Pearl", "models": ["Syncussion SY-1"] },
-        { "id": "roland", "name": "Roland", "models": ["CR-68", "CR-78", "TR-606", "TR-707", "TR-808", "TR-909"] },
-        { "id": "sequential", "name": "Sequential Circuits (SCI)", "models": ["Drumtraks"] }
+        {
+          "id": "e-mu",
+          "name": "E-mu",
+          "models": [
+            {
+              "id": "e-mu-sp-12",
+              "name": "SP-12"
+            },
+            {
+              "id": "e-mu-sp-1200",
+              "name": "SP-1200"
+            }
+          ]
+        },
+        {
+          "id": "linn",
+          "name": "Linn Electronics",
+          "models": [
+            {
+              "id": "linn-linndrum",
+              "name": "Linndrum",
+              "rep": true
+            },
+            {
+              "id": "linn-ld-1",
+              "name": "LD-1"
+            }
+          ]
+        },
+        {
+          "id": "pearl",
+          "name": "Pearl",
+          "models": [
+            {
+              "id": "pearl-syncussion-sy-1",
+              "name": "Syncussion SY-1",
+              "rep": true
+            }
+          ]
+        },
+        {
+          "id": "roland",
+          "name": "Roland",
+          "models": [
+            {
+              "id": "roland-tr-808",
+              "name": "TR-808"
+            },
+            {
+              "id": "roland-cr-68",
+              "name": "CR-68"
+            },
+            {
+              "id": "roland-cr-78",
+              "name": "CR-78"
+            },
+            {
+              "id": "roland-cr-2000",
+              "name": "CR-2000"
+            },
+            {
+              "id": "roland-tr-606",
+              "name": "TR-606"
+            },
+            {
+              "id": "roland-tr-707",
+              "name": "TR-707"
+            },
+            {
+              "id": "roland-tr-909",
+              "name": "TR-909"
+            }
+          ]
+        },
+        {
+          "id": "oberheim",
+          "name": "Oberheim",
+          "models": [
+            {
+              "id": "oberheim-dmx",
+              "name": "DMX"
+            }
+          ]
+        },
+        {
+          "id": "sequential",
+          "name": "Sequential Circuits (SCI)",
+          "models": [
+            {
+              "id": "sequential-drumtraks",
+              "name": "Drumtraks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sequencers",
+      "page": "sequencers.html",
+      "name": "Sequencers",
+      "icon": "sliders-vertical",
+      "lead": "Replacement parts for vintage sequencers.",
+      "brands": [
+        {
+          "id": "other",
+          "name": "Other brands",
+          "models": [
+            {
+              "id": "other-1601-replica",
+              "name": "1601 replica"
+            }
+          ]
+        }
       ]
     }
   ]
